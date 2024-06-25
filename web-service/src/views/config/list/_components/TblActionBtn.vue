@@ -13,7 +13,7 @@ const { configId } = defineProps<TbActionBtnProps>()
     <div class="btn btn-ghost m-1" role="button" tabindex="0">
       <EllipsisVerticalIcon class="w-5 h-5" />
     </div>
-    <ul class="dropdown-content menu bg-base-100 rounded z-[1] w-52 p-2 shadow" tabindex="0">
+    <ul class="dropdown-content menu bg-base-100 rounded z-[10] w-52 p-2 shadow" tabindex="0">
       <li>
         <a>Update</a>
       </li>

@@ -21,12 +21,12 @@ const router = createRouter({
     {
       path: '/config',
       name: 'configList',
-      component: () => import('../views/config/ListView.vue')
+      component: () => import('../views/config/list/ListView.vue')
     },
     {
       path: '/create-config',
       name: 'configCreate',
-      component: () => import('../views/config/CreateView.vue')
+      component: () => import('../views/config/create/CreateView.vue')
     }
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   ]

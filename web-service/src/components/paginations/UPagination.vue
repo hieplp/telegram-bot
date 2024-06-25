@@ -1,86 +1,140 @@
 <script lang="ts" setup>
+import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/vue/24/solid'
 import { computed } from 'vue'
 
-type UPaginationProps = {
+type PaginationProps = {
   total: number
-  current: number
-  pageRange: number
+  currentPage: number
   pageSize: number
 }
 
-const { total, current, pageRange, pageSize } = defineProps<UPaginationProps>()
+const { total, currentPage, pageSize } = defineProps<PaginationProps>()
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 const emit = defineEmits(['page-changed'])
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
 const totalPages = computed(() => Math.ceil(total / pageSize))
 
-const rangeStart = computed(() => {
-  const start = current - pageRange
-  return start > 0 ? start : 1
-})
-
-const rangeEnd = computed(() => {
-  const end = current + pageRange
-  return end < totalPages.value ? end : totalPages.value
-})
-
-const renderPages = computed(() => {
-  const pages = []
-  for (let i = rangeStart.value; i <= rangeEnd.value; i++) {
-    pages.push(i)
-  }
-  return pages
-})
-
-const hasFirst = computed(() => rangeStart.value !== 1 && totalPages.value - 2 > pageRange)
-
-const hasLast = computed(
-  () => rangeEnd.value < totalPages.value && totalPages.value - 2 > pageRange
-)
-
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-const selectPage = (page: number) => {
+
+const setCurrentPage = (page: number) => {
   emit('page-changed', page)
 }
 
-const nextPage = () => {
-  if (current < totalPages.value) {
-    selectPage(current + 1)
-  }
-}
-
-const prevPage = () => {
-  if (current > 1) {
-    selectPage(current - 1)
-  }
-}
 </script>
 
 <template>
-  <div class="join">
-    <button class="join-item btn" @click="prevPage">«</button>
+  <div class="flex items-center justify-between border-t border-gray-700 py-3 w-full">
+    <div class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
+      <div>
+        <p class="text-sm">
+          Showing
+          <span class="font-medium">
+            {{ currentPage * pageSize + 1 }}
+          </span>
+          to
+          <span class="font-medium">
+            {{ (currentPage + 1) * pageSize }}
+          </span>
+          of
+          <span class="font-medium">
+            {{ total }}
+          </span>
+          results
+        </p>
+      </div>
+      <div>
+        <nav aria-label="Pagination" class="isolate inline-flex -space-x-px rounded-md shadow-sm join">
 
-    <template v-if="hasFirst">
-      <button class="join-item btn" @click="1">1</button>
-      <button class="join-item btn btn-disabled">...</button>
-    </template>
+          <!-- Previous Button -->
+          <button
+            :disabled="currentPage === 0"
+            class="btn join-item text-lg"
+            @click="setCurrentPage(currentPage - 1)"
+          >
+            <ChevronLeftIcon class="h-4 w-4" />
+          </button>
+          <!-- End of Previous Button -->
 
-    <button v-for="page in renderPages" :key="page" class="join-item btn" @click="selectPage(page)">
-      {{ page }}
-    </button>
+          <!-- First -->
+          <button
+            class="btn join-item"
+            @click="setCurrentPage(1)"
+          >
+            1
+          </button>
+          <!-- End of First -->
 
-    <template v-if="hasLast">
-      <button class="join-item btn btn-disabled">...</button>
-      <button v-if="totalPages - 1 > 1" class="join-item btn" @click="selectPage(totalPages - 1)">
-        {{ totalPages - 1 }}
-      </button>
-      <button class="join-item btn" @click="selectPage(totalPages)">{{ totalPages }}</button>
-    </template>
+          <!-- Second -->
+          <button
+            v-if="currentPage < 3 || currentPage > (totalPages - 2)"
+            class="btn join-item"
+            @click="setCurrentPage(2)"
+          >
+            2
+          </button>
+          <!-- End of Second -->
 
-    <button class="join-item btn" @click="nextPage">»</button>
+          <!-- Show when currentPage is in range [3,...,(totalPages - 2)] -->
+          <template v-if="currentPage >= 3 && currentPage <= (totalPages - 2)">
+            <button class="btn join-item">
+              {{ currentPage - 1 }}
+            </button>
+
+            <button class="btn join-item">
+              {{ currentPage }}
+            </button>
+
+            <button class="btn join-item">
+              {{ currentPage + 1 }}
+            </button>
+          </template>
+
+          <!-- Show when there are more than 4 pages -->
+          <button
+            v-if="totalPages > 4"
+            class="btn join-item disabled"
+          >
+            ...
+          </button>
+
+          <!--
+               Second last. Will be showed when currentPage is 1, 2, (totalPage -1), totalPages.
+               And there are more than 4 pages
+          -->
+          <button
+            v-if="(currentPage < 3 || currentPage > (totalPages -2)) && totalPages > 3"
+            class="btn join-item"
+            @click="setCurrentPage(totalPages - 1)"
+          >
+            {{ totalPages - 1 }}
+          </button>
+
+          <!--
+                Last. Will be showed when currentPage is 1, 2, (totalPage -1), totalPages.
+                And there are more than 3 pages
+           -->
+          <button
+            v-if="totalPages > 2"
+            class="btn join-item"
+            @click="setCurrentPage(totalPages)"
+          >
+            {{ totalPages }}
+          </button>
+
+          <!-- Previous Button -->
+          <button
+            :disabled="currentPage === totalPages"
+            class="btn join-item"
+            @click="setCurrentPage(currentPage + 1)"
+          >
+            <ChevronRightIcon class="h-4 w-4" />
+          </button>
+
+        </nav>
+      </div>
+    </div>
   </div>
 </template>
 

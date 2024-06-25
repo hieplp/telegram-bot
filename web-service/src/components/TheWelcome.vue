@@ -33,7 +33,7 @@ import SupportIcon from './icons/IconSupport.vue'
     you need to test your components and web pages, check out
     <a href="https://www.cypress.io/" rel="noopener" target="_blank">Cypress</a> and
     <a href="https://on.cypress.io/component" rel="noopener" target="_blank"
-      >Cypress Component Testing</a
+    >Cypress Component Testing</a
     >.
 
     <br />
@@ -67,7 +67,7 @@ import SupportIcon from './icons/IconSupport.vue'
     <a href="https://chat.vuejs.org" rel="noopener" target="_blank">Vue Land</a>, our official
     Discord server, or
     <a href="https://stackoverflow.com/questions/tagged/vue.js" rel="noopener" target="_blank"
-      >StackOverflow</a
+    >StackOverflow</a
     >. You should also subscribe to
     <a href="https://news.vuejs.org" rel="noopener" target="_blank">our mailing list</a> and follow
     the official
