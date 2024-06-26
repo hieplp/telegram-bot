@@ -2,14 +2,12 @@ package dev.hieplp.telegram.bot.service.impl;
 
 import dev.hieplp.telegram.bot.common.model.BlumProfile;
 import dev.hieplp.telegram.bot.common.model.TokenModel;
+import dev.hieplp.telegram.bot.common.util.ClientUtil;
 import dev.hieplp.telegram.bot.payload.blum.RenewAccessTokenReq;
 import dev.hieplp.telegram.bot.service.BlumService;
 import io.vertx.core.MultiMap;
 import io.vertx.core.Vertx;
-import io.vertx.ext.web.client.WebClient;
-import io.vertx.ext.web.client.WebClientOptions;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.ObjectUtils;
 
 @Slf4j
 public class BlumServiceImpl implements BlumService {
@@ -30,7 +28,7 @@ public class BlumServiceImpl implements BlumService {
                 .query(profile.getQueryId())
                 .build();
 
-        getWebClient(profile)
+        ClientUtil.getWebClient(vertx, profile)
                 .post(GATEWAY_HOST + "/auth/provider/PROVIDER_TELEGRAM_MINI_APP")
                 .putHeaders(getHeaders(request.toJson()))
                 .sendJson(request)
@@ -64,14 +62,4 @@ public class BlumServiceImpl implements BlumService {
         headers.add("accept-language", "en,en-US;q=0.9");
         return headers;
     }
-
-    private WebClient getWebClient(BlumProfile profile) {
-        var webClientOptions = new WebClientOptions();
-        webClientOptions.setUserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36 Edg/125.0.0.0");
-        if (ObjectUtils.isNotEmpty(profile.getProxy())) {
-            webClientOptions.setProxyOptions(profile.getProxy().toProxyOptions());
-        }
-        return WebClient.create(vertx, webClientOptions);
-    }
-
 }
