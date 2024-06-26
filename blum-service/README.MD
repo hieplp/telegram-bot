@@ -1,1 +1,0 @@
-run dev.hieplp.telegram.blum.verticle.MainVerticle -conf ../blum-service/src/main/resources/config.json

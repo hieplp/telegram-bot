@@ -1,0 +1,29 @@
+{
+  "blumConfig": {
+    "minPoint": 250,
+    "maxPoint": 300,
+    "profiles": [
+      {
+        "queryId": "1",
+        "taskSolved": false,
+        "gamePlayed": false,
+        "proxy": {
+          "host": "localhost",
+          "port": 8080,
+          "username": "user",
+          "password": "password"
+        }
+      },
+      {
+        "queryId": "2",
+        "taskSolved": true,
+        "gamePlayed": false
+      },
+      {
+        "queryId": "3",
+        "taskSolved": false,
+        "gamePlayed": false
+      }
+    ]
+  }
+}
