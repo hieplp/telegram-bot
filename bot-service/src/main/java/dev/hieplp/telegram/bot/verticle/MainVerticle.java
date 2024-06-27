@@ -2,10 +2,7 @@ package dev.hieplp.telegram.bot.verticle;
 
 import dev.hieplp.telegram.bot.common.annotation.Verticle;
 import dev.hieplp.telegram.bot.common.constant.*;
-import dev.hieplp.telegram.bot.common.model.ArixProfile;
-import dev.hieplp.telegram.bot.common.model.MatchQuestProfile;
-import dev.hieplp.telegram.bot.common.model.PocketFiProfile;
-import dev.hieplp.telegram.bot.common.model.TimeFarmProfile;
+import dev.hieplp.telegram.bot.common.model.*;
 import dev.hieplp.telegram.bot.common.model.config.*;
 import dev.hieplp.telegram.bot.service.impl.BlumServiceImpl;
 import io.vertx.core.*;
@@ -39,7 +36,10 @@ public class MainVerticle extends AbstractVerticle {
                         MatchQuestVerticle.class,
 
                         // Time Farm
-                        TimeFarmVerticle.class
+                        TimeFarmVerticle.class,
+
+                        // Gamee
+                        GameeVerticle.class
                 ))
                 .onComplete(ar -> {
                     if (ar.succeeded()) {
@@ -55,11 +55,14 @@ public class MainVerticle extends AbstractVerticle {
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private void schedule() {
+        log.info("Scheduling tasks...");
         scheduleBlum();
         schedulePocketFi();
         scheduleArix();
         scheduleMatchQuest();
         scheduleTimeFarm();
+        scheduleGamee();
+        log.info("All tasks were scheduled.");
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -184,6 +187,28 @@ public class MainVerticle extends AbstractVerticle {
 
     private void claimAllTimeFarm(List<TimeFarmProfile> profiles, EventBus eventBus) {
         profiles.forEach(profile -> eventBus.request(TimeFarmEvent.CLAIM, profile.getPhone()));
+    }
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    private void scheduleGamee() {
+        final var config = getConfig("gameeConfig", GameeConfig.class);
+        log.info("Loaded Gamee config: {}", config);
+
+        final var eventBus = vertx.eventBus();
+        eventBus.request(GameeEvent.REGISTER, toJsonArray(config.getProfiles()))
+                .onComplete((res) -> {
+                    // Claim all Gamee for the first time
+                    claimAllGamee(config.getProfiles(), eventBus);
+
+                    // Schedule to claim all Gamee every 60 minutes
+                    var duration = Duration.ofMinutes(60).toMillis();
+                    var timerId = vertx.setPeriodic(duration, (id) -> claimAllGamee(config.getProfiles(), eventBus));
+                    log.info("Gamee timer id: {}", timerId);
+                });
+    }
+
+    private void claimAllGamee(List<GameeProfile> profiles, EventBus eventBus) {
+        profiles.forEach(profile -> eventBus.request(GameeEvent.CLAIM, profile.getPhone()));
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

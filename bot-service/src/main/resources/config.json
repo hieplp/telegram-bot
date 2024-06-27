@@ -99,5 +99,19 @@
         }
       }
     ]
+  },
+  "gameeConfig": {
+    "profiles": [
+      {
+        "phone": "84926756346",
+        "queryId": "query_id=AAGsZVUUAwAAAKxlVRS4PHkn&user=%7B%22id%22%3A6783591852%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22Ly%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719417812&hash=9a401f3d26a96df05866c5d630ac9af9583bd42eacef3f95a9bd6a1a621c7b2c",
+        "proxy": {
+          "host": "157.20.225.24",
+          "port": 24572,
+          "username": "wfoz0487",
+          "password": "NIHvsw0214"
+        }
+      }
+    ]
   }
 }
