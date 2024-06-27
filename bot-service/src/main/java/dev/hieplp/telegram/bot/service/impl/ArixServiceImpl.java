@@ -1,6 +1,7 @@
 package dev.hieplp.telegram.bot.service.impl;
 
 import dev.hieplp.telegram.bot.common.constant.StatusCode;
+import dev.hieplp.telegram.bot.common.exception.UnknownException;
 import dev.hieplp.telegram.bot.common.model.ArixProfile;
 import dev.hieplp.telegram.bot.common.util.ClientUtil;
 import dev.hieplp.telegram.bot.service.ArixService;
@@ -103,8 +104,7 @@ public class ArixServiceImpl implements ArixService {
                 .send()
                 .onSuccess((res) -> {
                     if (!StatusCode.SUCCESS.equals(res.statusCode())) {
-                        log.error("Failed to get Arix user for phone: {}, status code: {}", phone, res.statusCode());
-                        return;
+                        throw new UnknownException("Failed to get Arix user for phone: " + phone + ", status code: " + res.statusCode());
                     }
 
                     var body = res.bodyAsJsonObject();

@@ -1,14 +1,15 @@
 package dev.hieplp.telegram.bot.verticle;
 
 import dev.hieplp.telegram.bot.common.annotation.Verticle;
-import dev.hieplp.telegram.bot.common.constant.ArixEvent;
-import dev.hieplp.telegram.bot.common.constant.BlumEvent;
-import dev.hieplp.telegram.bot.common.constant.PocketFiEvent;
-import dev.hieplp.telegram.bot.common.model.config.ArixConfig;
-import dev.hieplp.telegram.bot.common.model.config.BlumConfig;
-import dev.hieplp.telegram.bot.common.model.config.PocketFiConfig;
+import dev.hieplp.telegram.bot.common.constant.*;
+import dev.hieplp.telegram.bot.common.model.ArixProfile;
+import dev.hieplp.telegram.bot.common.model.MatchQuestProfile;
+import dev.hieplp.telegram.bot.common.model.PocketFiProfile;
+import dev.hieplp.telegram.bot.common.model.TimeFarmProfile;
+import dev.hieplp.telegram.bot.common.model.config.*;
 import dev.hieplp.telegram.bot.service.impl.BlumServiceImpl;
 import io.vertx.core.*;
+import io.vertx.core.eventbus.EventBus;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import lombok.extern.slf4j.Slf4j;
@@ -32,16 +33,19 @@ public class MainVerticle extends AbstractVerticle {
                         PocketFiVerticle.class,
 
                         // Arix
-                        ArixVerticle.class
+                        ArixVerticle.class,
+
+                        // MatchQuest
+                        MatchQuestVerticle.class,
+
+                        // Time Farm
+                        TimeFarmVerticle.class
                 ))
                 .onComplete(ar -> {
                     if (ar.succeeded()) {
                         log.info("All verticles were deployed.");
                         startPromise.complete();
-
-                        scheduleBlum();
-                        schedulePocketFi();
-                        scheduleArix();
+                        schedule();
                     } else {
                         log.error("Failed to deploy verticles.", ar.cause());
                         startPromise.fail(ar.cause());
@@ -49,6 +53,16 @@ public class MainVerticle extends AbstractVerticle {
                 });
     }
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    private void schedule() {
+        scheduleBlum();
+        schedulePocketFi();
+        scheduleArix();
+        scheduleMatchQuest();
+        scheduleTimeFarm();
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private void scheduleBlum() {
         final var blumConfigJs = config().getJsonObject("blumConfig");
         final var blumConfig = blumConfigJs.mapTo(BlumConfig.class);
@@ -84,6 +98,7 @@ public class MainVerticle extends AbstractVerticle {
         });
     }
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private void schedulePocketFi() {
         final var config = getConfig("pocketConfig", PocketFiConfig.class);
         log.info("Loaded PocketFi config: {}", config);
@@ -91,14 +106,21 @@ public class MainVerticle extends AbstractVerticle {
         final var eventBus = vertx.eventBus();
         eventBus.request(PocketFiEvent.REGISTER, toJsonArray(config.getProfiles()))
                 .onComplete((res) -> {
-                    vertx.setPeriodic(Duration.ofMinutes(60).toMillis(), (id) -> {
-                        config.getProfiles().forEach(profile -> {
-                            eventBus.request(PocketFiEvent.CLAIM, profile.getPhone());
-                        });
-                    });
+                    // Claim all PocketFi for the first time
+                    claimAllPocketFi(config.getProfiles(), eventBus);
+
+                    // Schedule to claim all PocketFi every 60 minutes
+                    var duration = Duration.ofMinutes(60).toMillis();
+                    var timerId = vertx.setPeriodic(duration, (id) -> claimAllPocketFi(config.getProfiles(), eventBus));
+                    log.info("PocketFi timer id: {}", timerId);
                 });
     }
 
+    private void claimAllPocketFi(List<PocketFiProfile> profiles, EventBus eventBus) {
+        profiles.forEach(profile -> eventBus.request(PocketFiEvent.CLAIM, profile.getPhone()));
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private void scheduleArix() {
         final var config = getConfig("arixConfig", ArixConfig.class);
         log.info("Loaded Arix config: {}", config);
@@ -106,14 +128,65 @@ public class MainVerticle extends AbstractVerticle {
         final var eventBus = vertx.eventBus();
         eventBus.request(ArixEvent.REGISTER, toJsonArray(config.getProfiles()))
                 .onComplete((res) -> {
-                    vertx.setPeriodic(Duration.ofMinutes(60).toMillis(), (id) -> {
-                        config.getProfiles().forEach(profile -> {
-                            eventBus.request(ArixEvent.CLAIM, profile.getPhone());
-                        });
-                    });
+                    // When all Arix verticles are deployed, claim all Arix for the first time
+                    claimAllArix(config.getProfiles(), eventBus);
+
+                    // Schedule to claim all Arix every 60 minutes
+                    var duration = Duration.ofMinutes(60).toMillis();
+                    var timerId = vertx.setPeriodic(duration, (id) -> claimAllArix(config.getProfiles(), eventBus));
+                    log.info("Arix timer id: {}", timerId);
                 });
     }
 
+    private void claimAllArix(List<ArixProfile> profiles, EventBus eventBus) {
+        profiles.forEach(profile -> eventBus.request(ArixEvent.CLAIM, profile.getPhone()));
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    private void scheduleMatchQuest() {
+        final var config = getConfig("matchQuestConfig", MatchQuestConfig.class);
+        log.info("Loaded MatchQuest config: {}", config);
+
+        final var eventBus = vertx.eventBus();
+        eventBus.request(MatchQuestEvent.REGISTER, toJsonArray(config.getProfiles()))
+                .onComplete((res) -> {
+                    // Claim all MatchQuest for the first time
+                    claimAllMatchQuest(config.getProfiles(), eventBus);
+
+                    // Schedule to claim all MatchQuest every 60 minutes
+                    var duration = Duration.ofMinutes(60).toMillis();
+                    var timerId = vertx.setPeriodic(duration, (id) -> claimAllMatchQuest(config.getProfiles(), eventBus));
+                    log.info("MatchQuest timer id: {}", timerId);
+                });
+    }
+
+    private void claimAllMatchQuest(List<MatchQuestProfile> profiles, EventBus eventBus) {
+        profiles.forEach(profile -> eventBus.request(MatchQuestEvent.CLAIM, profile.getPhone()));
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    private void scheduleTimeFarm() {
+        final var config = getConfig("timeFarmConfig", TimeFarmConfig.class);
+        log.info("Loaded TimeFarm config: {}", config);
+
+        final var eventBus = vertx.eventBus();
+        eventBus.request(TimeFarmEvent.REGISTER, toJsonArray(config.getProfiles()))
+                .onComplete((res) -> {
+                    // Claim all TimeFarm for the first time
+                    claimAllTimeFarm(config.getProfiles(), eventBus);
+
+                    // Schedule to claim all TimeFarm every 10 seconds
+                    var duration = Duration.ofSeconds(10).toMillis();
+                    var timerId = vertx.setPeriodic(duration, (id) -> claimAllTimeFarm(config.getProfiles(), eventBus));
+                    log.info("TimeFarm timer id: {}", timerId);
+                });
+    }
+
+    private void claimAllTimeFarm(List<TimeFarmProfile> profiles, EventBus eventBus) {
+        profiles.forEach(profile -> eventBus.request(TimeFarmEvent.CLAIM, profile.getPhone()));
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private <T> T getConfig(String name, Class<T> clazz) {
         return config().getJsonObject(name).mapTo(clazz);
     }
