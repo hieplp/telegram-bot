@@ -225,13 +225,14 @@ public class TimeFarmServiceImpl implements TimeFarmService {
         var headers = getHeaders();
         var payload = "{}";
         headers.set("Content-Length", String.valueOf(payload.length()));
+        headers.add("Authorization", "Bearer " + profile.getAccessToken());
 
         var promise = Promise.<TimeFarmProfile>promise();
 
         ClientUtil.getWebClient(vertx, profile)
                 .postAbs(HOST + "/farming/start")
                 .putHeaders(headers)
-                .send()
+                .sendBuffer(Buffer.buffer(payload))
                 .onSuccess((res) -> {
                     if (!StatusCode.SUCCESS.equals(res.statusCode())) {
                         throw new UnknownException("Failed to start TimeFarm for phone: " + phone);
@@ -281,6 +282,9 @@ public class TimeFarmServiceImpl implements TimeFarmService {
     private TimeFarmProfile appendFarmedAt(TimeFarmProfile profile, JsonObject body) {
         var farmingDurationInSec = body.getLong("farmingDurationInSec");
         var activeFarmingStartedAt = body.getString("activeFarmingStartedAt");
+        if (ObjectUtils.isEmpty(farmingDurationInSec) || ObjectUtils.isEmpty(activeFarmingStartedAt)) {
+            return profile;
+        }
         var milliseconds = Instant.parse(activeFarmingStartedAt).toEpochMilli() - Duration.ofHours(7).toMillis();
         var farmedAt = milliseconds + Duration.ofSeconds(farmingDurationInSec).toMillis();
         profile.setClaimedAt(farmedAt);
