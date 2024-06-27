@@ -1,6 +1,7 @@
 package dev.hieplp.telegram.bot.service;
 
 import dev.hieplp.telegram.bot.common.model.PocketFiProfile;
+import io.vertx.core.Future;
 
 import java.util.List;
 
@@ -11,5 +12,5 @@ public interface PocketFiService {
 
     void claim(String phone, PocketFiProfile profile);
 
-    void getUserMining(String phone, PocketFiProfile profile);
+    Future<PocketFiProfile> getUserMining(String phone, PocketFiProfile profile);
 }

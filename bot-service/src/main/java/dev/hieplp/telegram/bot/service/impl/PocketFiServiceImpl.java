@@ -5,7 +5,9 @@ import dev.hieplp.telegram.bot.common.exception.UnknownException;
 import dev.hieplp.telegram.bot.common.model.PocketFiProfile;
 import dev.hieplp.telegram.bot.common.util.ClientUtil;
 import dev.hieplp.telegram.bot.service.PocketFiService;
+import io.vertx.core.Future;
 import io.vertx.core.MultiMap;
+import io.vertx.core.Promise;
 import io.vertx.core.Vertx;
 import io.vertx.core.json.JsonObject;
 import lombok.extern.slf4j.Slf4j;
@@ -47,11 +49,14 @@ public class PocketFiServiceImpl implements PocketFiService {
             return;
         }
 
-        // First time claim.
-        if (profile.getClaimedAt() == 0) {
-            getUserMining(phone, profile);
-            profile = profiles.get(phone);
-        }
+        getUserMining(phone, profile)
+                .onSuccess((result) -> claim(phone, result))
+                .onFailure((err) -> log.error("Failed to claim mining for phone: {}", phone));
+    }
+
+    @Override
+    public void claim(String phone, PocketFiProfile profile) {
+        log.info("Claiming mining for phone: {} with profile: {}", phone, profile);
 
         // Check if claimed time is reached
         var currentTimestamp = System.currentTimeMillis();
@@ -59,13 +64,6 @@ public class PocketFiServiceImpl implements PocketFiService {
             log.info("Claimed time ({}) is not reached for phone: {}", profile.getClaimedAt(), phone);
             return;
         }
-
-        claim(phone, profile);
-    }
-
-    @Override
-    public void claim(String phone, PocketFiProfile profile) {
-        log.info("Claiming mining for phone: {} with profile: {}", phone, profile);
 
         var headers = getHeaders();
         headers.add(HEADER_TELEGRAM_RAW_DATA, profile.getQueryId());
@@ -88,8 +86,10 @@ public class PocketFiServiceImpl implements PocketFiService {
     }
 
     @Override
-    public void getUserMining(String phone, PocketFiProfile profile) {
+    public Future<PocketFiProfile> getUserMining(String phone, PocketFiProfile profile) {
         log.info("Get user mining for phone: {} with profile: {}", phone, profile);
+
+        var promise = Promise.<PocketFiProfile>promise();
 
         var headers = getHeaders();
         headers.add(HEADER_TELEGRAM_RAW_DATA, profile.getQueryId());
@@ -105,11 +105,16 @@ public class PocketFiServiceImpl implements PocketFiService {
 
                     var body = res.bodyAsJsonObject();
                     log.info("User mining information: {}", body);
-                    profiles.get(phone).setClaimedAt(getClaimedAt(body));
+                    profile.setClaimedAt(getClaimedAt(body));
+
+                    promise.complete(profile);
                 })
                 .onFailure((e) -> {
                     log.error("Error when user mining information: {}", e.getMessage());
+                    promise.fail(e);
                 });
+
+        return promise.future();
     }
 
     private MultiMap getHeaders() {
