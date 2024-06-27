@@ -1,7 +1,7 @@
 package dev.hieplp.telegram.bot.common.constant;
 
 public class PocketFiEvent {
-    public static final String REGISTER = "pocket-fi-register";
-
-    public static final String CLAIM = "pocket-fi-claim";
+    private static final String PREFIX = "pocketfi_";
+    public static final String REGISTER = PREFIX + "register";
+    public static final String CLAIM = PREFIX + "claim";
 }

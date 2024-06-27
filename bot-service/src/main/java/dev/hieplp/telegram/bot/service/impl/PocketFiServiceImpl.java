@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.service.impl;
 
+import dev.hieplp.telegram.bot.common.constant.StatusCode;
 import dev.hieplp.telegram.bot.common.exception.UnknownException;
 import dev.hieplp.telegram.bot.common.model.PocketFiProfile;
 import dev.hieplp.telegram.bot.common.util.ClientUtil;
@@ -18,8 +19,6 @@ public class PocketFiServiceImpl implements PocketFiService {
 
     private static final String HOST = "https://bot.pocketfi.org/mining";
 
-    private static final Integer SUCCESS_CODE = 200;
-
     private static final String HEADER_TELEGRAM_RAW_DATA = "telegramRawData";
 
     private static final Map<String, PocketFiProfile> profiles = new ConcurrentHashMap<>();
@@ -32,27 +31,26 @@ public class PocketFiServiceImpl implements PocketFiService {
 
     @Override
     public void register(List<PocketFiProfile> pocketFiProfiles) {
-        log.info("Registering: {}", pocketFiProfiles);
-        pocketFiProfiles.forEach(profile -> {
-            profiles.put(profile.getPhone(), profile);
-        });
+        log.info("Registering PocketFi profiles: {}", pocketFiProfiles);
+        pocketFiProfiles.forEach(profile -> profiles.put(profile.getPhone(), profile));
     }
 
     @Override
     public void claim(String phone) {
         log.info("Claiming mining for phone: {}", phone);
 
-        final var profile = profiles.get(phone);
+        var profile = profiles.get(phone);
 
         // There is no profile for this phone
         if (profile == null) {
-            log.info("Profile not found for phone: {}", phone);
+            log.info("PocketFi profile not found for phone: {}", phone);
             return;
         }
 
-        // First time claim
+        // First time claim.
         if (profile.getClaimedAt() == 0) {
             getUserMining(phone, profile);
+            profile = profiles.get(phone);
         }
 
         // Check if claimed time is reached
@@ -77,7 +75,7 @@ public class PocketFiServiceImpl implements PocketFiService {
                 .putHeaders(headers)
                 .send()
                 .onSuccess((res) -> {
-                    if (!SUCCESS_CODE.equals(res.statusCode())) {
+                    if (!StatusCode.SUCCESS.equals(res.statusCode())) {
                         throw new UnknownException("Unknown error when claim mining");
                     }
 
@@ -101,12 +99,13 @@ public class PocketFiServiceImpl implements PocketFiService {
                 .putHeaders(headers)
                 .send()
                 .onSuccess((res) -> {
-                    if (!SUCCESS_CODE.equals(res.statusCode())) {
+                    if (!StatusCode.SUCCESS.equals(res.statusCode())) {
                         throw new UnknownException("Unknown error when get user mining information");
                     }
 
-                    log.info("User mining information: {}", res.bodyAsString());
-                    profiles.get(phone).setClaimedAt(getClaimedAt(res.bodyAsJsonObject()));
+                    var body = res.bodyAsJsonObject();
+                    log.info("User mining information: {}", body);
+                    profiles.get(phone).setClaimedAt(getClaimedAt(body));
                 })
                 .onFailure((e) -> {
                     log.error("Error when user mining information: {}", e.getMessage());

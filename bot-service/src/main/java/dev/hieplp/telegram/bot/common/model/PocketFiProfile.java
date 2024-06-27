@@ -8,6 +8,5 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public class PocketFiProfile extends CommonProfile {
-    private String phone;
     private Long claimedAt = 0L;
 }

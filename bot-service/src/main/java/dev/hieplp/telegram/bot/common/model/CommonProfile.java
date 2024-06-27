@@ -5,6 +5,7 @@ import lombok.Data;
 
 @Data
 public class CommonProfile {
+    private String phone;
     private String queryId;
     private String accessToken;
     private String refreshToken;

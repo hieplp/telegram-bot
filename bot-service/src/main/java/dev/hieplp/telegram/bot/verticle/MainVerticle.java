@@ -1,8 +1,10 @@
 package dev.hieplp.telegram.bot.verticle;
 
 import dev.hieplp.telegram.bot.common.annotation.Verticle;
+import dev.hieplp.telegram.bot.common.constant.ArixEvent;
 import dev.hieplp.telegram.bot.common.constant.BlumEvent;
 import dev.hieplp.telegram.bot.common.constant.PocketFiEvent;
+import dev.hieplp.telegram.bot.common.model.config.ArixConfig;
 import dev.hieplp.telegram.bot.common.model.config.BlumConfig;
 import dev.hieplp.telegram.bot.common.model.config.PocketFiConfig;
 import dev.hieplp.telegram.bot.service.impl.BlumServiceImpl;
@@ -24,20 +26,22 @@ public class MainVerticle extends AbstractVerticle {
         log.info("Loaded config: {}", context.config());
         Future.all(deployWorkers(
                         // Blum
-                        /*BlumVerticle.class,
-                        BlumVerticle.class,*/
+                        BlumVerticle.class,
 
                         // PocketFi
-                        PocketFiVerticle.class
+                        PocketFiVerticle.class,
+
+                        // Arix
+                        ArixVerticle.class
                 ))
                 .onComplete(ar -> {
                     if (ar.succeeded()) {
                         log.info("All verticles were deployed.");
                         startPromise.complete();
 
-                        // scheduleBlum();
-
+                        scheduleBlum();
                         schedulePocketFi();
+                        scheduleArix();
                     } else {
                         log.error("Failed to deploy verticles.", ar.cause());
                         startPromise.fail(ar.cause());
@@ -81,25 +85,41 @@ public class MainVerticle extends AbstractVerticle {
     }
 
     private void schedulePocketFi() {
-        final var pocketConfigJs = config().getJsonObject("pocketConfig");
-        final var pocketConfig = pocketConfigJs.mapTo(PocketFiConfig.class);
-        log.info("Loaded PocketFi config: {}", pocketConfig);
+        final var config = getConfig("pocketConfig", PocketFiConfig.class);
+        log.info("Loaded PocketFi config: {}", config);
 
         final var eventBus = vertx.eventBus();
-
-        var profileJsonList = pocketConfig.getProfiles().stream()
-                .map(JsonObject::mapFrom)
-                .toList();
-        var jsonArray = new JsonArray(profileJsonList);
-
-        eventBus.request(PocketFiEvent.REGISTER, jsonArray)
+        eventBus.request(PocketFiEvent.REGISTER, toJsonArray(config.getProfiles()))
                 .onComplete((res) -> {
-                    vertx.setPeriodic(Duration.ofSeconds(10).toMillis(), (id) -> {
-                        pocketConfig.getProfiles().forEach(profile -> {
+                    vertx.setPeriodic(Duration.ofMinutes(60).toMillis(), (id) -> {
+                        config.getProfiles().forEach(profile -> {
                             eventBus.request(PocketFiEvent.CLAIM, profile.getPhone());
                         });
                     });
                 });
+    }
+
+    private void scheduleArix() {
+        final var config = getConfig("arixConfig", ArixConfig.class);
+        log.info("Loaded Arix config: {}", config);
+
+        final var eventBus = vertx.eventBus();
+        eventBus.request(ArixEvent.REGISTER, toJsonArray(config.getProfiles()))
+                .onComplete((res) -> {
+                    vertx.setPeriodic(Duration.ofMinutes(60).toMillis(), (id) -> {
+                        config.getProfiles().forEach(profile -> {
+                            eventBus.request(ArixEvent.CLAIM, profile.getPhone());
+                        });
+                    });
+                });
+    }
+
+    private <T> T getConfig(String name, Class<T> clazz) {
+        return config().getJsonObject(name).mapTo(clazz);
+    }
+
+    private <T> JsonArray toJsonArray(List<T> list) {
+        return new JsonArray(list.stream().map(JsonObject::mapFrom).toList());
     }
 
     private Future<String> deployWorker(Class<?> clazz) {
