@@ -11,4 +11,10 @@ public interface TimeFarmService {
     void claim(String phone);
 
     Future<TimeFarmProfile> getToken(String phone, TimeFarmProfile profile);
+
+    Future<TimeFarmProfile> getFarming(String phone, TimeFarmProfile profile);
+
+    Future<TimeFarmProfile> claim(String phone, TimeFarmProfile profile);
+
+    Future<TimeFarmProfile> start(String phone, TimeFarmProfile profile);
 }

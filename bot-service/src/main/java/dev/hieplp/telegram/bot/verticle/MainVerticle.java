@@ -56,12 +56,12 @@ public class MainVerticle extends AbstractVerticle {
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private void schedule() {
         log.info("Scheduling tasks...");
-        scheduleBlum();
-        schedulePocketFi();
-        scheduleArix();
-        scheduleMatchQuest();
+//        scheduleBlum();
+//        schedulePocketFi();
+//        scheduleArix();
+//        scheduleMatchQuest();
         scheduleTimeFarm();
-        scheduleGamee();
+        //scheduleGamee();
         log.info("All tasks were scheduled.");
     }
 
@@ -178,8 +178,8 @@ public class MainVerticle extends AbstractVerticle {
                     // Claim all TimeFarm for the first time
                     claimAllTimeFarm(config.getProfiles(), eventBus);
 
-                    // Schedule to claim all TimeFarm every 10 seconds
-                    var duration = Duration.ofSeconds(10).toMillis();
+                    // Schedule to claim all TimeFarm every 60 minutes
+                    var duration = Duration.ofMinutes(60).toMillis();
                     var timerId = vertx.setPeriodic(duration, (id) -> claimAllTimeFarm(config.getProfiles(), eventBus));
                     log.info("TimeFarm timer id: {}", timerId);
                 });

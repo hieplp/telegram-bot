@@ -11,9 +11,12 @@ import io.vertx.core.MultiMap;
 import io.vertx.core.Promise;
 import io.vertx.core.Vertx;
 import io.vertx.core.buffer.Buffer;
+import io.vertx.core.json.JsonObject;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.ObjectUtils;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -49,8 +52,22 @@ public class TimeFarmServiceImpl implements TimeFarmService {
         }
 
         getToken(phone, profile)
-                .onSuccess((res) -> {
-                    log.info("Token: {}", res);
+                .onSuccess((tokenRes) -> {
+                    log.debug("Profile after getting token: {}", tokenRes);
+                    getFarming(phone, tokenRes)
+                            .onSuccess((farmingRes) -> {
+                                log.debug("Profile after getting farming: {}", farmingRes);
+                                claim(phone, farmingRes)
+                                        .onSuccess((claimRes) -> {
+                                            log.debug("Profile after claiming: {}", claimRes);
+                                        })
+                                        .onFailure((err) -> {
+                                            log.error("Failed to claim TimeFarm for phone: {}", phone, err);
+                                        });
+                            })
+                            .onFailure((err) -> {
+                                log.error("Failed to claim TimeFarm for phone: {}", phone, err);
+                            });
                 })
                 .onFailure((err) -> {
                     log.error("Failed to claim TimeFarm for phone: {}", phone, err);
@@ -63,10 +80,17 @@ public class TimeFarmServiceImpl implements TimeFarmService {
 
         var promise = Promise.<TimeFarmProfile>promise();
 
+        if (System.currentTimeMillis() < profile.getExpiredAt()) {
+            log.info("Token is still valid for phone: {}", phone);
+            promise.complete(profile);
+            return promise.future();
+        }
+
         var headers = getHeaders();
+        headers.set("Content-Length", String.valueOf(profile.getQueryId().length()));
 
         ClientUtil.getWebClient(vertx, profile)
-                .post(HOST + "/auth/validate-init")
+                .postAbs(HOST + "/auth/validate-init")
                 .putHeaders(headers)
                 .sendBuffer(Buffer.buffer(profile.getQueryId()))
                 .onSuccess((res) -> {
@@ -74,8 +98,19 @@ public class TimeFarmServiceImpl implements TimeFarmService {
                         throw new UnknownException("Failed to get TimeFarm token for phone: " + phone);
                     }
 
-                    log.info("Response: {}", res.bodyAsString());
+                    var body = res.bodyAsJsonObject();
+                    log.info("TimeFarm token response: {}", body);
 
+                    //
+                    final var token = body.getString("token");
+                    profile.setAccessToken(token);
+
+                    // As default, TimeFarm token has lifetime of 24 hours.
+                    // But we will set it to 12 hours to avoid any unexpected issues.
+                    var expiredAt = System.currentTimeMillis() + Duration.ofHours(12).toMillis();
+                    profile.setExpiredAt(expiredAt);
+
+                    profiles.put(phone, profile);
                     promise.complete(profile);
                 })
                 .onFailure((err) -> {
@@ -86,22 +121,169 @@ public class TimeFarmServiceImpl implements TimeFarmService {
         return promise.future();
     }
 
+    @Override
+    public Future<TimeFarmProfile> getFarming(String phone, TimeFarmProfile profile) {
+        log.info("Get TimeFarm farming for phone: {}", phone);
+
+        var promise = Promise.<TimeFarmProfile>promise();
+
+        if (System.currentTimeMillis() < profile.getClaimedAt()) {
+            log.debug("Farming is not over for phone: {}", phone);
+            promise.complete(profile);
+            return promise.future();
+        }
+
+        var headers = getHeaders();
+        headers.add("Authorization", "Bearer " + profile.getAccessToken());
+
+        ClientUtil.getWebClient(vertx, profile)
+                .getAbs(HOST + "/farming/info")
+                .putHeaders(headers)
+                .send()
+                .onSuccess((res) -> {
+                    if (!StatusCode.SUCCESS.equals(res.statusCode())) {
+                        log.error("Failed to get TimeFarm farming for phone: {} {}", phone, res.bodyAsString());
+                        throw new UnknownException("Failed to get TimeFarm farming for phone: " + phone);
+                    }
+
+                    var body = res.bodyAsJsonObject();
+                    log.info("TimeFarm farming response: {}", body);
+
+                    // Calculate the time when farming is over.
+                    appendFarmedAt(profile, body);
+
+                    // Update profile
+                    profiles.put(phone, appendFarmedAt(profile, body));
+
+                    promise.complete(profile);
+                })
+                .onFailure((err) -> {
+                    log.error("Failed to get TimeFarm farming for phone: {}", phone, err);
+                    promise.fail(err);
+                });
+
+        return promise.future();
+    }
+
+    @Override
+    public Future<TimeFarmProfile> claim(String phone, TimeFarmProfile profile) {
+        log.info("Claiming TimeFarm for phone: {} with profile: {}", phone, profile);
+
+        var promise = Promise.<TimeFarmProfile>promise();
+
+        // Check if claimed time is reached
+        var currentTimestamp = System.currentTimeMillis();
+        if (profile.getClaimedAt() > currentTimestamp) {
+            log.info("Claimed time ({}) is not reached for phone: {}", profile.getClaimedAt(), phone);
+            promise.complete(profile);
+            return promise.future();
+        }
+
+        // Start farming
+        if (profile.getClaimedAt().equals(0L)) {
+            start(phone, profile)
+                    .onSuccess(promise::complete)
+                    .onFailure(promise::fail);
+        }
+        // Claim farming
+        else {
+            var payload = "{}";
+            var headers = getHeaders();
+            headers.set("Content-Length", String.valueOf(payload.length()));
+            headers.add("Authorization", "Bearer " + profile.getAccessToken());
+
+            ClientUtil.getWebClient(vertx, profile)
+                    .postAbs(HOST + "/farming/finish")
+                    .putHeaders(headers)
+                    .sendBuffer(Buffer.buffer(payload))
+                    .onSuccess((res) -> {
+                        if (!StatusCode.SUCCESS.equals(res.statusCode()) && !StatusCode.FORBIDDEN.equals(res.statusCode())) {
+                            throw new UnknownException("Failed to claim TimeFarm for phone: " + phone);
+                        }
+
+                        // Reset claimed time
+                        profile.setClaimedAt(0L);
+                        profiles.put(phone, profile);
+
+                        start(phone, profile)
+                                .onSuccess(promise::complete)
+                                .onFailure(promise::fail);
+                    })
+                    .onFailure((err) -> {
+                        log.error("Failed to claim TimeFarm for phone: {}", phone, err);
+                        promise.fail(err);
+                    });
+        }
+
+        return promise.future();
+    }
+
+    @Override
+    public Future<TimeFarmProfile> start(String phone, TimeFarmProfile profile) {
+        log.info("Starting TimeFarm for phone: {} with profile: {}", phone, profile);
+
+        var headers = getHeaders();
+        var payload = "{}";
+        headers.set("Content-Length", String.valueOf(payload.length()));
+
+        var promise = Promise.<TimeFarmProfile>promise();
+
+        ClientUtil.getWebClient(vertx, profile)
+                .postAbs(HOST + "/farming/start")
+                .putHeaders(headers)
+                .send()
+                .onSuccess((res) -> {
+                    if (!StatusCode.SUCCESS.equals(res.statusCode())) {
+                        throw new UnknownException("Failed to start TimeFarm for phone: " + phone);
+                    }
+
+                    var body = res.bodyAsJsonObject();
+                    log.info("TimeFarm start response: {}", body);
+
+                    // Calculate the time when farming is over.
+                    appendFarmedAt(profile, body);
+
+                    // Update profile
+                    profiles.put(phone, appendFarmedAt(profile, body));
+
+                    promise.complete(profile);
+                })
+                .onFailure((err) -> {
+                    log.error("Failed to start TimeFarm for phone: {}", phone, err);
+                    promise.fail(err);
+                });
+
+        return promise.future();
+    }
+
     private MultiMap getHeaders() {
         final var headers = MultiMap.caseInsensitiveMultiMap();
         headers.add("Host", "tg-bot-tap.laborx.io");
         headers.add("Connection", "keep-alive");
-        headers.add("User-Agent", "");
         headers.add("Content-Type", "text/plain;charset=UTF-8");
         headers.add("Accept", "*/*");
+//        headers.add("Accept-Encoding", "gzip, deflate, br");
+        headers.add("Accept-Language", "en,en-US;q=0.9");
         headers.add("Origin", "https://tg-tap-miniapp.laborx.io");
         headers.add("X-Requested-With", "org.telegram.messenger");
         headers.add("Sec-Fetch-Site", "same-site");
         headers.add("Sec-Fetch-Mode", "cors");
         headers.add("Sec-Fetch-Dest", "empty");
+        headers.add("Sec-ch-ua", "\"Google Chrome\";v=\"89\", \"Chromium\";v=\"89\", \";Not A Brand\";v=\"99\"");
+        headers.add("Sec-ch-ua-mobile", "?0");
+        headers.add("Sec-ch-ua-platform", "\"Windows\"");
         headers.add("Referer", "https://tg-tap-miniapp.laborx.io/");
-        headers.add("Accept-Encoding", "gzip, deflate");
-        headers.add("Accept-Language", "en,en-US;q=0.9");
+        headers.add("priority", "u=1, i");
         headers.add("User-Agent", RandomUserAgent.getRandomUserAgent());
         return headers;
+    }
+
+    private TimeFarmProfile appendFarmedAt(TimeFarmProfile profile, JsonObject body) {
+        var farmingDurationInSec = body.getLong("farmingDurationInSec");
+        var activeFarmingStartedAt = body.getString("activeFarmingStartedAt");
+        var milliseconds = Instant.parse(activeFarmingStartedAt).toEpochMilli() - Duration.ofHours(7).toMillis();
+        var farmedAt = milliseconds + Duration.ofSeconds(farmingDurationInSec).toMillis();
+        profile.setClaimedAt(farmedAt);
+        return profile;
     }
 }

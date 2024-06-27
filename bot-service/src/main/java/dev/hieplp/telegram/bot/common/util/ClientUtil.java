@@ -10,9 +10,12 @@ public class ClientUtil {
     public static WebClient getWebClient(Vertx vertx, CommonProfile profile) {
         var webClientOptions = new WebClientOptions();
         webClientOptions.setUserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36 Edg/125.0.0.0");
+        webClientOptions.setDecompressionSupported(true);
         if (ObjectUtils.isNotEmpty(profile.getProxy())) {
             webClientOptions.setProxyOptions(profile.getProxy().toProxyOptions());
         }
         return WebClient.create(vertx, webClientOptions);
     }
+
+
 }

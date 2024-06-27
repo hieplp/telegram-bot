@@ -90,7 +90,7 @@
     "profiles": [
       {
         "phone": "84926756346",
-        "queryId": "query_id=AAGsZVUUAwAAAKxlVRS4PHkn&user=%7B%22id%22%3A6783591852%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22Ly%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719417812&hash=9a401f3d26a96df05866c5d630ac9af9583bd42eacef3f95a9bd6a1a621c7b2c",
+        "queryId": "query_id=AAHHjYEOAwAAAMeNgQ4Ctatt&user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719493010&hash=063ccad49007cd3d32216d580fcf896fb07e9afd724076342a2da52961f89973",
         "proxy": {
           "host": "157.20.225.24",
           "port": 24572,
@@ -102,14 +102,24 @@
   },
   "gameeConfig": {
     "profiles": [
+      //      {
+      //        "phone": "84567431562",
+      //        "queryId": "query_id=AAGsZVUUAwAAAKxlVRS4PHkn&user=%7B%22id%22%3A6783591852%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22Ly%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719417812&hash=9a401f3d26a96df05866c5d630ac9af9583bd42eacef3f95a9bd6a1a621c7b2c",
+      //        "proxy": {
+      //          "host": "157.20.225.24",
+      //          "port": 24572,
+      //          "username": "wfoz0487",
+      //          "password": "NIHvsw0214"
+      //        }
+      //      },
       {
         "phone": "84926756346",
-        "queryId": "query_id=AAGsZVUUAwAAAKxlVRS4PHkn&user=%7B%22id%22%3A6783591852%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22Ly%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719417812&hash=9a401f3d26a96df05866c5d630ac9af9583bd42eacef3f95a9bd6a1a621c7b2c",
+        "queryId": "query_id=AAGsZVUUAwAAAKxlVRSsDAgz&user=%7B%22id%22%3A6783591852%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22Ly%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719498398&hash=8b863da6e0eb953fd31d443d018a0db4b423e4f6c878af63fc82d22db6ee63ae",
         "proxy": {
-          "host": "157.20.225.24",
-          "port": 24572,
-          "username": "wfoz0487",
-          "password": "NIHvsw0214"
+          "host": "103.39.125.43",
+          "port": 37620,
+          "username": "xjhy7I6h",
+          "password": "xJHY7I6H"
         }
       }
     ]
