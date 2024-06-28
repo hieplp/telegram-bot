@@ -6,9 +6,10 @@
     "maxPoint": 300,
     "profiles": [
       {
-        "phone": "+84567431562",
-        "queryId": "query_id=AAHHjYEOAwAAAMeNgQ4xYZH0&user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22vi%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719676573&hash=b5f0bf69a477545b8b9b2c8412c3ea083761e12e9107ec5ea3dd8180e118a57c",
-        "gamePlayed": true,
+        "phone": "+84564939780",
+        "queryId": "query_id=AAG9BkMnAwAAAL0GQyda3HXL&user=%7B%22id%22%3A7101155005%2C%22first_name%22%3A%22L%C3%BD%20Th%E1%BB%8B%20Mai%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719504554&hash=566529f116b27c67b257f4f493caafadf56bc8eefb731ef13af17693059aa9d9",
+        "taskSolved": false,
+        "gamePlayed": false,
         "proxy": {
           "host": "103.209.61.238",
           "port": 50029,
@@ -22,8 +23,12 @@
     "durationInMinutes": 20,
     "profiles": [
       {
-        "phone": "84567431562",
-        "queryId": "query_id=AAHHjYEOAwAAAMeNgQ56Zyyw&user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719413246&hash=2511e10704e81f58b5a02300d65c7ee4c3ef88baabe18dcbc8a568acb9fc6c56",
+        "phone": "+84335452591",
+        "queryId": "query_id=AAHAZtx_AgAAAMBm3H9s2XgQ&user=%7B%22id%22%3A6440117952%2C%22first_name%22%3A%22%24PRETON%22%2C%22last_name%22%3A%22W-COIN%22%2C%22username%22%3A%22Hieplp%22%2C%22language_code%22%3A%22vi%22%2C%22is_premium%22%3Atrue%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719503238&hash=cdf63df010381c0954ac4dc038d8ab98b7a2122fe0e85eb1db6e780683b73a2a"
+      },
+      {
+        "phone": "+84565608628",
+        "queryId": "query_id=AAEKG0IhAwAAAAobQiEb_yNh&user=%7B%22id%22%3A7000431370%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22vi%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719503299&hash=0a75db53f41b406e30ff690272ab9b33930ba56bfd10d7203cf11c1970a22a89",
         "proxy": {
           "host": "157.20.225.24",
           "port": 24572,
@@ -32,8 +37,8 @@
         }
       },
       {
-        "phone": "84926756346",
-        "queryId": "query_id=AAGsZVUUAwAAAKxlVRS4PHkn&user=%7B%22id%22%3A6783591852%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22Ly%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719417812&hash=9a401f3d26a96df05866c5d630ac9af9583bd42eacef3f95a9bd6a1a621c7b2c",
+        "phone": "+84564939780",
+        "queryId": "query_id=AAG9BkMnAwAAAL0GQyeK-XHA&user=%7B%22id%22%3A7101155005%2C%22first_name%22%3A%22L%C3%BD%20Th%E1%BB%8B%20Mai%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719503338&hash=438851c80002723578ca45283876901fbcc3c264c34d46b98a9155a586eb36a7",
         "proxy": {
           "host": "157.20.225.24",
           "port": 24572,
@@ -42,8 +47,8 @@
         }
       },
       {
-        "phone": "84565608628",
-        "queryId": "query_id=AAEKG0IhAwAAAAobQiEoG_JR&user=%7B%22id%22%3A7000431370%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719417932&hash=eb7e2e3844e5844062b569115b8c4edeb1a3a049078e78923c8ea2511f9ade47",
+        "phone": "+84564845299",
+        "queryId": "query_id=AAGobb4-AwAAAKhtvj5F0ddK&user=%7B%22id%22%3A7495118248%2C%22first_name%22%3A%22Tr%C6%B0%C6%A1ng%20Th%E1%BB%8B%20Qu%E1%BB%B3nh%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719503449&hash=0a00e5a1e7b1c0aa4afc451cb136e818fdf9b492f128f432e3b17d6ad6263f41",
         "proxy": {
           "host": "103.184.96.116",
           "port": 31023,
@@ -52,22 +57,203 @@
         }
       },
       {
-        "phone": "84335452591",
-        "queryId": "query_id=AAHAZtx_AgAAAMBm3H-s6j98&user=%7B%22id%22%3A6440117952%2C%22first_name%22%3A%22%24PRETON%22%2C%22last_name%22%3A%22W-COIN%22%2C%22username%22%3A%22Hieplp%22%2C%22language_code%22%3A%22en%22%2C%22is_premium%22%3Atrue%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719417638&hash=9640b05ea15573afd40c17a8d0bbea79822a7ebb5baa705897718dc7dc410da0"
+        "phone": "+84926756346",
+        "queryId": "query_id=AAGsZVUUAwAAAKxlVRQt2UTX&user=%7B%22id%22%3A6783591852%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22Ly%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719503507&hash=306791e04a7ef8cca69605a157bf9b8932d8bd35be38ebb5ef0c114ab2a156f0",
+        "proxy": {
+          "host": "103.184.96.116",
+          "port": 31023,
+          "username": "eguo5167",
+          "password": "ICMbhk5201"
+        }
+      },
+      {
+        "phone": "+84565018860",
+        "queryId": "query_id=AAE3VaAxAwAAADdVoDHfh-Ip&user=%7B%22id%22%3A7275042103%2C%22first_name%22%3A%22Nguy%E1%BB%85n%20T%C3%BA%20%C4%90o%C3%A0n%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719503559&hash=389bc04ae588a2eee4baddadff3141b08ca7f09b4069f60cbb0dfe1a2b6b0e7f",
+        "proxy": {
+          "host": "103.39.125.43",
+          "port": 37620,
+          "username": "xjhy7l6h",
+          "password": "xJHY7l6H"
+        }
+      },
+      {
+        "phone": "+84565081741",
+        "queryId": "query_id=AAF3XfUsAwAAAHdd9SwTfJBk&user=%7B%22id%22%3A7196728695%2C%22first_name%22%3A%22L%C3%BD%20Th%C3%A0nh%20Long%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719503608&hash=bc522eb6ab1ec6cc3c5043faa2efe8ca5e5a9eb81a3612becade2472f6f4b322",
+        "proxy": {
+          "host": "103.39.125.43",
+          "port": 37620,
+          "username": "xjhy7l6h",
+          "password": "xJHY7l6H"
+        }
+      },
+      {
+        "phone": "+84567431562",
+        "queryId": "query_id=AAHHjYEOAwAAAMeNgQ6Ai-Bw&user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22vi%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719503657&hash=430bd2f41518b2fe1bfa733a6cf588220b3512878745a8c1d0feb03858138d9d",
+        "proxy": {
+          "host": "103.209.61.238",
+          "port": 50029,
+          "username": "pwam5y8d",
+          "password": "pWaM5y8d"
+        }
+      },
+      {
+        "phone": "+84565356605",
+        "queryId": "query_id=AAFvwos7AwAAAG_Cizshp5Hl&user=%7B%22id%22%3A7441465967%2C%22first_name%22%3A%22%C4%90%E1%BA%B7ng%20Th%C3%A1i%20L%C3%A2m%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719503723&hash=6244b20385c48f28b632236266b941a6a64a992db41c0ad5d59bf3015428e639",
+        "proxy": {
+          "host": "103.209.61.238",
+          "port": 50029,
+          "username": "pwam5y8d",
+          "password": "pWaM5y8d"
+        }
+      },
+      {
+        "phone": "+84528781151",
+        "queryId": "query_id=AAFCfLozAwAAAEJ8ujPZrJCR&user=%7B%22id%22%3A7310310466%2C%22first_name%22%3A%22Tr%E1%BA%A7n%20Nh%E1%BA%ADt%20Du%E1%BA%ADt%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719584848&hash=7de2ea3963948cf97131ed33e4b6bde68e6ad721a7eca03c1b6ff191a7a3313d",
+        "proxy": {
+          "host": "203.175.96.247",
+          "port": 36254,
+          "username": "bestproxy.vn",
+          "password": "555tnes1"
+        }
+      },
+      {
+        "phone": "+84566265035",
+        "queryId": "query_id=AAEOqvUvAwAAAA6q9S8Gxrdi&user=%7B%22id%22%3A7247079950%2C%22first_name%22%3A%22Ho%C3%A0ng%20Th%E1%BB%8B%20Li%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719585014&hash=6cdb2001636e58e0543f5f4f7114da99122988fb02455466e0ecfcfbf1885b1f",
+        "proxy": {
+          "host": "203.175.96.247",
+          "port": 36254,
+          "username": "bestproxy.vn",
+          "password": "555tnes1"
+        }
+      },
+      {
+        "phone": "+84565703310",
+        "queryId": "query_id=AAFRynEyAwAAAFHKcTIRNc9J&user=%7B%22id%22%3A7288769105%2C%22first_name%22%3A%22Ph%E1%BA%A1m%20Th%E1%BB%8B%20H%E1%BA%B1ng%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719585082&hash=e579d5eaddaacebdd9a12083e366af13e28145fb39a6c8b5c52e79056f2729e8",
+        "proxy": {
+          "host": "203.175.96.247",
+          "port": 36254,
+          "username": "bestproxy.vn",
+          "password": "555tnes1"
+        }
       }
     ]
   },
   "arixConfig": {
     "durationInMinutes": 30,
     "profiles": [
+      {"phone": "+84335452591", "queryId": "6440117952"},
       {
-        "phone": "84567431562",
-        "queryId": "6685822407",
+        "phone": "+84335452591",
+        "queryId": "6440117952"
+      },
+      {
+        "phone": "+84565608628",
+        "queryId": "7000431370",
         "proxy": {
           "host": "157.20.225.24",
           "port": 24572,
           "username": "wfoz0487",
           "password": "NIHvsw0214"
+        }
+      },
+      {
+        "phone": "+84564939780",
+        "queryId": "7101155005",
+        "proxy": {
+          "host": "157.20.225.24",
+          "port": 24572,
+          "username": "wfoz0487",
+          "password": "NIHvsw0214"
+        }
+      },
+      {
+        "phone": "+84564845299",
+        "queryId": "7495118248",
+        "proxy": {
+          "host": "103.184.96.116",
+          "port": 31023,
+          "username": "eguo5167",
+          "password": "ICMbhk5201"
+        }
+      },
+      {
+        "phone": "+84926756346",
+        "queryId": "6783591852",
+        "proxy": {
+          "host": "103.184.96.116",
+          "port": 31023,
+          "username": "eguo5167",
+          "password": "ICMbhk5201"
+        }
+      },
+      {
+        "phone": "+84565018860",
+        "queryId": "7275042103",
+        "proxy": {
+          "host": "103.39.125.43",
+          "port": 37620,
+          "username": "xjhy7l6h",
+          "password": "xJHY7l6H"
+        }
+      },
+      {
+        "phone": "++84565081741",
+        "queryId": "7196728695",
+        "proxy": {
+          "host": "103.39.125.43",
+          "port": 37620,
+          "username": "xjhy7l6h",
+          "password": "xJHY7l6H"
+        }
+      },
+      {
+        "phone": "+84567431562",
+        "queryId": "6685822407",
+        "proxy": {
+          "host": "103.209.61.238",
+          "port": 50029,
+          "username": "pwam5y8d",
+          "password": "pWaM5y8d"
+        }
+      },
+      {
+        "phone": "+84565356605",
+        "queryId": "7441465967",
+        "proxy": {
+          "host": "103.209.61.238",
+          "port": 50029,
+          "username": "pwam5y8d",
+          "password": "pWaM5y8d"
+        }
+      },
+      {
+        "phone": "+84528781151",
+        "queryId": "7310310466",
+        "proxy": {
+          "host": "203.175.96.247",
+          "port": 36254,
+          "username": "bestproxy.vn",
+          "password": "555tnes1"
+        }
+      },
+      {
+        "phone": "+84566265035",
+        "queryId": "7247079950",
+        "proxy": {
+          "host": "203.175.96.247",
+          "port": 36254,
+          "username": "bestproxy.vn",
+          "password": "555tnes1"
+        }
+      },
+      {
+        "phone": "+84565703310",
+        "queryId": "7288769105",
+        "proxy": {
+          "host": "203.175.96.247",
+          "port": 36254,
+          "username": "bestproxy.vn",
+          "password": "555tnes1"
         }
       }
     ]
@@ -76,8 +262,118 @@
     "durationInMinutes": 35,
     "profiles": [
       {
-        "phone": "84926756346",
-        "queryId": "query_id=AAGsZVUUAwAAAKxlVRS4PHkn&user=%7B%22id%22%3A6783591852%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22Ly%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719417812&hash=9a401f3d26a96df05866c5d630ac9af9583bd42eacef3f95a9bd6a1a621c7b2c"
+        "phone": "+84335452591",
+        "queryId": "user=%7B%22id%22%3A6440117952%2C%22first_name%22%3A%22%24PRETON%22%2C%22last_name%22%3A%22W-COIN%22%2C%22username%22%3A%22Hieplp%22%2C%22language_code%22%3A%22en%22%2C%22is_premium%22%3Atrue%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=1424037534559100337&chat_type=sender&auth_date=1719587179&hash=1f9bccaaafa47629b96c8e154853031a9f4612c101fa03b2741741e422d6bc24"
+      },
+      {
+        "phone": "+84565608628",
+        "queryId": "user=%7B%22id%22%3A7000431370%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22vi%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-7438710636190603974&chat_type=sender&auth_date=1719587221&hash=5679eb06a6190983888ba6f36a3d284f3feb1ecc5934e94ffc5cc27ec35378be",
+        "proxy": {
+          "host": "157.20.225.24",
+          "port": 24572,
+          "username": "wfoz0487",
+          "password": "NIHvsw0214"
+        }
+      },
+      {
+        "phone": "+84564939780",
+        "queryId": "user=%7B%22id%22%3A7101155005%2C%22first_name%22%3A%22L%C3%BD%20Th%E1%BB%8B%20Mai%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=6720582577148482562&chat_type=sender&auth_date=1719587071&hash=008d377a62b1e4c1c996f17445be70dfc48916bd0ff2acba17d2bcb4565200ee",
+        "proxy": {
+          "host": "157.20.225.24",
+          "port": 24572,
+          "username": "wfoz0487",
+          "password": "NIHvsw0214"
+        }
+      },
+      {
+        "phone": "+84564845299",
+        "queryId": "user=%7B%22id%22%3A7495118248%2C%22first_name%22%3A%22Tr%C6%B0%C6%A1ng%20Th%E1%BB%8B%20Qu%E1%BB%B3nh%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=2615184037272454452&chat_type=sender&auth_date=1719587034&hash=3620c84894d14d009c4458222936ce7dcff62830896ae2be5149d9c40d5edf0b",
+        "proxy": {
+          "host": "103.184.96.116",
+          "port": 31023,
+          "username": "eguo5167",
+          "password": "ICMbhk5201"
+        }
+      },
+      {
+        "phone": "+84926756346",
+        "queryId": "user=%7B%22id%22%3A6783591852%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22Ly%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=4631752281014502225&chat_type=sender&auth_date=1719587000&hash=b9dbe16982e491edd5bfdf48a7d60b65c4d267e1f746f2a013e9447ff829b0ed",
+        "proxy": {
+          "host": "103.184.96.116",
+          "port": 31023,
+          "username": "eguo5167",
+          "password": "ICMbhk5201"
+        }
+      },
+      {
+        "phone": "+84565018860",
+        "queryId": "user=%7B%22id%22%3A7275042103%2C%22first_name%22%3A%22Nguy%E1%BB%85n%20T%C3%BA%20%C4%90o%C3%A0n%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=7235763435729345458&chat_type=sender&auth_date=1719586945&hash=8a652451d36f29efd7e0db36338ee5c7f3d38aaff097a6e50df2f23736f56668",
+        "proxy": {
+          "host": "103.39.125.43",
+          "port": 37620,
+          "username": "xjhy7l6h",
+          "password": "xJHY7l6H"
+        }
+      },
+      {
+        "phone": "+84565081741",
+        "queryId": "user=%7B%22id%22%3A7196728695%2C%22first_name%22%3A%22L%C3%BD%20Th%C3%A0nh%20Long%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-2543548843559589052&chat_type=sender&auth_date=1719586892&hash=15956b2b298b3332b287392a731a174aadd37021b2af3ab4d112c0544afaed69",
+        "proxy": {
+          "host": "103.39.125.43",
+          "port": 37620,
+          "username": "xjhy7l6h",
+          "password": "xJHY7l6H"
+        }
+      },
+      {
+        "phone": "+84567431562",
+        "queryId": "user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-7751499877798158095&chat_type=sender&auth_date=1719586651&hash=569b00a65d078fc4abb8d4d91b0d5640a71d7c4a48882445995dc5955f462237",
+        "proxy": {
+          "host": "103.209.61.238",
+          "port": 50029,
+          "username": "pwam5y8d",
+          "password": "pWaM5y8d"
+        }
+      },
+      {
+        "phone": "+84565356605",
+        "queryId": "user=%7B%22id%22%3A7441465967%2C%22first_name%22%3A%22%C4%90%E1%BA%B7ng%20Th%C3%A1i%20L%C3%A2m%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=2555020595899168325&chat_type=sender&auth_date=1719586701&hash=69c42f4933c76a91b28adfa83aa4dd826fcc546117cdf0187d169f300d09e240",
+        "proxy": {
+          "host": "103.209.61.238",
+          "port": 50029,
+          "username": "pwam5y8d",
+          "password": "pWaM5y8d"
+        }
+      },
+      {
+        "phone": "+84528781151",
+        "queryId": "user=%7B%22id%22%3A7310310466%2C%22first_name%22%3A%22Tr%E1%BA%A7n%20Nh%E1%BA%ADt%20Du%E1%BA%ADt%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-6380636937725319101&chat_type=channel&start_param=ff89eb104ee4546108bd876b8f340c2e&auth_date=1719586470&hash=fdcb06c7e319da41db7721e1e933fca9906fc3c48b59804845e3260342274a12",
+        "proxy": {
+          "host": "203.175.96.247",
+          "port": 36254,
+          "username": "bestproxy.vn",
+          "password": "555tnes1"
+        }
+      },
+      {
+        "phone": "+84566265035",
+        "queryId": "user=%7B%22id%22%3A7247079950%2C%22first_name%22%3A%22Ho%C3%A0ng%20Th%E1%BB%8B%20Li%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-6380636937725319101&chat_type=channel&start_param=ff89eb104ee4546108bd876b8f340c2e&auth_date=1719586308&hash=5ad9479ddf351c7c8303c9b3dd27ca68e6ed9a2c84b45cfd8d0651d0c61b6c68",
+        "proxy": {
+          "host": "203.175.96.247",
+          "port": 36254,
+          "username": "bestproxy.vn",
+          "password": "555tnes1"
+        }
+      },
+      {
+        "phone": "+84565703310",
+        "queryId": "user=%7B%22id%22%3A7288769105%2C%22first_name%22%3A%22Ph%E1%BA%A1m%20Th%E1%BB%8B%20H%E1%BA%B1ng%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-6920525355422889268&chat_type=sender&auth_date=1719586234&hash=c62503264a95f9ce1d2391bddc8176f465996dc60c1dee66279ba243638a683f",
+        "proxy": {
+          "host": "203.175.96.247",
+          "port": 36254,
+          "username": "bestproxy.vn",
+          "password": "555tnes1"
+        }
       }
     ]
   },
@@ -85,29 +381,123 @@
     "durationInMinutes": 40,
     "profiles": [
       {
-        "phone": "84926756346",
-        "queryId": "query_id=AAHHjYEOAwAAAMeNgQ4Ctatt&user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719493010&hash=063ccad49007cd3d32216d580fcf896fb07e9afd724076342a2da52961f89973",
+        "phone": "+84335452591",
+        "queryId": "query_id=AAHAZtx_AgAAAMBm3H-XXtdj&user=%7B%22id%22%3A6440117952%2C%22first_name%22%3A%22%24PRETON%22%2C%22last_name%22%3A%22W-COIN%22%2C%22username%22%3A%22Hieplp%22%2C%22language_code%22%3A%22vi%22%2C%22is_premium%22%3Atrue%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719503812&hash=ef69af74965bc819048f59fc8005d1c02e772fbdbfa5b82cf163a06796d7e321"
+      },
+      {
+        "phone": "+84565608628",
+        "queryId": "query_id=AAEKG0IhAwAAAAobQiEejYH-&user=%7B%22id%22%3A7000431370%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22vi%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719503883&hash=cac49881b2f68871ba5ee045b323d51450cf43440f5addcaf73ed05b961c4c02",
         "proxy": {
           "host": "157.20.225.24",
           "port": 24572,
           "username": "wfoz0487",
           "password": "NIHvsw0214"
         }
+      },
+      {
+        "phone": "+84564939780",
+        "queryId": "query_id=AAG9BkMnAwAAAL0GQyf7Mnuc&user=%7B%22id%22%3A7101155005%2C%22first_name%22%3A%22L%C3%BD%20Th%E1%BB%8B%20Mai%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719503913&hash=51a143e7bcf0e50a38802aa0da5184bf84773ba5c2242a23fecae019adc33765",
+        "proxy": {
+          "host": "157.20.225.24",
+          "port": 24572,
+          "username": "wfoz0487",
+          "password": "NIHvsw0214"
+        }
+      },
+      {
+        "phone": "+84564845299",
+        "queryId": "query_id=AAGobb4-AwAAAKhtvj4a397J&user=%7B%22id%22%3A7495118248%2C%22first_name%22%3A%22Tr%C6%B0%C6%A1ng%20Th%E1%BB%8B%20Qu%E1%BB%B3nh%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719503947&hash=2ddf1637b3322b96f90c8aa5b19aaed74fac3504f59b9fe363f3f82fe4f15a61",
+        "proxy": {
+          "host": "103.184.96.116",
+          "port": 31023,
+          "username": "eguo5167",
+          "password": "ICMbhk5201"
+        }
+      },
+      {
+        "phone": "+84926756346",
+        "queryId": "query_id=AAGsZVUUAwAAAKxlVRSksPfj&user=%7B%22id%22%3A6783591852%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22Ly%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719503985&hash=4366e3e10b06493f7ec3f6d6824714f79408bc930f3074ca8440e2f663d9d34f",
+        "proxy": {
+          "host": "103.184.96.116",
+          "port": 31023,
+          "username": "eguo5167",
+          "password": "ICMbhk5201"
+        }
+      },
+      {
+        "phone": "+84565018860",
+        "queryId": "query_id=AAE3VaAxAwAAADdVoDGS6LJX&user=%7B%22id%22%3A7275042103%2C%22first_name%22%3A%22Nguy%E1%BB%85n%20T%C3%BA%20%C4%90o%C3%A0n%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719504032&hash=df0dbc5d3d9cdd4c2c7056a43a37c798dc399947dc257239f1101e1823fe4e99",
+        "proxy": {
+          "host": "103.39.125.43",
+          "port": 37620,
+          "username": "xjhy7l6h",
+          "password": "xJHY7l6H"
+        }
+      },
+      {
+        "phone": "+84565081741",
+        "queryId": "query_id=AAF3XfUsAwAAAHdd9SzTib4N&user=%7B%22id%22%3A7196728695%2C%22first_name%22%3A%22L%C3%BD%20Th%C3%A0nh%20Long%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719504063&hash=7710dbea15aa5807f730bc03a160dc46c4291838e3169ee718bef23788eccbd6",
+        "proxy": {
+          "host": "103.39.125.43",
+          "port": 37620,
+          "username": "xjhy7l6h",
+          "password": "xJHY7l6H"
+        }
+      },
+      {
+        "phone": "+84567431562",
+        "queryId": "query_id=AAHHjYEOAwAAAMeNgQ61AO4A&user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22vi%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719504201&hash=5a538674339a27ae62e83d97578c0776b8c2b32cc3dccdc15971a05484a9e7cb",
+        "proxy": {
+          "host": "103.209.61.238",
+          "port": 50029,
+          "username": "pwam5y8d",
+          "password": "pWaM5y8d"
+        }
+      },
+      {
+        "phone": "+84565356605",
+        "queryId": "query_id=AAFvwos7AwAAAG_Cizvz8E1a&user=%7B%22id%22%3A7441465967%2C%22first_name%22%3A%22%C4%90%E1%BA%B7ng%20Th%C3%A1i%20L%C3%A2m%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719504242&hash=3dd3d036445509c8e1862871e2f51e7a61976749b7a147aa9d83c3aa7492869a",
+        "proxy": {
+          "host": "103.209.61.238",
+          "port": 50029,
+          "username": "pwam5y8d",
+          "password": "pWaM5y8d"
+        }
+      },
+      {
+        "phone": "+84528781151",
+        "queryId": "query_id=AAFCfLozAwAAAEJ8ujOgsLTW&user=%7B%22id%22%3A7310310466%2C%22first_name%22%3A%22Tr%E1%BA%A7n%20Nh%E1%BA%ADt%20Du%E1%BA%ADt%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719585992&hash=f94c36128e1c92426c6a6e702a98c27e7556ecbde9c5e632fab491bcc9047a5a",
+        "proxy": {
+          "host": "203.175.96.247",
+          "port": 36254,
+          "username": "bestproxy.vn",
+          "password": "555tnes1"
+        }
+      },
+      {
+        "phone": "+84566265035",
+        "queryId": "query_id=AAEOqvUvAwAAAA6q9S9kgSQN&user=%7B%22id%22%3A7247079950%2C%22first_name%22%3A%22Ho%C3%A0ng%20Th%E1%BB%8B%20Li%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719586014&hash=72b5ccc088e9fd95ab6e423fb24805ae7e2c1a89740fb1e3e3c3a9b0dd26d1b7",
+        "proxy": {
+          "host": "203.175.96.247",
+          "port": 36254,
+          "username": "bestproxy.vn",
+          "password": "555tnes1"
+        }
+      },
+      {
+        "phone": "+84565703310",
+        "queryId": "query_id=AAFRynEyAwAAAFHKcTIP5H-S&user=%7B%22id%22%3A7288769105%2C%22first_name%22%3A%22Ph%E1%BA%A1m%20Th%E1%BB%8B%20H%E1%BA%B1ng%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719585891&hash=768974010155ae1e3df155756f2c31b72b9702e1dcd6ebeffaa5a63220ae8c1f",
+        "proxy": {
+          "host": "203.175.96.247",
+          "port": 36254,
+          "username": "bestproxy.vn",
+          "password": "555tnes1"
+        }
       }
     ]
   },
   "gameeConfig": {
     "profiles": [
-      //      {
-      //        "phone": "84567431562",
-      //        "queryId": "query_id=AAGsZVUUAwAAAKxlVRS4PHkn&user=%7B%22id%22%3A6783591852%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22Ly%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719417812&hash=9a401f3d26a96df05866c5d630ac9af9583bd42eacef3f95a9bd6a1a621c7b2c",
-      //        "proxy": {
-      //          "host": "157.20.225.24",
-      //          "port": 24572,
-      //          "username": "wfoz0487",
-      //          "password": "NIHvsw0214"
-      //        }
-      //      },
       {
         "phone": "84926756346",
         "queryId": "query_id=AAGsZVUUAwAAAKxlVRSsDAgz&user=%7B%22id%22%3A6783591852%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22Ly%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719498398&hash=8b863da6e0eb953fd31d443d018a0db4b423e4f6c878af63fc82d22db6ee63ae",
