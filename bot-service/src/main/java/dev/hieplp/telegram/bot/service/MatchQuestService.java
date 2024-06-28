@@ -11,4 +11,10 @@ public interface MatchQuestService {
     void claim(String phone);
 
     Future<MatchQuestProfile> login(String phone, MatchQuestProfile profile);
+
+    Future<MatchQuestProfile> getReward(String phone, MatchQuestProfile profile);
+
+    Future<MatchQuestProfile> startFarming(String phone, MatchQuestProfile profile);
+
+    Future<MatchQuestProfile> claim(String phone, MatchQuestProfile profile);
 }

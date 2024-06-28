@@ -1,6 +1,7 @@
 package dev.hieplp.telegram.bot.service.impl;
 
 import dev.hieplp.telegram.bot.common.constant.StatusCode;
+import dev.hieplp.telegram.bot.common.exception.UnknownException;
 import dev.hieplp.telegram.bot.common.model.MatchQuestProfile;
 import dev.hieplp.telegram.bot.common.util.ClientUtil;
 import dev.hieplp.telegram.bot.service.MatchQuestService;
@@ -14,6 +15,7 @@ import org.apache.commons.lang3.ObjectUtils;
 
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -73,14 +75,32 @@ public class MatchQuestServiceImpl implements MatchQuestService {
 
         login(phone, profile)
                 .onSuccess((result) -> {
-                    log.info("Logged in MatchQuest for phone: {} with result: {}", phone, result);
+                    log.debug("Logged in MatchQuest for phone: {} with result: {}", phone, result);
+                    getReward(phone, result)
+                            .onSuccess((res) -> {
+                                log.debug("Claimed token for phone: {}", phone);
+                                claim(phone, res)
+                                        .onSuccess((claimRes) -> {
+                                            log.debug("Claimed MatchQuest reward for phone: {}", phone);
+                                            startFarming(phone, claimRes)
+                                                    .onSuccess((farmRes) -> log.debug("Started farming for phone: {}", phone))
+                                                    .onFailure((err) -> log.error("Failed to start farming for phone: {}", phone, err));
+                                        })
+                                        .onFailure((err) -> log.error("Failed to claim token for phone: {}", phone, err));
+                            })
+                            .onFailure((err) -> log.error("Failed to claim token for phone: {}", phone, err));
                 })
-                .onFailure((err) -> log.error("Failed to login MatchQuest for phone: {}", phone));
+                .onFailure((err) -> log.error("Failed to login MatchQuest for phone: {}", phone, err));
     }
 
     @Override
     public Future<MatchQuestProfile> login(String phone, MatchQuestProfile profile) {
         log.info("Logging in MatchQuest for phone: {} with profile: {}", phone, profile);
+
+        if (ObjectUtils.isNotEmpty(profile.getAccessToken()) && profile.getExpiredAt() > System.currentTimeMillis()) {
+            log.info("MatchQuest token is still valid for phone: {}", phone);
+            return Future.succeededFuture(profile);
+        }
 
         var promise = Promise.<MatchQuestProfile>promise();
 
@@ -103,6 +123,16 @@ public class MatchQuestServiceImpl implements MatchQuestService {
                     }
 
                     var body = res.bodyAsJsonObject();
+                    var data = body.getJsonObject("data");
+
+                    // By default, MatchQuest token last 7 days. But we should renew it every 3 days
+                    var token = data.getString("token");
+                    var expiredAt = System.currentTimeMillis() + Duration.ofDays(3).toMillis();
+                    profile.setAccessToken(token);
+                    profile.setExpiredAt(expiredAt);
+
+                    // Update profile
+                    profiles.put(phone, profile);
 
                     promise.complete(profile);
                 })
@@ -112,6 +142,80 @@ public class MatchQuestServiceImpl implements MatchQuestService {
                 });
 
         return promise.future();
+    }
+
+    @Override
+    public Future<MatchQuestProfile> getReward(String phone, MatchQuestProfile profile) {
+        log.info("Getting reward for phone: {} with profile: {}", phone, profile);
+
+        if (profile.getNextClaimedAt() > System.currentTimeMillis()) {
+            log.info("Next claimed time ({}) is not reached for phone: {}", profile.getNextClaimedAt(), phone);
+            return Future.succeededFuture(profile);
+        }
+
+        var promise = Promise.<MatchQuestProfile>promise();
+        var payload = getAuthPayload(profile);
+        ClientUtil.getWebClient(vertx, profile)
+                .postAbs(HOST + "/point/reward")
+                .putHeaders(getHeaders(profile, payload))
+                .sendJsonObject(payload)
+                .onSuccess((res) -> {
+                    if (!StatusCode.SUCCESS.equals(res.statusCode())) {
+                        throw new RuntimeException("Failed to get reward for phone: " + phone + ", status code: " + res.statusCode());
+                    }
+
+                    var body = res.bodyAsJsonObject();
+                    log.info("Get reward response: {}", body);
+
+                    var data = body.getJsonObject("data");
+
+                    var nextClaimedAt = data.getLong("next_claim_timestamp");
+                    profile.setNextClaimedAt(nextClaimedAt);
+
+                    // Update profile
+                    profiles.put(phone, profile);
+
+                    promise.complete(profile);
+                })
+                .onFailure((err) -> {
+                    log.error("Failed to get reward for phone: {}", phone, err);
+                    promise.fail(err);
+                });
+
+        return promise.future();
+    }
+
+    @Override
+    public Future<MatchQuestProfile> startFarming(String phone, MatchQuestProfile profile) {
+        log.info("Starting farming for phone: {} with profile: {}", phone, profile);
+        return handleCommonRequest(phone, profile, "/point/farming/start");
+    }
+
+
+    @Override
+    public Future<MatchQuestProfile> claim(String phone, MatchQuestProfile profile) {
+        log.info("Claiming MatchQuest reward for phone: {} with profile: {}", phone, profile);
+        return handleCommonRequest(phone, profile, "/point/reward/claim");
+    }
+
+    private Promise<MatchQuestProfile> initAuthRequest(String phone, MatchQuestProfile profile) {
+        var promise = Promise.<MatchQuestProfile>promise();
+
+        if (profile.getNextClaimedAt() > System.currentTimeMillis()) {
+            log.info("Next claimed time ({}) is not reached for phone: {}", profile.getNextClaimedAt(), phone);
+            promise.complete(profile);
+            return promise;
+        }
+
+
+        var payload = new JsonObject();
+        payload.put("uid", profile.getUid());
+
+        var headers = getHeaders();
+        headers.add("authorization", profile.getAccessToken());
+        headers.add("Content-Length", String.valueOf(payload.toBuffer().length()));
+
+        return promise;
     }
 
     private MultiMap getHeaders() {
@@ -129,5 +233,56 @@ public class MatchQuestServiceImpl implements MatchQuestService {
         headers.add("referer", "https://tgapp.matchain.io/");
         headers.add("accept-language", "en,en-US;q=0.9");
         return headers;
+    }
+
+    private MultiMap getHeaders(MatchQuestProfile profile, JsonObject payload) {
+        var headers = getHeaders();
+        headers.add("authorization", profile.getAccessToken());
+        headers.add("Content-Length", String.valueOf(payload.toBuffer().length()));
+        return headers;
+    }
+
+    private JsonObject getAuthPayload(MatchQuestProfile profile) {
+        var payload = new JsonObject();
+        payload.put("uid", profile.getUid());
+        return payload;
+    }
+
+    private Future<MatchQuestProfile> handleCommonRequest(String phone, MatchQuestProfile profile, String path) {
+        log.info("Handling common request for phone: {} with profile: {}", phone, profile);
+
+        if (profile.getNextClaimedAt() > System.currentTimeMillis()) {
+            log.info("Next claimed time ({}) is not reached for phone: {}", profile.getNextClaimedAt(), phone);
+            return Future.succeededFuture(profile);
+        }
+
+        var promise = Promise.<MatchQuestProfile>promise();
+        var payload = getAuthPayload(profile);
+        ClientUtil.getWebClient(vertx, profile)
+                .postAbs(HOST + path)
+                .putHeaders(getHeaders(profile, payload))
+                .sendJsonObject(payload)
+                .onSuccess((res) -> {
+                    if (!StatusCode.SUCCESS.equals(res.statusCode())) {
+                        throw new UnknownException("Failed to handle common request for phone: " + phone + ", status code: " + res.statusCode());
+                    }
+
+                    var body = res.bodyAsJsonObject();
+                    log.info("Claim token response: {}", body);
+
+                    // Reset claimed time
+                    profile.setNextClaimedAt(0L);
+
+                    // Update profile
+                    profiles.put(phone, profile);
+
+                    promise.complete(profile);
+                })
+                .onFailure((err) -> {
+                    log.error("Failed to handle common request for phone: {}", phone, err);
+                    promise.fail(err);
+                });
+
+        return promise.future();
     }
 }

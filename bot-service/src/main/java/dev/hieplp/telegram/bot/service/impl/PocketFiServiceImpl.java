@@ -12,6 +12,7 @@ import io.vertx.core.Vertx;
 import io.vertx.core.json.JsonObject;
 import lombok.extern.slf4j.Slf4j;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -78,7 +79,8 @@ public class PocketFiServiceImpl implements PocketFiService {
                     }
 
                     log.info("Claim mining response: {}", res.bodyAsString());
-                    profiles.get(phone).setClaimedAt(getClaimedAt(res.bodyAsJsonObject()));
+                    profile.setClaimedAt(getClaimedAt(res.bodyAsJsonObject()));
+                    profiles.put(phone, profile);
                 })
                 .onFailure((e) -> {
                     log.error("Error when claim mining: {}", e.getMessage());
@@ -106,6 +108,7 @@ public class PocketFiServiceImpl implements PocketFiService {
                     var body = res.bodyAsJsonObject();
                     log.info("User mining information: {}", body);
                     profile.setClaimedAt(getClaimedAt(body));
+                    profiles.put(phone, profile);
 
                     promise.complete(profile);
                 })

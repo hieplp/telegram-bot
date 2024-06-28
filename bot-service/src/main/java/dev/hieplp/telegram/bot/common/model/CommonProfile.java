@@ -9,5 +9,6 @@ public class CommonProfile {
     private String queryId;
     private String accessToken;
     private String refreshToken;
+    private Long expiredAt;
     private ProxyConfig proxy;
 }

@@ -14,4 +14,5 @@ public class MatchQuestProfile extends CommonProfile {
     private String firstName;
     private String lastName;
     private String username;
+    private Long nextClaimedAt = 0L;
 }

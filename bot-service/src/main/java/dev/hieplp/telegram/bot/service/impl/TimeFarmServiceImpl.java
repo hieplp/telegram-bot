@@ -58,12 +58,8 @@ public class TimeFarmServiceImpl implements TimeFarmService {
                             .onSuccess((farmingRes) -> {
                                 log.debug("Profile after getting farming: {}", farmingRes);
                                 claim(phone, farmingRes)
-                                        .onSuccess((claimRes) -> {
-                                            log.debug("Profile after claiming: {}", claimRes);
-                                        })
-                                        .onFailure((err) -> {
-                                            log.error("Failed to claim TimeFarm for phone: {}", phone, err);
-                                        });
+                                        .onSuccess((claimRes) -> log.debug("Profile after claiming: {}", claimRes))
+                                        .onFailure((err) -> log.error("Failed to claim TimeFarm for phone: {}", phone, err));
                             })
                             .onFailure((err) -> {
                                 log.error("Failed to claim TimeFarm for phone: {}", phone, err);
@@ -234,6 +230,12 @@ public class TimeFarmServiceImpl implements TimeFarmService {
                 .putHeaders(headers)
                 .sendBuffer(Buffer.buffer(payload))
                 .onSuccess((res) -> {
+                    if (StatusCode.FORBIDDEN.equals(res.statusCode())) {
+                        log.info("TimeFarm is already started for phone: {}", phone);
+                        promise.complete(profile);
+                        return;
+                    }
+
                     if (!StatusCode.SUCCESS.equals(res.statusCode())) {
                         throw new UnknownException("Failed to start TimeFarm for phone: " + phone);
                     }
