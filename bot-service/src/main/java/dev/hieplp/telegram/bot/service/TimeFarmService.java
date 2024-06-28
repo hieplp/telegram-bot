@@ -17,4 +17,6 @@ public interface TimeFarmService {
     Future<TimeFarmProfile> claim(String phone, TimeFarmProfile profile);
 
     Future<TimeFarmProfile> start(String phone, TimeFarmProfile profile);
+
+    Future<TimeFarmProfile> completeAllTasks(String phone, TimeFarmProfile profile);
 }

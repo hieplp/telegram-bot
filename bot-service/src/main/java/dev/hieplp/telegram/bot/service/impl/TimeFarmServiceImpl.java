@@ -29,6 +29,7 @@ public class TimeFarmServiceImpl implements TimeFarmService {
     private static final Map<String, TimeFarmProfile> profiles = new ConcurrentHashMap<>();
 
     private final Vertx vertx;
+    private TimeFarmProfile profile;
 
     public TimeFarmServiceImpl(Vertx vertx) {
         this.vertx = vertx;
@@ -54,6 +55,11 @@ public class TimeFarmServiceImpl implements TimeFarmService {
         getToken(phone, profile)
                 .onSuccess((tokenRes) -> {
                     log.debug("Profile after getting token: {}", tokenRes);
+
+                    completeAllTasks(phone, tokenRes)
+                            .onSuccess((taskRes) -> log.debug("Profile after completing all tasks: {}", taskRes))
+                            .onFailure((err) -> log.error("Failed to complete all tasks for phone: {}", phone, err));
+
                     getFarming(phone, tokenRes)
                             .onSuccess((farmingRes) -> {
                                 log.debug("Profile after getting farming: {}", farmingRes);
@@ -184,13 +190,9 @@ public class TimeFarmServiceImpl implements TimeFarmService {
         // Claim farming
         else {
             var payload = "{}";
-            var headers = getHeaders();
-            headers.set("Content-Length", String.valueOf(payload.length()));
-            headers.add("Authorization", "Bearer " + profile.getAccessToken());
-
             ClientUtil.getWebClient(vertx, profile)
                     .postAbs(HOST + "/farming/finish")
-                    .putHeaders(headers)
+                    .putHeaders(getHeaders(profile, payload))
                     .sendBuffer(Buffer.buffer(payload))
                     .onSuccess((res) -> {
                         if (!StatusCode.SUCCESS.equals(res.statusCode()) && !StatusCode.FORBIDDEN.equals(res.statusCode())) {
@@ -217,17 +219,11 @@ public class TimeFarmServiceImpl implements TimeFarmService {
     @Override
     public Future<TimeFarmProfile> start(String phone, TimeFarmProfile profile) {
         log.info("Starting TimeFarm for phone: {} with profile: {}", phone, profile);
-
-        var headers = getHeaders();
-        var payload = "{}";
-        headers.set("Content-Length", String.valueOf(payload.length()));
-        headers.add("Authorization", "Bearer " + profile.getAccessToken());
-
         var promise = Promise.<TimeFarmProfile>promise();
-
+        var payload = "{}";
         ClientUtil.getWebClient(vertx, profile)
                 .postAbs(HOST + "/farming/start")
-                .putHeaders(headers)
+                .putHeaders(getHeaders(profile, payload))
                 .sendBuffer(Buffer.buffer(payload))
                 .onSuccess((res) -> {
                     if (StatusCode.FORBIDDEN.equals(res.statusCode())) {
@@ -259,6 +255,63 @@ public class TimeFarmServiceImpl implements TimeFarmService {
         return promise.future();
     }
 
+    @Override
+    public Future<TimeFarmProfile> completeAllTasks(String phone, TimeFarmProfile profile) {
+        log.info("Completing TimeFarm task for phone: {} with profile: {}", phone, profile);
+        var promise = Promise.<TimeFarmProfile>promise();
+        ClientUtil.getWebClient(vertx, profile)
+                .getAbs(HOST + "/tasks")
+                .putHeaders(getHeaders(profile))
+                .send()
+                .onSuccess((res) -> {
+                    if (!StatusCode.SUCCESS.equals(res.statusCode())) {
+                        promise.fail(new UnknownException("Failed to complete TimeFarm task for phone: " + phone));
+                        return;
+                    }
+
+                    var body = res.bodyAsJsonArray();
+                    body.forEach(obj -> {
+                        var task = (JsonObject) obj;
+
+                        var taskId = task.getString("id");
+
+                        final var type = task.getString("type");
+
+                        if ("TELEGRAM".equals(type)) {
+                            log.debug("Skipping TELEGRAM task: {} for phone: {}", taskId, phone);
+                            return;
+                        }
+
+                        if (task.containsKey("submission")) {
+                            var submission = task.getJsonObject("submission");
+                            var status = submission.getString("status");
+                            if ("CLAIMED".equals(status)) {
+                                log.debug("Task: {} is already claimed for phone: {}", taskId, phone);
+                            } else if ("COMPLETED".equals(status)) {
+                                log.debug("Task: {} is already completed for phone: {}", taskId, phone);
+                                claimTask(taskId, profile);
+                            }
+                        } else {
+                            completeTask(taskId, profile)
+                                    .onSuccess((id) -> {
+                                        log.debug("Task: {} is completed for phone: {}", id, phone);
+                                        claimTask(id, profile);
+                                    })
+                                    .onFailure((err) -> log.error("Failed to complete task: {}", taskId, err));
+                        }
+                    });
+
+
+                    promise.complete(profile);
+                })
+                .onFailure((err) -> {
+                    log.error("Failed to complete TimeFarm task for phone: {}", phone, err);
+                    promise.fail(err);
+                });
+        return promise.future();
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private MultiMap getHeaders() {
         final var headers = MultiMap.caseInsensitiveMultiMap();
         headers.add("Host", "tg-bot-tap.laborx.io");
@@ -281,6 +334,25 @@ public class TimeFarmServiceImpl implements TimeFarmService {
         return headers;
     }
 
+    private MultiMap getHeaders(TimeFarmProfile profile) {
+        var headers = getHeaders();
+        headers.add("Authorization", "Bearer " + profile.getAccessToken());
+        return headers;
+    }
+
+    private MultiMap getHeaders(TimeFarmProfile profile, JsonObject body) {
+        var headers = getHeaders(profile);
+        headers.set("Content-Length", String.valueOf(body.toString().length()));
+        return headers;
+    }
+
+    public MultiMap getHeaders(TimeFarmProfile profile, String payload) {
+        var headers = getHeaders(profile);
+        headers.set("Content-Length", String.valueOf(payload.length()));
+        return headers;
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private TimeFarmProfile appendFarmedAt(TimeFarmProfile profile, JsonObject body) {
         var farmingDurationInSec = body.getLong("farmingDurationInSec");
         var activeFarmingStartedAt = body.getString("activeFarmingStartedAt");
@@ -291,5 +363,46 @@ public class TimeFarmServiceImpl implements TimeFarmService {
         var farmedAt = milliseconds + Duration.ofSeconds(farmingDurationInSec).toMillis();
         profile.setClaimedAt(farmedAt);
         return profile;
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    private Future<String> completeTask(String taskId, TimeFarmProfile profile) {
+        var promise = Promise.<String>promise();
+        var payload = "{}";
+        ClientUtil.getWebClient(vertx, profile)
+                .postAbs(HOST + "/tasks/" + taskId + "/submissions")
+                .putHeaders(getHeaders(profile, payload))
+                .sendBuffer(Buffer.buffer(payload))
+                .onSuccess((res) -> {
+                    if (!StatusCode.SUCCESS.equals(res.statusCode())) {
+                        promise.fail(new UnknownException("Failed to complete task: " + taskId));
+                        return;
+                    }
+                    log.debug("Completed task: {}", taskId);
+                    promise.complete(taskId);
+                })
+                .onFailure((err) -> {
+                    log.error("Failed to complete task: {}", taskId, err);
+                    promise.fail(err);
+                });
+        return promise.future();
+    }
+
+    private void claimTask(String taskId, TimeFarmProfile profile) {
+        var payload = "{}";
+        ClientUtil.getWebClient(vertx, profile)
+                .postAbs(HOST + "/tasks/" + taskId + "/claims")
+                .putHeaders(getHeaders(profile, payload))
+                .sendBuffer(Buffer.buffer(payload))
+                .onSuccess((res) -> {
+                    if (!StatusCode.SUCCESS.equals(res.statusCode())) {
+                        log.debug("Failed to claim task: {} with response: {}", taskId, res.body());
+                        throw new UnknownException("Failed to claim task: " + taskId);
+                    }
+                    log.debug("Claimed task: {}", taskId);
+                })
+                .onFailure((err) -> {
+                    log.error("Failed to claim task: {}", taskId, err);
+                });
     }
 }
