@@ -188,7 +188,7 @@ public class MatchQuestServiceImpl implements MatchQuestService {
     @Override
     public Future<MatchQuestProfile> startFarming(String phone, MatchQuestProfile profile) {
         log.info("Starting farming for phone: {} with profile: {}", phone, profile);
-        return handleCommonRequest(phone, profile, "/point/farming/start");
+        return handleCommonRequest(phone, profile, "/point/reward/farming");
     }
 
 
@@ -264,6 +264,8 @@ public class MatchQuestServiceImpl implements MatchQuestService {
                 .sendJsonObject(payload)
                 .onSuccess((res) -> {
                     if (!StatusCode.SUCCESS.equals(res.statusCode())) {
+                        log.error("dsdsa {}", path);
+                        log.error("Failed to handle common request for phone: {}, response: {}", phone, res);
                         throw new UnknownException("Failed to handle common request for phone: " + phone + ", status code: " + res.statusCode());
                     }
 

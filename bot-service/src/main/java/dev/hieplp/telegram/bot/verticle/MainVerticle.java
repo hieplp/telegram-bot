@@ -59,7 +59,7 @@ public class MainVerticle extends AbstractVerticle {
 //        scheduleBlum();
         schedulePocketFi();
         scheduleArix();
-//        scheduleMatchQuest();
+        scheduleMatchQuest();
         scheduleTimeFarm();
         //scheduleGamee();
         log.info("All tasks were scheduled.");
