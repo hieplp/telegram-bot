@@ -258,6 +258,12 @@ public class TimeFarmServiceImpl implements TimeFarmService {
     @Override
     public Future<TimeFarmProfile> completeAllTasks(String phone, TimeFarmProfile profile) {
         log.info("Completing TimeFarm task for phone: {} with profile: {}", phone, profile);
+
+        if (profile.getAllTaskCompleted()) {
+            log.info("All tasks are already completed for phone: {}", phone);
+            return Future.succeededFuture(profile);
+        }
+
         var promise = Promise.<TimeFarmProfile>promise();
         ClientUtil.getWebClient(vertx, profile)
                 .getAbs(HOST + "/tasks")
@@ -301,6 +307,8 @@ public class TimeFarmServiceImpl implements TimeFarmService {
                         }
                     });
 
+                    profile.setAllTaskCompleted(true);
+                    profiles.put(phone, profile);
 
                     promise.complete(profile);
                 })

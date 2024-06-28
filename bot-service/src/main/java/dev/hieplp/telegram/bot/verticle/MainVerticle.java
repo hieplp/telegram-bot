@@ -57,8 +57,8 @@ public class MainVerticle extends AbstractVerticle {
     private void schedule() {
         log.info("Scheduling tasks...");
 //        scheduleBlum();
-//        schedulePocketFi();
-//        scheduleArix();
+        schedulePocketFi();
+        scheduleArix();
 //        scheduleMatchQuest();
         scheduleTimeFarm();
         //scheduleGamee();
