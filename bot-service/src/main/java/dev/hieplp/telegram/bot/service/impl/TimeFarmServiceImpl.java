@@ -82,7 +82,7 @@ public class TimeFarmServiceImpl implements TimeFarmService {
 
         var promise = Promise.<TimeFarmProfile>promise();
 
-        if (System.currentTimeMillis() < profile.getExpiredAt()) {
+        if (System.currentTimeMillis() < profile.getAccessExpiredAt()) {
             log.info("Token is still valid for phone: {}", phone);
             promise.complete(profile);
             return promise.future();
@@ -110,7 +110,7 @@ public class TimeFarmServiceImpl implements TimeFarmService {
                     // As default, TimeFarm token has lifetime of 24 hours.
                     // But we will set it to 12 hours to avoid any unexpected issues.
                     var expiredAt = System.currentTimeMillis() + Duration.ofHours(12).toMillis();
-                    profile.setExpiredAt(expiredAt);
+                    profile.setAccessExpiredAt(expiredAt);
 
                     profiles.put(phone, profile);
                     promise.complete(profile);
@@ -233,7 +233,9 @@ public class TimeFarmServiceImpl implements TimeFarmService {
                     }
 
                     if (!StatusCode.SUCCESS.equals(res.statusCode())) {
-                        throw new UnknownException("Failed to start TimeFarm for phone: " + phone);
+                        log.error("Failed to start TimeFarm for phone: {}", phone);
+                        promise.fail(new UnknownException("Failed to start TimeFarm for phone: " + phone));
+                        return;
                     }
 
                     var body = res.bodyAsJsonObject();

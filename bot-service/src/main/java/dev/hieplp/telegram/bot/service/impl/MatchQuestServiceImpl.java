@@ -97,7 +97,7 @@ public class MatchQuestServiceImpl implements MatchQuestService {
     public Future<MatchQuestProfile> login(String phone, MatchQuestProfile profile) {
         log.info("Logging in MatchQuest for phone: {} with profile: {}", phone, profile);
 
-        if (ObjectUtils.isNotEmpty(profile.getAccessToken()) && profile.getExpiredAt() > System.currentTimeMillis()) {
+        if (ObjectUtils.isNotEmpty(profile.getAccessToken()) && profile.getAccessExpiredAt() > System.currentTimeMillis()) {
             log.info("MatchQuest token is still valid for phone: {}", phone);
             return Future.succeededFuture(profile);
         }
@@ -129,7 +129,7 @@ public class MatchQuestServiceImpl implements MatchQuestService {
                     var token = data.getString("token");
                     var expiredAt = System.currentTimeMillis() + Duration.ofDays(3).toMillis();
                     profile.setAccessToken(token);
-                    profile.setExpiredAt(expiredAt);
+                    profile.setAccessExpiredAt(expiredAt);
 
                     // Update profile
                     profiles.put(phone, profile);

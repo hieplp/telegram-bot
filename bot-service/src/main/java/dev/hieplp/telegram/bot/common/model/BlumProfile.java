@@ -11,4 +11,13 @@ public class BlumProfile extends CommonProfile {
     private Boolean taskSolved;
 
     private Boolean gamePlayed;
+
+    private Long nextCheckinAt = 0L;
+
+    private Long lastClaimAt = 0L;
+
+    /**
+     * If nextClaimAt is 0, it means the user has not started claiming yet.
+     */
+    private Long nextClaimAt = 0L;
 }

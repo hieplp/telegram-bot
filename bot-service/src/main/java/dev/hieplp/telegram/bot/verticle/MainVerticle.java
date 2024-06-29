@@ -4,13 +4,11 @@ import dev.hieplp.telegram.bot.common.annotation.Verticle;
 import dev.hieplp.telegram.bot.common.constant.*;
 import dev.hieplp.telegram.bot.common.model.*;
 import dev.hieplp.telegram.bot.common.model.config.*;
-import dev.hieplp.telegram.bot.service.impl.BlumServiceImpl;
 import io.vertx.core.*;
 import io.vertx.core.eventbus.EventBus;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.ObjectUtils;
 
 import java.time.Duration;
 import java.util.List;
@@ -59,7 +57,7 @@ public class MainVerticle extends AbstractVerticle {
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private void schedule() {
         log.info("Scheduling tasks...");
-//        scheduleBlum();
+        scheduleBlum();
         schedulePocketFi();
         scheduleArix();
         scheduleMatchQuest();
@@ -70,38 +68,23 @@ public class MainVerticle extends AbstractVerticle {
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private void scheduleBlum() {
-        final var blumConfigJs = config().getJsonObject("blumConfig");
-        final var blumConfig = blumConfigJs.mapTo(BlumConfig.class);
-        log.info("Loaded Blum config: {}", blumConfig);
+        final var config = getConfig("blumConfig", BlumConfig.class);
+        log.info("Loaded Blum config: {}", config);
 
         final var eventBus = vertx.eventBus();
+        eventBus.request(BlumEvent.REGISTER, toJsonArray(config.getProfiles()))
+                .onComplete((res) -> {
+                    // Claim all Blum for the first time
+                    claimAllBlum(config.getProfiles(), eventBus);
 
-        final var blumService = new BlumServiceImpl(vertx);
+                    // Schedule to claim all Blum
+                    var timerId = vertx.setPeriodic(DEFAULT_PERIOD, (id) -> claimAllBlum(config.getProfiles(), eventBus));
+                    log.info("Blum timer id: {}", timerId);
+                });
+    }
 
-        vertx.setPeriodic(Duration.ofSeconds(10).toMillis(), (id) -> {
-            blumConfig.getProfiles().forEach(profile -> {
-                // Check if access token is valid
-                // TODO: Check if token is expired
-                if (ObjectUtils.isEmpty(profile.getAccessToken())) {
-                    var token = blumService.renewAccessToken(profile);
-                    profile.setAccessToken(token.getToken());
-                }
-
-                // Solve task
-                if (profile.getTaskSolved()) {
-                    eventBus.request(BlumEvent.SOLVE_TASK, JsonObject.mapFrom(profile));
-                    profile.setTaskSolved(false);
-                }
-
-                // Play Game
-                if (profile.getGamePlayed()) {
-                    eventBus.request(BlumEvent.PLAY, JsonObject.mapFrom(profile));
-                }
-
-                // Claim
-                eventBus.request(BlumEvent.CLAIM, JsonObject.mapFrom(profile));
-            });
-        });
+    private void claimAllBlum(List<BlumProfile> profiles, EventBus eventBus) {
+        profiles.forEach(profile -> eventBus.request(BlumEvent.CLAIM, profile.getPhone()));
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -187,8 +170,8 @@ public class MainVerticle extends AbstractVerticle {
     private void claimAllTimeFarm(List<TimeFarmProfile> profiles, EventBus eventBus) {
         profiles.forEach(profile -> eventBus.request(TimeFarmEvent.CLAIM, profile.getPhone()));
     }
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private void scheduleGamee() {
         final var config = getConfig("gameeConfig", GameeConfig.class);
         log.info("Loaded Gamee config: {}", config);

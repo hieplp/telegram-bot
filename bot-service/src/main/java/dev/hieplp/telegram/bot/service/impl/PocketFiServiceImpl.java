@@ -12,6 +12,7 @@ import io.vertx.core.Vertx;
 import io.vertx.core.json.JsonObject;
 import lombok.extern.slf4j.Slf4j;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -138,8 +139,11 @@ public class PocketFiServiceImpl implements PocketFiService {
     }
 
     private Long getClaimedAt(JsonObject body) {
-        return body
+        var claimedAt = body
                 .getJsonObject("userMining")
                 .getLong("dttmClaimDeadline");
+
+        // Should claim 60 minutes before the deadline
+        return claimedAt - Duration.ofMinutes(60).toMillis();
     }
 }

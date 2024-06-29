@@ -7,6 +7,7 @@ import dev.hieplp.telegram.bot.handler.BlumHandler;
 import dev.hieplp.telegram.bot.handler.impl.BlumHandlerImpl;
 import io.vertx.core.AbstractVerticle;
 import io.vertx.core.Promise;
+import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import lombok.extern.slf4j.Slf4j;
 
@@ -24,13 +25,10 @@ public class BlumVerticle extends AbstractVerticle {
         final BlumHandler blumHandler = new BlumHandlerImpl(vertx);
         final var eventBus = vertx.eventBus();
 
-        eventBus.<JsonObject>consumer(BlumEvent.SOLVE_TASK)
-                .handler(blumHandler::solveTask);
+        eventBus.<JsonArray>consumer(BlumEvent.REGISTER)
+                .handler(blumHandler::register);
 
-        eventBus.<JsonObject>consumer(BlumEvent.PLAY)
-                .handler(blumHandler::play);
-
-        eventBus.<JsonObject>consumer(BlumEvent.CLAIM)
+        eventBus.<String>consumer(BlumEvent.CLAIM)
                 .handler(blumHandler::claim);
 
         log.info("Blum verticle started");
