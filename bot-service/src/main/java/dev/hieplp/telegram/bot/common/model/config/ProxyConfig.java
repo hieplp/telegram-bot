@@ -1,6 +1,7 @@
 package dev.hieplp.telegram.bot.common.model.config;
 
 import io.vertx.core.net.ProxyOptions;
+import io.vertx.core.net.ProxyType;
 import lombok.Data;
 
 @Data
@@ -15,6 +16,7 @@ public class ProxyConfig {
                 .setHost(host)
                 .setPort(port)
                 .setUsername(username)
-                .setPassword(password);
+                .setPassword(password)
+                .setType(ProxyType.HTTP);
     }
 }
