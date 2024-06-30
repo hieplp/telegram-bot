@@ -41,7 +41,10 @@ public class MainVerticle extends AbstractVerticle {
                         GameeVerticle.class,
 
                         // Cexp
-                        CexpVerticle.class
+                        CexpVerticle.class,
+
+                        // Cedex
+                        CedexVerticle.class
                 ))
                 .onComplete(ar -> {
                     if (ar.succeeded()) {
@@ -63,8 +66,9 @@ public class MainVerticle extends AbstractVerticle {
         scheduleArix();
         scheduleMatchQuest();
         scheduleTimeFarm();
-        //scheduleGamee();
         scheduleCexp();
+        scheduleCedex();
+        //scheduleGamee();
         log.info("All tasks were scheduled.");
     }
 
@@ -176,6 +180,28 @@ public class MainVerticle extends AbstractVerticle {
 
     private void claimAllCexp(List<CexpProfile> profiles, EventBus eventBus) {
         profiles.forEach(profile -> eventBus.request(CexpEvent.CLAIM, profile.getPhone()));
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    private void scheduleCedex() {
+        final var config = getConfig("cedexConfig", CedexConfig.class);
+        log.info("Loaded Cedex config: {}", config);
+
+        final var eventBus = vertx.eventBus();
+        eventBus.request(CedexEvent.REGISTER, toJsonArray(config.getProfiles()))
+                .onComplete((res) -> {
+                    // Claim all Cedex for the first time
+                    claimAllCedex(config.getProfiles(), eventBus);
+
+                    // Schedule to claim all Cedex based on the duration
+                    var duration = Duration.ofMinutes(config.getDurationInMinutes()).toMillis();
+                    var timerId = vertx.setPeriodic(duration, (id) -> claimAllCedex(config.getProfiles(), eventBus));
+                    log.info("Cedex timer id: {}", timerId);
+                });
+    }
+
+    private void claimAllCedex(List<CedexProfile> profiles, EventBus eventBus) {
+        profiles.forEach(profile -> eventBus.request(CedexEvent.CLAIM, profile.getPhone()));
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

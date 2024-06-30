@@ -7,4 +7,5 @@ public class StatusCode {
     public static final Integer BAD_REQUEST = 400;
     public static final Integer UNKNOWN = 425;
     public static final Integer PRECONDITION_FAILED = 412;
+    public static final Integer INTERNAL_SERVER_ERROR = 500;
 }

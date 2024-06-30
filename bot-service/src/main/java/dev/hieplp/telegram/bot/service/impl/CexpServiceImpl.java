@@ -2,10 +2,10 @@ package dev.hieplp.telegram.bot.service.impl;
 
 import dev.hieplp.telegram.bot.common.constant.StatusCode;
 import dev.hieplp.telegram.bot.common.model.CexpProfile;
+import dev.hieplp.telegram.bot.common.util.CexUtil;
 import dev.hieplp.telegram.bot.common.util.ClientUtil;
 import dev.hieplp.telegram.bot.common.util.RandomUserAgent;
 import dev.hieplp.telegram.bot.common.util.TelegramUtil;
-import dev.hieplp.telegram.bot.common.util.TimeUtil;
 import dev.hieplp.telegram.bot.service.CexpService;
 import io.vertx.core.Future;
 import io.vertx.core.MultiMap;
@@ -15,7 +15,6 @@ import io.vertx.core.json.JsonObject;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.ObjectUtils;
 
-import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -89,15 +88,15 @@ public class CexpServiceImpl implements CexpService {
         log.info("Get CEXP user info for phone: {}", phone);
         log.debug("Get CEXP user info for phone: {} with profile: {}", phone, profile);
 
+
         if (!profile.isFarmEnded()) {
-            log.debug("Farm not ended for phone: {}", phone);
+            log.debug("CEX.IO farming not ended for phone: {}", phone);
             return Future.succeededFuture(profile);
         }
 
         var promise = Promise.<CexpProfile>promise();
 
-        var payload = getAuthBody(profile);
-        payload.put("data", new JsonObject());
+        var payload = getEmptyAuthBody(profile);
 
         ClientUtil.getWebClient(vertx, profile)
                 .postAbs(HOST + "/getUserInfo")
@@ -171,6 +170,11 @@ public class CexpServiceImpl implements CexpService {
     public Future<CexpProfile> claim(String phone, CexpProfile profile) {
         log.info("Claim farming CEXP for phone: {}", phone);
         log.debug("Claim CEXP for phone: {} with profile: {}", phone, profile);
+
+        if (profile.getFarmEndedAt() == 0) {
+            log.debug("CEX.IO farming not started for phone: {}", phone);
+            return Future.succeededFuture(profile);
+        }
 
         if (!profile.isFarmEnded()) {
             log.debug("Farm ended for phone: {}", phone);
@@ -291,18 +295,8 @@ public class CexpServiceImpl implements CexpService {
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private CexpProfile appendProfileData(CexpProfile profile, JsonObject data) {
-        var farmStartedAt = data.getString("farmStartedAt");
-        var farmStartedAtMillis = TimeUtil.toMillis(farmStartedAt);
-        var farmEndTimeAtMillis = farmStartedAtMillis + Duration.ofMinutes(4 * 60).toMillis();
-        profile.setFarmStartedAt(farmStartedAtMillis);
-        profile.setFarmEndedAt(farmEndTimeAtMillis);
-
-        if (data.containsKey("availableTaps")) {
-            var availableTaps = data.getInteger("availableTaps");
-            profile.setAvailableTaps(availableTaps);
-        }
-
+        profile.setFarmEndedAt(CexUtil.getFarmEndedAt(data, profile.getFarmEndedAt()));
+        profile.setAvailableTaps(CexUtil.getAvailableTaps(data));
         return profile;
     }
-
 }

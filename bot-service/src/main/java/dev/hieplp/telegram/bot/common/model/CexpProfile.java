@@ -10,7 +10,6 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class CexpProfile extends CommonProfile {
     private Long devAuthData = 0L;
-    private Long farmStartedAt = 0L;
     private Long farmEndedAt = 0L;
     private Integer availableTaps = 0;
 
