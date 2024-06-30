@@ -7,5 +7,6 @@ import java.util.List;
 
 @Data
 public class PocketFiConfig {
+    private Integer durationInMinutes = 0;
     private List<PocketFiProfile> profiles;
 }

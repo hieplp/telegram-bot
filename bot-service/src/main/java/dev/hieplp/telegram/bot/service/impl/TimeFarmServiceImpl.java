@@ -199,8 +199,16 @@ public class TimeFarmServiceImpl implements TimeFarmService {
                             throw new UnknownException("Failed to claim TimeFarm for phone: " + phone);
                         }
 
+                        if (StatusCode.FORBIDDEN.equals(res.statusCode())) {
+                            log.info("Cannot finish farming for phone: {}. It's already finished.", phone);
+                            promise.complete(profile);
+                            return;
+                        }
+
                         // Reset claimed time
                         profile.setClaimedAt(0L);
+
+                        // Update profile
                         profiles.put(phone, profile);
 
                         start(phone, profile)
@@ -219,6 +227,12 @@ public class TimeFarmServiceImpl implements TimeFarmService {
     @Override
     public Future<TimeFarmProfile> start(String phone, TimeFarmProfile profile) {
         log.info("Starting TimeFarm for phone: {} with profile: {}", phone, profile);
+
+        if (profile.getClaimedAt() > System.currentTimeMillis()) {
+            log.info("Claimed time is not reached for phone: {}", phone);
+            return Future.succeededFuture(profile);
+        }
+
         var promise = Promise.<TimeFarmProfile>promise();
         var payload = "{}";
         ClientUtil.getWebClient(vertx, profile)
@@ -242,12 +256,12 @@ public class TimeFarmServiceImpl implements TimeFarmService {
                     log.info("TimeFarm start response: {}", body);
 
                     // Calculate the time when farming is over.
-                    appendFarmedAt(profile, body);
+                    var newProfile = appendFarmedAt(profile, body);
 
                     // Update profile
-                    profiles.put(phone, appendFarmedAt(profile, body));
+                    profiles.put(phone, newProfile);
 
-                    promise.complete(profile);
+                    promise.complete(newProfile);
                 })
                 .onFailure((err) -> {
                     log.error("Failed to start TimeFarm for phone: {}", phone, err);

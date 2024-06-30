@@ -7,6 +7,7 @@ import java.util.List;
 
 @Data
 public class BlumConfig {
+    private Integer durationInMinutes = 0;
 
     private Integer minPoint;
 

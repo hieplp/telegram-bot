@@ -8,4 +8,5 @@ import java.util.List;
 @Data
 public class MatchQuestConfig {
     List<MatchQuestProfile> profiles;
+    private Integer durationInMinutes = 0;
 }

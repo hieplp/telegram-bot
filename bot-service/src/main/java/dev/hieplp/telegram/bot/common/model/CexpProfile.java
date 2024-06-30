@@ -1,0 +1,21 @@
+package dev.hieplp.telegram.bot.common.model;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+
+@Data
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+public class CexpProfile extends CommonProfile {
+    private Long devAuthData = 0L;
+    private Long farmStartedAt = 0L;
+    private Long farmEndedAt = 0L;
+    private Integer availableTaps = 0;
+
+    @JsonIgnore
+    public Boolean isFarmEnded() {
+        return System.currentTimeMillis() > farmEndedAt;
+    }
+}

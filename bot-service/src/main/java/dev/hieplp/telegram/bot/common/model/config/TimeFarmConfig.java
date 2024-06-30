@@ -7,5 +7,6 @@ import java.util.List;
 
 @Data
 public class TimeFarmConfig {
+    private Integer durationInMinutes = 0;
     private List<TimeFarmProfile> profiles;
 }

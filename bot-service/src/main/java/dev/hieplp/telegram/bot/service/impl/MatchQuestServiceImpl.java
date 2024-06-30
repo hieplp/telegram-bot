@@ -1,9 +1,9 @@
 package dev.hieplp.telegram.bot.service.impl;
 
 import dev.hieplp.telegram.bot.common.constant.StatusCode;
-import dev.hieplp.telegram.bot.common.exception.UnknownException;
 import dev.hieplp.telegram.bot.common.model.MatchQuestProfile;
 import dev.hieplp.telegram.bot.common.util.ClientUtil;
+import dev.hieplp.telegram.bot.common.util.TelegramUtil;
 import dev.hieplp.telegram.bot.service.MatchQuestService;
 import io.vertx.core.Future;
 import io.vertx.core.MultiMap;
@@ -13,8 +13,6 @@ import io.vertx.core.json.JsonObject;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.ObjectUtils;
 
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
@@ -37,29 +35,24 @@ public class MatchQuestServiceImpl implements MatchQuestService {
     public void register(List<MatchQuestProfile> matchQuestProfiles) {
         log.info("Registering MatchQuest profiles: {}", matchQuestProfiles);
         matchQuestProfiles.forEach(profile -> {
-            log.info("Registering MatchQuest profile: {}", profile);
-            String decoded = URLDecoder.decode(profile.getQueryId(), StandardCharsets.UTF_8);
-            String[] params = decoded.split("&");
+            log.debug("Registering MatchQuest profile: {}", profile);
 
-            String userData = null;
-            for (String param : params) {
-                if (param.startsWith("user=")) {
-                    userData = param.substring(5);
-                    break;
-                }
+            final var userData = TelegramUtil.getUserData(profile.getQueryId());
+            if (ObjectUtils.isEmpty(userData)) {
+                log.error("User data is not found for phone: {}", profile.getPhone());
+                return;
             }
 
-            if (ObjectUtils.isNotEmpty(userData)) {
-                var user = new JsonObject(userData);
-                profile
-                        .setUid(user.getLong("id"))
-                        .setFirstName(user.getString("first_name"))
-                        .setLastName(user.getString("last_name"))
-                        .setUsername(user.getString("username"));
-            }
+            var user = new JsonObject(userData);
+            profile
+                    .setUid(user.getLong("id"))
+                    .setFirstName(user.getString("first_name"))
+                    .setLastName(user.getString("last_name"))
+                    .setUsername(user.getString("username"));
 
             profiles.put(profile.getPhone(), profile);
         });
+        log.debug("Registered MatchQuest profiles: {}", profiles);
     }
 
     @Override
@@ -149,7 +142,7 @@ public class MatchQuestServiceImpl implements MatchQuestService {
         log.info("Getting reward for phone: {} with profile: {}", phone, profile);
 
         if (profile.getNextClaimedAt() > System.currentTimeMillis()) {
-            log.info("Next claimed time ({}) is not reached for phone: {}", profile.getNextClaimedAt(), phone);
+            log.debug("Get reward failed. Because next claimed time is not reached for phone: {} with profile: {}", phone, profile);
             return Future.succeededFuture(profile);
         }
 
@@ -198,26 +191,6 @@ public class MatchQuestServiceImpl implements MatchQuestService {
         return handleCommonRequest(phone, profile, "/point/reward/claim");
     }
 
-    private Promise<MatchQuestProfile> initAuthRequest(String phone, MatchQuestProfile profile) {
-        var promise = Promise.<MatchQuestProfile>promise();
-
-        if (profile.getNextClaimedAt() > System.currentTimeMillis()) {
-            log.info("Next claimed time ({}) is not reached for phone: {}", profile.getNextClaimedAt(), phone);
-            promise.complete(profile);
-            return promise;
-        }
-
-
-        var payload = new JsonObject();
-        payload.put("uid", profile.getUid());
-
-        var headers = getHeaders();
-        headers.add("authorization", profile.getAccessToken());
-        headers.add("Content-Length", String.valueOf(payload.toBuffer().length()));
-
-        return promise;
-    }
-
     private MultiMap getHeaders() {
         final var headers = MultiMap.caseInsensitiveMultiMap();
         headers.add("host", "tgapp-api.matchain.io");
@@ -264,9 +237,9 @@ public class MatchQuestServiceImpl implements MatchQuestService {
                 .sendJsonObject(payload)
                 .onSuccess((res) -> {
                     if (!StatusCode.SUCCESS.equals(res.statusCode())) {
-                        log.error("dsdsa {}", path);
                         log.error("Failed to handle common request for phone: {}, response: {}", phone, res);
-                        throw new UnknownException("Failed to handle common request for phone: " + phone + ", status code: " + res.statusCode());
+                        promise.fail("Failed to handle common request for phone: " + phone);
+                        return;
                     }
 
                     var body = res.bodyAsJsonObject();

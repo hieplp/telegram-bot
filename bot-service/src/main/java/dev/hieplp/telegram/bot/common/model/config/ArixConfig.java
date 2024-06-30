@@ -7,5 +7,6 @@ import java.util.List;
 
 @Data
 public class ArixConfig {
+    private Integer durationInMinutes = 0;
     private List<ArixProfile> profiles;
 }

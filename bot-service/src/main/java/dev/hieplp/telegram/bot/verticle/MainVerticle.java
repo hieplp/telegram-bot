@@ -17,8 +17,6 @@ import java.util.stream.Stream;
 @Slf4j
 public class MainVerticle extends AbstractVerticle {
 
-    private static final Long DEFAULT_PERIOD = Duration.ofMinutes(10).toMillis();
-
     @Override
     public void start(Promise<Void> startPromise) throws Exception {
         log.info("Starting main verticle...");
@@ -40,7 +38,10 @@ public class MainVerticle extends AbstractVerticle {
                         TimeFarmVerticle.class,
 
                         // Gamee
-                        GameeVerticle.class
+                        GameeVerticle.class,
+
+                        // Cexp
+                        CexpVerticle.class
                 ))
                 .onComplete(ar -> {
                     if (ar.succeeded()) {
@@ -63,6 +64,7 @@ public class MainVerticle extends AbstractVerticle {
         scheduleMatchQuest();
         scheduleTimeFarm();
         //scheduleGamee();
+        scheduleCexp();
         log.info("All tasks were scheduled.");
     }
 
@@ -78,7 +80,8 @@ public class MainVerticle extends AbstractVerticle {
                     claimAllBlum(config.getProfiles(), eventBus);
 
                     // Schedule to claim all Blum
-                    var timerId = vertx.setPeriodic(DEFAULT_PERIOD, (id) -> claimAllBlum(config.getProfiles(), eventBus));
+                    var duration = Duration.ofMinutes(config.getDurationInMinutes()).toMillis();
+                    var timerId = vertx.setPeriodic(duration, (id) -> claimAllBlum(config.getProfiles(), eventBus));
                     log.info("Blum timer id: {}", timerId);
                 });
     }
@@ -99,7 +102,8 @@ public class MainVerticle extends AbstractVerticle {
                     claimAllPocketFi(config.getProfiles(), eventBus);
 
                     // Schedule to claim all PocketFi every 60 minutes
-                    var timerId = vertx.setPeriodic(DEFAULT_PERIOD, (id) -> claimAllPocketFi(config.getProfiles(), eventBus));
+                    var duration = Duration.ofMinutes(config.getDurationInMinutes()).toMillis();
+                    var timerId = vertx.setPeriodic(duration, (id) -> claimAllPocketFi(config.getProfiles(), eventBus));
                     log.info("PocketFi timer id: {}", timerId);
                 });
     }
@@ -120,7 +124,8 @@ public class MainVerticle extends AbstractVerticle {
                     claimAllArix(config.getProfiles(), eventBus);
 
                     // Schedule to claim all Arix every 60 minutes
-                    var timerId = vertx.setPeriodic(DEFAULT_PERIOD, (id) -> claimAllArix(config.getProfiles(), eventBus));
+                    var duration = Duration.ofMinutes(config.getDurationInMinutes()).toMillis();
+                    var timerId = vertx.setPeriodic(duration, (id) -> claimAllArix(config.getProfiles(), eventBus));
                     log.info("Arix timer id: {}", timerId);
                 });
     }
@@ -141,13 +146,36 @@ public class MainVerticle extends AbstractVerticle {
                     claimAllMatchQuest(config.getProfiles(), eventBus);
 
                     // Schedule to claim all MatchQuest every 60 minutes
-                    var timerId = vertx.setPeriodic(DEFAULT_PERIOD, (id) -> claimAllMatchQuest(config.getProfiles(), eventBus));
+                    var duration = Duration.ofMinutes(config.getDurationInMinutes()).toMillis();
+                    var timerId = vertx.setPeriodic(duration, (id) -> claimAllMatchQuest(config.getProfiles(), eventBus));
                     log.info("MatchQuest timer id: {}", timerId);
                 });
     }
 
     private void claimAllMatchQuest(List<MatchQuestProfile> profiles, EventBus eventBus) {
         profiles.forEach(profile -> eventBus.request(MatchQuestEvent.CLAIM, profile.getPhone()));
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    private void scheduleCexp() {
+        final var config = getConfig("cexpConfig", CexpConfig.class);
+        log.info("Loaded Cexp config: {}", config);
+
+        final var eventBus = vertx.eventBus();
+        eventBus.request(CexpEvent.REGISTER, toJsonArray(config.getProfiles()))
+                .onComplete((res) -> {
+                    // Claim all Cexp for the first time
+                    claimAllCexp(config.getProfiles(), eventBus);
+
+                    // Schedule to claim all Cexp every 60 minutes
+                    var duration = Duration.ofMinutes(config.getDurationInMinutes()).toMillis();
+                    var timerId = vertx.setPeriodic(duration, (id) -> claimAllCexp(config.getProfiles(), eventBus));
+                    log.info("Cexp timer id: {}", timerId);
+                });
+    }
+
+    private void claimAllCexp(List<CexpProfile> profiles, EventBus eventBus) {
+        profiles.forEach(profile -> eventBus.request(CexpEvent.CLAIM, profile.getPhone()));
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -162,7 +190,8 @@ public class MainVerticle extends AbstractVerticle {
                     claimAllTimeFarm(config.getProfiles(), eventBus);
 
                     // Schedule to claim all TimeFarm every 60 minutes
-                    var timerId = vertx.setPeriodic(DEFAULT_PERIOD, (id) -> claimAllTimeFarm(config.getProfiles(), eventBus));
+                    var duration = Duration.ofMinutes(config.getDurationInMinutes()).toMillis();
+                    var timerId = vertx.setPeriodic(duration, (id) -> claimAllTimeFarm(config.getProfiles(), eventBus));
                     log.info("TimeFarm timer id: {}", timerId);
                 });
     }
@@ -183,7 +212,8 @@ public class MainVerticle extends AbstractVerticle {
                     claimAllGamee(config.getProfiles(), eventBus);
 
                     // Schedule to claim all Gamee every 60 minutes
-                    var timerId = vertx.setPeriodic(DEFAULT_PERIOD, (id) -> claimAllGamee(config.getProfiles(), eventBus));
+                    var duration = Duration.ofMinutes(config.getDurationInMinutes()).toMillis();
+                    var timerId = vertx.setPeriodic(duration, (id) -> claimAllGamee(config.getProfiles(), eventBus));
                     log.info("Gamee timer id: {}", timerId);
                 });
     }
