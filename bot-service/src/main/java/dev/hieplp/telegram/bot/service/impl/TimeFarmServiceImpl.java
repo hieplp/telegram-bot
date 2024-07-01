@@ -383,7 +383,8 @@ public class TimeFarmServiceImpl implements TimeFarmService {
         if (ObjectUtils.isEmpty(farmingDurationInSec) || ObjectUtils.isEmpty(activeFarmingStartedAt)) {
             return profile;
         }
-        var milliseconds = Instant.parse(activeFarmingStartedAt).toEpochMilli() - Duration.ofHours(7).toMillis();
+        var milliseconds = Instant.parse(activeFarmingStartedAt).toEpochMilli();
+        // var milliseconds = Instant.parse(activeFarmingStartedAt).toEpochMilli() - Duration.ofHours(7).toMillis();
         var farmedAt = milliseconds + Duration.ofSeconds(farmingDurationInSec).toMillis();
         profile.setClaimedAt(farmedAt);
         return profile;
