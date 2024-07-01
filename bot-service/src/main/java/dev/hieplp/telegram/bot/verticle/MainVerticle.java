@@ -87,11 +87,22 @@ public class MainVerticle extends AbstractVerticle {
                     var duration = Duration.ofMinutes(config.getDurationInMinutes()).toMillis();
                     var timerId = vertx.setPeriodic(duration, (id) -> claimAllBlum(config.getProfiles(), eventBus));
                     log.info("Blum timer id: {}", timerId);
+
+                    // Play all Blum games
+                    var playGameDuration = Duration.ofMinutes(config.getPlayGameDurationInMinutes()).toMillis();
+                    var gameTimerId = vertx.setPeriodic(playGameDuration, (id) -> playAllBlumGames(config.getProfiles(), eventBus));
+                    log.info("Blum game timer id: {}", gameTimerId);
                 });
     }
 
     private void claimAllBlum(List<BlumProfile> profiles, EventBus eventBus) {
         profiles.forEach(profile -> eventBus.request(BlumEvent.CLAIM, profile.getPhone()));
+    }
+
+    private void playAllBlumGames(List<BlumProfile> profiles, EventBus eventBus) {
+        profiles.stream()
+                .filter(BlumProfile::getGamePlayed)
+                .forEach(profile -> eventBus.request(BlumEvent.GAME, profile.getPhone()));
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

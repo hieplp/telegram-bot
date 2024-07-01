@@ -1,29 +1,20 @@
 {
   "blumConfig": {
     "durationInMinutes": 120,
+    "playGameDurationInMinutes": 720,
     "minPoint": 250,
     "maxPoint": 300,
     "profiles": [
       {
-        "queryId": "1",
-        "taskSolved": false,
-        "gamePlayed": false,
+        "phone": "+84567431562",
+        "queryId": "query_id=AAHHjYEOAwAAAMeNgQ4xYZH0&user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22vi%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719676573&hash=b5f0bf69a477545b8b9b2c8412c3ea083761e12e9107ec5ea3dd8180e118a57c",
+        "gamePlayed": true,
         "proxy": {
-          "host": "localhost",
-          "port": 8080,
-          "username": "user",
-          "password": "password"
+          "host": "103.209.61.238",
+          "port": 50029,
+          "username": "pwam5y8d",
+          "password": "pWaM5y8d"
         }
-      },
-      {
-        "queryId": "2",
-        "taskSolved": true,
-        "gamePlayed": false
-      },
-      {
-        "queryId": "3",
-        "taskSolved": false,
-        "gamePlayed": false
       }
     ]
   },
@@ -82,7 +73,7 @@
     ]
   },
   "matchQuestConfig": {
-    "durationInMinutes": 120,
+    "durationInMinutes": 35,
     "profiles": [
       {
         "phone": "84926756346",
@@ -91,7 +82,7 @@
     ]
   },
   "timeFarmConfig": {
-    "durationInMinutes": 60,
+    "durationInMinutes": 40,
     "profiles": [
       {
         "phone": "84926756346",
@@ -130,7 +121,7 @@
     ]
   },
   "cexpConfig": {
-    "durationInMinutes": 120,
+    "durationInMinutes": 60,
     "profiles": [
       {
         "phone": "+84335452591",
@@ -139,7 +130,7 @@
     ]
   },
   "cedexConfig": {
-    "durationInMinutes": 120,
+    "durationInMinutes": 60,
     "profiles": [
       {
         "phone": "+84335452591",

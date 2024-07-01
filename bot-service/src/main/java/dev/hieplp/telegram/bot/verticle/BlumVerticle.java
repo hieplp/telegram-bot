@@ -30,6 +30,9 @@ public class BlumVerticle extends AbstractVerticle {
         eventBus.<String>consumer(BlumEvent.CLAIM)
                 .handler(blumHandler::claim);
 
+        eventBus.<String>consumer(BlumEvent.GAME)
+                .handler(blumHandler::play);
+
         log.info("Blum verticle started");
         startPromise.complete();
     }

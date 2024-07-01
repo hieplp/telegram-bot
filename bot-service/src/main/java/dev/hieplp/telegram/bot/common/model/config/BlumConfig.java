@@ -9,6 +9,8 @@ import java.util.List;
 public class BlumConfig {
     private Integer durationInMinutes = 0;
 
+    private Integer playGameDurationInMinutes = 0;
+
     private Integer minPoint;
 
     private Integer maxPoint;

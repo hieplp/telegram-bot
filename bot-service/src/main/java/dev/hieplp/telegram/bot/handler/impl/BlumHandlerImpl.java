@@ -10,7 +10,6 @@ import dev.hieplp.telegram.bot.service.impl.BlumServiceImpl;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.Message;
 import io.vertx.core.json.JsonArray;
-import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.client.WebClient;
 import lombok.extern.slf4j.Slf4j;
 
@@ -52,14 +51,9 @@ public class BlumHandlerImpl extends BaseHandler implements BlumHandler {
     }
 
     @Override
-    public void solveTask(Message<JsonObject> msg) {
-        log.info("Solving task: {}", msg.body());
-        final var profile = msg.body().mapTo(BlumProfile.class);
-    }
-
-    @Override
-    public void play(Message<JsonObject> msg) {
-        log.info("Playing: {}", msg.body());
-        final var profile = msg.body().mapTo(BlumProfile.class);
+    public void play(Message<String> msg) {
+        log.debug("Playing Blum games: {}", msg.body());
+        blumService.playGames(msg.body());
+        success(msg);
     }
 }

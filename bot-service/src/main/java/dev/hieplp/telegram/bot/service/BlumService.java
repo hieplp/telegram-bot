@@ -24,4 +24,16 @@ public interface BlumService {
     Future<BlumProfile> claim(String phone, BlumProfile profile);
 
     Future<BlumProfile> startFarm(String phone, BlumProfile profile);
+
+    Future<BlumProfile> completeAllTasks(String phone, BlumProfile profile);
+
+    Future<String> startTask(String taskId, BlumProfile profile);
+
+    Future<String> claimTask(String taskId, BlumProfile profile);
+
+    void playGames(String phone);
+
+    Future<BlumProfile> playGames(String phone, BlumProfile profile);
+
+    Future<String> playGame(String phone, BlumProfile profile);
 }
