@@ -15,6 +15,7 @@ import io.vertx.core.json.JsonObject;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.ObjectUtils;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -66,6 +67,8 @@ public class CexpServiceImpl implements CexpService {
         getUserInfo(phone, profile)
                 .onSuccess(cexpProfile -> {
                     log.debug("Claimed CEXP for phone: {} with profile: {}", phone, cexpProfile);
+
+                    // Claim CEXP rewards
                     claim(phone, cexpProfile)
                             .onSuccess((claimRes) -> {
                                 log.debug("Claimed CEXP for phone: {} with result: {}", phone, claimRes);
@@ -77,6 +80,11 @@ public class CexpServiceImpl implements CexpService {
                                 claimTaps(phone, claimRes)
                                         .onSuccess((claimTapsRes) -> log.debug("Claimed CEXP taps for phone: {} with result: {}", phone, claimTapsRes))
                                         .onFailure(e -> log.error("Failed to claim CEXP taps for phone: {}", phone, e));
+                            })
+                            .onSuccess((claimRes) -> {
+                                claimAllTasks(phone, claimRes)
+                                        .onSuccess((claimAllTasksRes) -> log.debug("Claimed all CEXP tasks for phone: {} with result: {}", phone, claimAllTasksRes))
+                                        .onFailure(e -> log.error("Failed to claim all CEXP tasks for phone: {}", phone, e));
                             })
                             .onFailure(e -> log.error("Failed to claim CEXP for phone: {}", phone, e));
                 })
@@ -97,7 +105,6 @@ public class CexpServiceImpl implements CexpService {
         var promise = Promise.<CexpProfile>promise();
 
         var payload = getEmptyAuthBody(profile);
-
         ClientUtil.getWebClient(vertx, profile)
                 .postAbs(HOST + "/getUserInfo")
                 .putHeaders(getHeaders(payload))
@@ -252,6 +259,185 @@ public class CexpServiceImpl implements CexpService {
         return promise.future();
     }
 
+    @Override
+    public Future<CexpProfile> claimAllTasks(String phone, CexpProfile profile) {
+        log.info("Claim all CEXP tasks for phone: {}", phone);
+        log.debug("Claim all CEXP tasks for phone: {} with profile: {}", phone, profile);
+
+        if (System.currentTimeMillis() < profile.getNextClaimTaskAt()) {
+            log.debug("Can't claim all CEXP tasks for phone: {} because it's not time yet", phone);
+            return Future.succeededFuture(profile);
+        }
+
+        profile.getTasks().forEach((task) -> {
+            final var taskId = task.getKey();
+
+            final var data = (JsonObject) task.getValue();
+            final var state = data.getString("state");
+
+            final var priority = data.getInteger("priority");
+
+            if (priority < 13) {
+                log.debug("Ignore CEXP task: {} for phone: {}. Priority: {}", taskId, phone, priority);
+                return;
+            }
+
+            if ("Claimed".equalsIgnoreCase(state)) {
+                log.debug("CEXP task: {} already claimed for phone: {}. {}", taskId, phone, state);
+                return;
+            }
+
+            Future.await(checkTask(taskId, profile)
+                    .onSuccess((checkId) -> {
+                        if ("ReadyToCheck".equalsIgnoreCase(state)) {
+                            claimTask(checkId, profile)
+                                    .onComplete((claimId) -> log.debug("CEXP task: {} claimed for phone: {}", claimId, phone))
+                                    .onFailure(e -> log.error("Failed to claim CEXP task: {} for phone: {}", checkId, phone, e));
+                        } else if ("None".equalsIgnoreCase(state)) {
+                            startTask(checkId, profile)
+                                    .onSuccess((startId) -> {
+                                        log.debug("CEXP task: {} started for phone: {}", startId, phone);
+                                        claimTask(taskId, profile)
+                                                .onSuccess((claimId) -> log.debug("CEXP task: {} claimed for phone: {}", claimId, phone))
+                                                .onFailure(e -> log.error("Failed to claim CEXP task: {} for phone: {}", checkId, phone, e));
+                                    })
+                                    .onFailure(e -> log.error("Failed to start CEXP task: {} for phone: {}", checkId, phone, e));
+                        }
+                    })
+                    .onFailure(e -> log.error("Failed to check CEXP task: {} for phone: {}", taskId, phone, e))
+            );
+            try {
+                wait(Duration.ofSeconds(30).toMillis());
+            } catch (Exception ignored) {
+            }
+        });
+
+        // Update next claim task time.
+        profile.setNextClaimTaskAt(System.currentTimeMillis() + Duration.ofDays(7).toMillis());
+        profiles.put(phone, profile);
+
+        return Future.succeededFuture(profile);
+    }
+
+    @Override
+    public Future<String> claimTask(String taskId, CexpProfile profile) {
+        log.info("Claim CEXP task: {} for phone: {}", taskId, profile.getPhone());
+        log.debug("Claim CEXP task: {} for phone: {} with profile: {}", taskId, profile.getPhone(), profile);
+
+        var promise = Promise.<String>promise();
+
+        var payload = getAuthBody(profile);
+        payload.put("data", new JsonObject().put("taskId", taskId));
+
+        ClientUtil.getWebClient(vertx, profile)
+                .postAbs(HOST + "/claimTask")
+                .putHeaders(getHeaders(payload))
+                .sendJsonObject(payload)
+                .onSuccess((res) -> {
+                    if (!StatusCode.SUCCESS.equals(res.statusCode())) {
+                        log.error("Failed to claim CEXP task: {} for phone: {} with status code: {}", taskId, profile.getPhone(), res.statusCode());
+                        promise.fail("Failed to claim CEXP task: " + taskId + " for phone: " + profile.getPhone());
+                        return;
+                    }
+
+                    var body = res.bodyAsJsonObject();
+                    log.debug("Claim CEXP task: {} for phone: {} with body: {}", taskId, profile.getPhone(), body);
+
+                    promise.complete(taskId);
+                })
+                .onFailure((e) -> {
+                    log.error("Failed to claim CEXP task: {} for phone: {}", taskId, profile.getPhone(), e);
+                    promise.fail(e);
+                });
+
+        return promise.future();
+    }
+
+    @Override
+    public Future<String> checkTask(String taskId, CexpProfile profile) {
+        log.info("Check CEXP task: {} for phone: {}", taskId, profile.getPhone());
+        log.debug("Check CEXP task: {} for phone: {} with profile: {}", taskId, profile.getPhone(), profile);
+
+        var promise = Promise.<String>promise();
+
+        var payload = getAuthBody(profile);
+        payload.put("data", new JsonObject().put("taskId", taskId));
+
+        ClientUtil.getWebClient(vertx, profile)
+                .postAbs(HOST + "/checkTask")
+                .putHeaders(getHeaders(payload))
+                .sendJsonObject(payload)
+                .onSuccess((res) -> {
+                    if (!StatusCode.SUCCESS.equals(res.statusCode())) {
+                        log.error("Failed to check CEXP task: {} for phone: {} with status code: {}", taskId, profile.getPhone(), res.statusCode());
+                        promise.fail("Failed to check CEXP task: " + taskId + " for phone: " + profile.getPhone());
+                        return;
+                    }
+
+                    var body = res.bodyAsJsonObject();
+                    log.debug("Check CEXP task: {} for phone: {} with body: {}", taskId, profile.getPhone(), body);
+
+                    if (body.containsKey("status")) {
+                        var status = body.getString("status");
+                        if ("ok".equals(status)) {
+                            promise.complete(taskId);
+                            return;
+                        }
+                    }
+
+                    var data = body.getJsonObject("data");
+                    if (data.containsKey("reason")) {
+                        var reason = data.getString("reason");
+                        if ("Task is not at ReadyToCheck state".equals(reason)) {
+                            promise.complete(taskId);
+                            return;
+                        }
+                    }
+
+                    promise.fail("Task is not ready to check for phone: " + profile.getPhone());
+                })
+                .onFailure((e) -> {
+                    log.error("Failed to check CEXP task: {} for phone: {}", taskId, profile.getPhone(), e);
+                    promise.fail(e);
+                });
+
+        return promise.future();
+    }
+
+    @Override
+    public Future<String> startTask(String taskId, CexpProfile profile) {
+        log.info("Start CEXP task: {} for phone: {}", taskId, profile.getPhone());
+        log.debug("Start CEXP task: {} for phone: {} with profile: {}", taskId, profile.getPhone(), profile);
+
+        var promise = Promise.<String>promise();
+
+        var payload = getAuthBody(profile);
+        payload.put("data", new JsonObject().put("taskId", taskId));
+
+        ClientUtil.getWebClient(vertx, profile)
+                .postAbs(HOST + "/startTask")
+                .putHeaders(getHeaders(payload))
+                .sendJsonObject(payload)
+                .onSuccess((res) -> {
+                    if (!StatusCode.SUCCESS.equals(res.statusCode())) {
+                        log.error("Failed to start CEXP task: {} for phone: {} with status code: {}", taskId, profile.getPhone(), res.statusCode());
+                        promise.fail("Failed to start CEXP task: " + taskId + " for phone: " + profile.getPhone());
+                        return;
+                    }
+
+                    var body = res.bodyAsJsonObject();
+                    log.debug("Start CEXP task: {} for phone: {} with body: {}", taskId, profile.getPhone(), body);
+
+                    promise.complete(taskId);
+                })
+                .onFailure((e) -> {
+                    log.error("Failed to start CEXP task: {} for phone: {}", taskId, profile.getPhone(), e);
+                    promise.fail(e);
+                });
+
+        return promise.future();
+    }
+
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private MultiMap getHeaders() {
         var headers = MultiMap.caseInsensitiveMultiMap();
@@ -297,6 +483,9 @@ public class CexpServiceImpl implements CexpService {
     private CexpProfile appendProfileData(CexpProfile profile, JsonObject data) {
         profile.setFarmEndedAt(CexUtil.getFarmEndedAt(data, profile.getFarmEndedAt()));
         profile.setAvailableTaps(CexUtil.getAvailableTaps(data));
+        if (data.containsKey("tasks")) {
+            profile.setTasks(data.getJsonObject("tasks"));
+        }
         return profile;
     }
 }

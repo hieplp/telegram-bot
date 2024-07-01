@@ -17,4 +17,12 @@ public interface CexpService {
     Future<CexpProfile> claim(String phone, CexpProfile profile);
 
     Future<CexpProfile> start(String phone, CexpProfile profile);
+
+    Future<CexpProfile> claimAllTasks(String phone, CexpProfile profile);
+
+    Future<String> claimTask(String taskId, CexpProfile profile);
+
+    Future<String> checkTask(String taskId, CexpProfile profile);
+
+    Future<String> startTask(String taskId, CexpProfile profile);
 }
