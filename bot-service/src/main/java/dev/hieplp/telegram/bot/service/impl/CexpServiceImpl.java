@@ -75,13 +75,11 @@ public class CexpServiceImpl implements CexpService {
                                 start(phone, claimRes)
                                         .onSuccess((startRes) -> log.debug("Started CEXP for phone: {} with result: {}", phone, startRes))
                                         .onFailure(e -> log.error("Failed to start CEXP for phone: {}", phone, e));
-                            })
-                            .onSuccess((claimRes) -> {
+
                                 claimTaps(phone, claimRes)
                                         .onSuccess((claimTapsRes) -> log.debug("Claimed CEXP taps for phone: {} with result: {}", phone, claimTapsRes))
                                         .onFailure(e -> log.error("Failed to claim CEXP taps for phone: {}", phone, e));
-                            })
-                            .onSuccess((claimRes) -> {
+
                                 claimAllTasks(phone, claimRes)
                                         .onSuccess((claimAllTasksRes) -> log.debug("Claimed all CEXP tasks for phone: {} with result: {}", phone, claimAllTasksRes))
                                         .onFailure(e -> log.error("Failed to claim all CEXP tasks for phone: {}", phone, e));
