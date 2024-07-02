@@ -24,7 +24,6 @@ public class MqServiceImpl implements MqService {
     private static final String HOST = "https://tgapp-api.matchain.io/api/tgapp/v1";
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private static final String R_ID = "id";
     private static final String R_UID = "uid";
     private static final String R_FIRST_NAME = "first_name";
@@ -34,6 +33,7 @@ public class MqServiceImpl implements MqService {
     private static final String R_NEXT_CLAIM_TIMESTAMP = "next_claim_timestamp";
     private static final String R_DATA = "data";
     private static final String R_TOKEN = "token";
+
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private final Vertx vertx;
 

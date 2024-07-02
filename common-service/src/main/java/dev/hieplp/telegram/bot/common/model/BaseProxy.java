@@ -2,6 +2,7 @@ package dev.hieplp.telegram.bot.common.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.vertx.core.net.ProxyOptions;
+import io.vertx.core.net.ProxyType;
 import lombok.Data;
 
 @Data
@@ -18,6 +19,7 @@ public class BaseProxy {
                 .setHost(host)
                 .setPort(port)
                 .setUsername(username)
-                .setPassword(password);
+                .setPassword(password)
+                .setType(ProxyType.HTTP);
     }
 }

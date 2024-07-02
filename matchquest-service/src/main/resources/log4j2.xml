@@ -9,9 +9,9 @@
         </Property>
     </Properties>
     <Appenders>
-        <RollingFile name="url-admin-error"
-                     fileName="${log-path}/url-admin-error.log"
-                     filePattern="${backup-log-path}/url-admin-error-%d{yyyy-MMM-dd}-%i.log.gz"
+        <RollingFile name="matchQuest-service-error"
+                     fileName="${log-path}/matchQuest-service-error.log"
+                     filePattern="${backup-log-path}/matchQuest-service-error-%d{yyyy-MMM-dd}-%i.log.gz"
                      immediateFlush="true" append="true">
             <PatternLayout>
                 <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] [%t] %c{10} [%L] - %msg%n</pattern>
@@ -21,9 +21,9 @@
                 <SizeBasedTriggeringPolicy size="50 MB"/>
             </Policies>
         </RollingFile>
-        <RollingFile name="url-admin-debug"
-                     fileName="${log-path}/url-admin-debug.log"
-                     filePattern="${backup-log-path}/url-admin-debug-%d{yyyy-MMM-dd}-%i.log.gz"
+        <RollingFile name="matchQuest-service-debug"
+                     fileName="${log-path}/matchQuest-service-debug.log"
+                     filePattern="${backup-log-path}/matchQuest-service-debug-%d{yyyy-MMM-dd}-%i.log.gz"
                      immediateFlush="true" append="true">
             <PatternLayout>
                 <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] [%t] %c{10} [%L] - %msg%n</pattern>
@@ -33,9 +33,9 @@
                 <SizeBasedTriggeringPolicy size="50 MB"/>
             </Policies>
         </RollingFile>
-        <RollingFile name="url-admin-info"
-                     fileName="${log-path}/url-admin-info.log"
-                     filePattern="${backup-log-path}/url-admin-info-%d{yyyy-MMM-dd}-%i.log.gz"
+        <RollingFile name="matchQuest-service-info"
+                     fileName="${log-path}/matchQuest-service-info.log"
+                     filePattern="${backup-log-path}/matchQuest-service-info-%d{yyyy-MMM-dd}-%i.log.gz"
                      immediateFlush="true" append="true">
             <PatternLayout>
                 <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] [%t] %c{10} [%L] - %msg%n</pattern>
@@ -45,9 +45,9 @@
                 <SizeBasedTriggeringPolicy size="50 MB"/>
             </Policies>
         </RollingFile>
-        <RollingFile name="url-admin-trace"
-                     fileName="${log-path}/url-admin-trace.log"
-                     filePattern="${backup-log-path}/url-admin-trace-%d{yyyy-MMM-dd}-%i.log.gz"
+        <RollingFile name="matchQuest-service-trace"
+                     fileName="${log-path}/matchQuest-service-trace.log"
+                     filePattern="${backup-log-path}/matchQuest-service-trace-%d{yyyy-MMM-dd}-%i.log.gz"
                      immediateFlush="true" append="true">
             <PatternLayout>
                 <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] [%t] %c{10} [%L] - %msg%n</pattern>
@@ -69,10 +69,10 @@
         <Logger name="org.mongodb" level="error"/>
         <Root level="debug">
             <AppenderRef ref="Console"/>
-            <AppenderRef ref="url-admin-error" level="error"/>
-            <AppenderRef ref="url-admin-info" level="info"/>
-            <AppenderRef ref="url-admin-debug" level="debug"/>
-            <AppenderRef ref="url-admin-trace" level="trace"/>
+            <AppenderRef ref="matchQuest-service-error" level="error"/>
+            <AppenderRef ref="matchQuest-service-info" level="info"/>
+            <AppenderRef ref="matchQuest-service-debug" level="debug"/>
+            <AppenderRef ref="matchQuest-service-trace" level="trace"/>
         </Root>
 
     </Loggers>

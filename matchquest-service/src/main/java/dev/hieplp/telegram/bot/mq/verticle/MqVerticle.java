@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.mq.verticle;
 
+import dev.hieplp.telegram.bot.common.constants.ConfigName;
 import dev.hieplp.telegram.bot.common.verticle.WorkerVerticle;
 import dev.hieplp.telegram.bot.mq.config.Event;
 import dev.hieplp.telegram.bot.mq.config.Profile;
@@ -53,20 +54,25 @@ public class MqVerticle extends WorkerVerticle {
 
     @Override
     protected Future<Void> producer(EventBus eb) {
-        log.info("Registering producers");
         return Future.future(promise -> {
+            log.info("Registering producers");
 
-            var profileConfig = config().getJsonArray("profiles");
+            var profileConfig = config().getJsonArray(ConfigName.PROFILES);
             log.debug("Loaded profile config: {}", profileConfig);
 
             eb.request(Event.REGISTER, profileConfig)
                     .onSuccess(message -> {
                         log.debug("Register profiles successfully");
+
+                        // Claim all profiles instantly
                         if (runInstantly()) {
                             claimAll(eb, 0);
                         }
+
+                        // Schedule a timer to claim all profiles
                         var timerId = vertx.setPeriodic(getDelay(), (id) -> claimAll(eb, id));
                         log.debug("Registered timer with id: {}", timerId);
+
                         promise.complete();
                     })
                     .onFailure(throwable -> {

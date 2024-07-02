@@ -44,7 +44,7 @@ public class WebUtil {
                     .putHeaders(headers)
                     .send()
                     .onSuccess(res -> {
-                        log.debug("{} returned: {} with response: {}", url, res.statusCode(), res.body());
+                        log.debug("GET - {} returned: {} with response: {}", url, res.statusCode(), res.body());
                         if (StatusCode.SUCCESS.equals(res.statusCode())) {
                             promise.complete(res.body());
                         } else {
@@ -67,7 +67,7 @@ public class WebUtil {
                     .putHeaders(headers)
                     .sendBuffer(body)
                     .onSuccess(res -> {
-                        log.debug("{} returned: {} with response: {}", url, res.statusCode(), res.body());
+                        log.debug("POST - {} returned: {} with response: {}", url, res.statusCode(), res.body());
                         if (StatusCode.SUCCESS.equals(res.statusCode())) {
                             promise.complete(res.body());
                         } else {

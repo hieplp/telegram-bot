@@ -21,5 +21,5 @@ docker run --name telegram-bot -v ./configs/config-dev.json:/opt/verticles/confi
 ```
 
 ```
-docker run --name mq-bot -v ./configs/mq-config.json:/opt/verticles/config.json -v ./logs/mq:/opt/verticles/logs -e CONFIG_FILE=config.json hieplp/mq-bot:latest 
+docker run -d --name mq-bot -v ./config/mq-config.json:/opt/verticles/config.json -v ./logs/mq:/opt/verticles/logs -e CONFIG_FILE=config.json hieplp/mq-bot:latest 
 ```

@@ -15,7 +15,7 @@ public abstract class WorkerVerticle extends AbstractVerticle {
 
     protected Long getDelay() {
         var durationInMinutes = config().getInteger(ConfigName.DURATION_IN_MINUTES, 60);
-        return Duration.ofSeconds(durationInMinutes).toMillis();
+        return Duration.ofMinutes(durationInMinutes).toMillis();
     }
 
     protected Boolean runInstantly() {
