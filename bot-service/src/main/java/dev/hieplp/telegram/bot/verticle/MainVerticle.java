@@ -32,7 +32,7 @@ public class MainVerticle extends AbstractVerticle {
                         ArixVerticle.class,
 
                         // MatchQuest
-                        MatchQuestVerticle.class,
+//                        MatchQuestVerticle.class,
 
                         // Time Farm
                         TimeFarmVerticle.class,
@@ -64,7 +64,7 @@ public class MainVerticle extends AbstractVerticle {
         scheduleBlum();
         schedulePocketFi();
         scheduleArix();
-        scheduleMatchQuest();
+//        scheduleMatchQuest();
         scheduleTimeFarm();
         scheduleCexp();
         scheduleCedex();
