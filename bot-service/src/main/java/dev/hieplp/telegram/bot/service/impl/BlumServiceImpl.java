@@ -566,6 +566,11 @@ public class BlumServiceImpl implements BlumService {
             return;
         }
 
+        if (!profile.getPlayGame()) {
+            log.debug("Play game is disabled for phone: {}", phone);
+            return;
+        }
+
         getAccessToken(phone, profile)
                 .onSuccess((res) -> {
                     log.debug("Play Blum games for phone: {} with profile: {}", phone, res);
@@ -574,11 +579,9 @@ public class BlumServiceImpl implements BlumService {
                                 log.debug("Get balance success for phone: {}", phone);
 
                                 // Play games
-                                if (profile.getGamePlayed()) {
-                                    playGames(phone, balanceRes)
-                                            .onSuccess((gameRes) -> log.debug("Play Blum games success for phone: {}", phone))
-                                            .onFailure((err) -> log.error("Failed to play Blum games for phone: {}", phone, err));
-                                }
+                                playGames(phone, balanceRes)
+                                        .onSuccess((gameRes) -> log.debug("Play Blum games success for phone: {}", phone))
+                                        .onFailure((err) -> log.error("Failed to play Blum games for phone: {}", phone, err));
                             })
                             .onFailure((err) -> log.error("Failed to get balance for phone: {}", phone, err));
                 })

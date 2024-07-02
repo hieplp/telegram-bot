@@ -13,8 +13,12 @@ public class CexpProfile extends CommonProfile {
     private Long devAuthData = 0L;
     private Long farmEndedAt = 0L;
     private Integer availableTaps = 0;
-    private Long nextClaimTaskAt = 0L;
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    private Long nextClaimTaskAt = 0L;
+    private Boolean claimTasks = false;
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     @JsonIgnore
     private JsonObject tasks;
 

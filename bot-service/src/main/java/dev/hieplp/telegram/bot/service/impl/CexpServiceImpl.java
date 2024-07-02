@@ -262,6 +262,11 @@ public class CexpServiceImpl implements CexpService {
         log.info("Claim all CEXP tasks for phone: {}", phone);
         log.debug("Claim all CEXP tasks for phone: {} with profile: {}", phone, profile);
 
+        if (!profile.getClaimTasks()) {
+            log.debug("Can't claim all CEXP tasks for phone: {} because it's not enabled", phone);
+            return Future.succeededFuture(profile);
+        }
+
         if (System.currentTimeMillis() < profile.getNextClaimTaskAt()) {
             log.debug("Can't claim all CEXP tasks for phone: {} because it's not time yet", phone);
             return Future.succeededFuture(profile);

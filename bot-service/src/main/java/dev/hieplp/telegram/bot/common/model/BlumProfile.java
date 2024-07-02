@@ -9,12 +9,12 @@ import lombok.ToString;
 @ToString(callSuper = true)
 public class BlumProfile extends CommonProfile {
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    private Boolean taskSolved = true;
+    private Boolean taskSolved = false;
 
     private Boolean allTasksCompleted = false;
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    private Boolean gamePlayed = true;
+    private Boolean playGame = false;
 
     private Integer availableGames = 0;
 

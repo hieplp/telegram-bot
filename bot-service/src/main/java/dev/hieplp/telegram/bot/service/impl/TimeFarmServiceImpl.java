@@ -275,6 +275,11 @@ public class TimeFarmServiceImpl implements TimeFarmService {
     public Future<TimeFarmProfile> completeAllTasks(String phone, TimeFarmProfile profile) {
         log.info("Completing TimeFarm task for phone: {} with profile: {}", phone, profile);
 
+        if (!profile.getClaimTasks()) {
+            log.info("Claim tasks is disabled for phone: {}", phone);
+            return Future.succeededFuture(profile);
+        }
+
         if (profile.getAllTaskCompleted()) {
             log.info("All tasks are already completed for phone: {}", phone);
             return Future.succeededFuture(profile);

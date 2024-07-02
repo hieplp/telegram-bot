@@ -101,7 +101,7 @@ public class MainVerticle extends AbstractVerticle {
 
     private void playAllBlumGames(List<BlumProfile> profiles, EventBus eventBus) {
         profiles.stream()
-                .filter(BlumProfile::getGamePlayed)
+                .filter(BlumProfile::getPlayGame)
                 .forEach(profile -> eventBus.request(BlumEvent.GAME, profile.getPhone()));
     }
 

@@ -10,5 +10,8 @@ import lombok.ToString;
 public class TimeFarmProfile extends CommonProfile {
     private Long expiredAt = 0L;
     private Long claimedAt = 0L;
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    private Boolean claimTasks = false;
     private Boolean allTaskCompleted = false;
 }
