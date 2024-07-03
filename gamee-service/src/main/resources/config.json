@@ -1,0 +1,25 @@
+{
+  "runInstantly": true,
+  "durationInMinutes": 60,
+  "profiles": [
+    {
+      "id": "+84926756346",
+      "queryId": "query_id=AAHAZtx_AgAAAMBm3H9AsfLm&user=%7B%22id%22%3A6440117952%2C%22first_name%22%3A%22%24PRETON%22%2C%22last_name%22%3A%22W-COIN%22%2C%22username%22%3A%22Hieplp%22%2C%22language_code%22%3A%22en%22%2C%22is_premium%22%3Atrue%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1720013668&hash=7f2255996c431fa0dfaf90789d4e0929e73d94495c7036e6ba075947bc30a11e",
+      "proxyId": null
+    },
+    {
+      "id": "+84335452591",
+      "queryId": "query_id=AAHHjYEOAwAAAMeNgQ7gAxqU&user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1720005360&hash=7f7c70048c3b5473a089cffd58e2f545c717200fb4fc6d3c1cddadf44a0378bf",
+      "proxyId": "157.20.225.24:24572"
+    }
+  ],
+  "proxies": [
+    {
+      "proxyId": "157.20.225.24:24572",
+      "host": "157.20.225.24",
+      "port": 24572,
+      "username": "wfoz0487",
+      "password": "NIHvsw0214"
+    }
+  ]
+}
