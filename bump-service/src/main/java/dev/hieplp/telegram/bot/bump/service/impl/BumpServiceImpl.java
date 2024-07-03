@@ -208,7 +208,7 @@ public class BumpServiceImpl implements BumpService {
         return Future.future(promise -> {
             final var req = new JsonObject();
             req.put(R_STATUS, S_IN_PROGRESS);
-            WebUtil.post(vertx, HOST + "/farming/start", profile, getHeaders(profile), req)
+            WebUtil.post(vertx, HOST + "/farming/start", profile, getHeaders(profile, req), req)
                     .onSuccess(buffer -> {
                         log.debug("Start farming response: {}", buffer);
 
