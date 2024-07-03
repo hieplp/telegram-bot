@@ -10,10 +10,14 @@ public class MainVerticle extends BaseVerticle {
     public void start(Promise<Void> startPromise) throws Exception {
         log.info("Start main verticle");
         log.debug("Loaded config: {}", config());
-        deployWorker(MqVerticle.class, getDefaultDeploymentOptions())
-                .onSuccess(id -> {
-                    log.debug("Deployed verticle with id: {}", id);
-                    startPromise.complete();
+        initProxy(vertx.eventBus())
+                .onSuccess((initRes) -> {
+                    deployWorker(MqVerticle.class, getDefaultDeploymentOptions())
+                            .onSuccess(id -> {
+                                log.debug("Deployed verticle with id: {}", id);
+                                startPromise.complete();
+                            })
+                            .onFailure(startPromise::fail);
                 })
                 .onFailure(startPromise::fail);
     }

@@ -417,6 +417,23 @@
         });
 
         console.log(JSON.stringify(result));
+
+
+        const myHeaders = new Headers();
+        myHeaders.append("At", "7021470372");
+        myHeaders.append("Origin", "https://bot-coin.arenavs.com");
+        myHeaders.append("Referer", "https://bot-coin.arenavs.com/");
+
+        const requestOptions = {
+            method: "GET",
+            headers: myHeaders,
+            redirect: "follow"
+        };
+
+        fetch("https://bot.arenavs.com/v1/profile", requestOptions)
+            .then((response) => response.text())
+            .then((result) => console.log(result))
+            .catch((error) => console.error(error));
     </script>
 </body>
 

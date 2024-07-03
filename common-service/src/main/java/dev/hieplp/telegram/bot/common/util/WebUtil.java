@@ -1,6 +1,5 @@
 package dev.hieplp.telegram.bot.common.util;
 
-import dev.hieplp.telegram.bot.common.constants.StatusCode;
 import dev.hieplp.telegram.bot.common.model.BaseProfile;
 import dev.hieplp.telegram.bot.common.model.BaseProxy;
 import io.vertx.core.Future;
@@ -48,7 +47,7 @@ public class WebUtil {
                     .send()
                     .onSuccess(res -> {
                         log.debug("GET - {} returned: {} with response: {}", url, res.statusCode(), res.body());
-                        if (StatusCode.SUCCESS.equals(res.statusCode())) {
+                        if (isStatusCodeValid(res.statusCode())) {
                             promise.complete(res.body());
                         } else {
                             promise.fail(res.statusMessage());
@@ -79,7 +78,7 @@ public class WebUtil {
                     .sendBuffer(body)
                     .onSuccess(res -> {
                         log.debug("POST - {} returned: {} with response: {}", url, res.statusCode(), res.body());
-                        if (StatusCode.SUCCESS.equals(res.statusCode())) {
+                        if (isStatusCodeValid(res.statusCode())) {
                             promise.complete(res.body());
                         } else {
                             promise.fail(res.statusMessage());
@@ -87,5 +86,9 @@ public class WebUtil {
                     })
                     .onFailure(promise::fail);
         });
+    }
+
+    private static boolean isStatusCodeValid(int statusCode) {
+        return statusCode >= 200 && statusCode < 300;
     }
 }
