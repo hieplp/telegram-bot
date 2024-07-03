@@ -37,9 +37,12 @@ public class WebUtil {
         return WebClient.create(vertx, options);
     }
 
-    public static Future<Buffer> get(String url, BaseProfile profile, MultiMap headers) {
+    public static Future<Buffer> get(Vertx vertx,
+                                     String url,
+                                     BaseProfile profile,
+                                     MultiMap headers) {
         return Future.future(promise -> {
-            getWebClient(Vertx.vertx(), profile)
+            getWebClient(vertx, profile)
                     .getAbs(url)
                     .putHeaders(headers)
                     .send()
@@ -55,14 +58,22 @@ public class WebUtil {
         });
     }
 
-    public static Future<Buffer> post(String url, BaseProfile profile, MultiMap headers, JsonObject body) {
-        return post(url, profile, headers, Buffer.buffer(body.toString()));
+    public static Future<Buffer> post(Vertx vertx,
+                                      String url,
+                                      BaseProfile profile,
+                                      MultiMap headers,
+                                      JsonObject body) {
+        return post(vertx, url, profile, headers, Buffer.buffer(body.toString()));
     }
 
-    public static Future<Buffer> post(String url, BaseProfile profile, MultiMap headers, Buffer body) {
+    public static Future<Buffer> post(Vertx vertx,
+                                      String url,
+                                      BaseProfile profile,
+                                      MultiMap headers,
+                                      Buffer body) {
         log.debug("Send POST request with url : {}, profile: {}, headers: {} and boby: {}", url, profile, headers, body);
         return Future.future(promise -> {
-            getWebClient(Vertx.vertx(), profile)
+            getWebClient(vertx, profile)
                     .postAbs(url)
                     .putHeaders(headers)
                     .sendBuffer(body)

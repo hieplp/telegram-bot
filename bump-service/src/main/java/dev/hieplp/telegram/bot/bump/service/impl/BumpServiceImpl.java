@@ -91,7 +91,7 @@ public class BumpServiceImpl implements BumpService {
 
         return Future.future(promise -> {
             final var req = "telegram_id=" + profile.getQueryId();
-            WebUtil.post(HOST + "/auth", profile, getHeaders(req), Buffer.buffer(req))
+            WebUtil.post(vertx, HOST + "/auth", profile, getHeaders(req), Buffer.buffer(req))
                     .onSuccess(buffer -> {
                         log.debug("Login response: {}", buffer);
 
@@ -119,7 +119,7 @@ public class BumpServiceImpl implements BumpService {
         log.info("Get farming data for profile: {}", id);
         final var profile = getProfile(id);
         return Future.future(promise -> {
-            WebUtil.get(HOST + "/farming", profile, getHeaders(profile))
+            WebUtil.get(vertx, HOST + "/farming", profile, getHeaders(profile))
                     .onSuccess(buffer -> {
                         log.debug("Farming response: {}", buffer);
 
@@ -208,7 +208,7 @@ public class BumpServiceImpl implements BumpService {
         return Future.future(promise -> {
             final var req = new JsonObject();
             req.put(R_STATUS, S_IN_PROGRESS);
-            WebUtil.post(HOST + "/farming/start", profile, getHeaders(profile), req)
+            WebUtil.post(vertx, HOST + "/farming/start", profile, getHeaders(profile), req)
                     .onSuccess(buffer -> {
                         log.debug("Start farming response: {}", buffer);
 
@@ -236,7 +236,7 @@ public class BumpServiceImpl implements BumpService {
         return Future.future(promise -> {
             final var req = new JsonObject();
             req.put(R_TAP_COUNT, RandomUtil.randomInt(MIN_TAP_COUNT, MAX_TAP_COUNT));
-            WebUtil.post(HOST + "/farming/finish", profile, getHeaders(profile, req), req)
+            WebUtil.post(vertx, HOST + "/farming/finish", profile, getHeaders(profile, req), req)
                     .onSuccess(buffer -> {
                         log.debug("Finish farming response: {}", buffer);
 
@@ -261,7 +261,7 @@ public class BumpServiceImpl implements BumpService {
         final var profile = getProfile(id);
         return Future.future(promise -> {
             var req = new JsonObject();
-            WebUtil.post(HOST + "/grant-day/claim", profile, getHeaders(profile, req), req)
+            WebUtil.post(vertx, HOST + "/grant-day/claim", profile, getHeaders(profile, req), req)
                     .onSuccess(buffer -> {
                         log.debug("Checkin response: {}", buffer);
                         profile.setNextCheckinAt(System.currentTimeMillis() + Duration.ofDays(1).toMillis());

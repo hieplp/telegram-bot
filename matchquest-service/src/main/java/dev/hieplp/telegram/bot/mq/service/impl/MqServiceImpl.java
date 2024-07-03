@@ -110,7 +110,7 @@ public class MqServiceImpl implements MqService {
 
             final var headers = getHeaders();
 
-            WebUtil.post(HOST + "/user/login", profile, headers, req)
+            WebUtil.post(vertx, HOST + "/user/login", profile, headers, req)
                     .onSuccess(buffer -> {
                         log.debug("Login response: {}", buffer);
 
@@ -146,7 +146,7 @@ public class MqServiceImpl implements MqService {
 
         return Future.future(promise -> {
             var req = getAuthReq(profile);
-            WebUtil.post(HOST + "/point/reward", profile, getHeaders(profile, req), req)
+            WebUtil.post(vertx, HOST + "/point/reward", profile, getHeaders(profile, req), req)
                     .onSuccess(buffer -> {
                         log.debug("Get reward response: {}", buffer);
 
@@ -182,7 +182,7 @@ public class MqServiceImpl implements MqService {
         return Future.future(promise -> {
             final var req = getAuthReq(profile);
             final var headers = getHeaders(profile, req);
-            WebUtil.post(HOST + "/point/reward/farming", profile, headers, req)
+            WebUtil.post(vertx, HOST + "/point/reward/claim", profile, headers, req)
                     .onSuccess(buffer -> {
                         log.debug("Claim reward response: {}", buffer);
                         promise.complete(profile);
@@ -209,7 +209,7 @@ public class MqServiceImpl implements MqService {
         return Future.future(promise -> {
             final var req = getAuthReq(profile);
             final var headers = getHeaders(profile, req);
-            WebUtil.post(HOST + "/point/reward/farming", profile, headers, req)
+            WebUtil.post(vertx, HOST + "/point/reward/farming", profile, headers, req)
                     .onSuccess(buffer -> {
                         log.debug("Start farming response: {}", buffer);
                         promise.complete(profile);
