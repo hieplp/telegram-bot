@@ -71,7 +71,7 @@ public class WebUtil {
                                       BaseProfile profile,
                                       MultiMap headers,
                                       Buffer body) {
-        log.debug("Send POST request with url : {}, profile: {}, headers: {} and boby: {}", url, profile, headers, body);
+        log.debug("Send POST request with url : {}, profile: {}, headers: {} and body: {}", url, profile, headers, body);
         return Future.future(promise -> {
             getWebClient(vertx, profile)
                     .postAbs(url)

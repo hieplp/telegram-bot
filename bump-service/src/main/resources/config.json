@@ -3,14 +3,9 @@
   "durationInMinutes": 60,
   "profiles": [
     {
-      "id": "+84335452591",
-      "queryId": "6440117952",
-      "proxyId": null
-    },
-    {
-      "id": "+84567431562",
-      "queryId": "6685822407",
-      "proxyId": null
+      "queryId": "7021470372",
+      "id": "+12496694925",
+      "proxyId": "104.239.124.202:6480"
     }
   ],
   "proxies": [
@@ -20,6 +15,13 @@
       "port": 24572,
       "username": "wfoz0487",
       "password": "NIHvsw0214"
+    },
+    {
+      "proxyId": "104.239.124.202:6480",
+      "host": "104.239.124.202",
+      "port": 6480,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
     }
   ]
 }
