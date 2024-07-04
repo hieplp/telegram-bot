@@ -5,11 +5,11 @@ import dev.hieplp.telegram.bot.cell.handle.CellHandler;
 import dev.hieplp.telegram.bot.cell.service.CellService;
 import dev.hieplp.telegram.bot.cell.service.impl.CellServiceImpl;
 import dev.hieplp.telegram.bot.common.handler.BaseHandler;
-import dev.hieplp.telegram.bot.common.util.JsonUtil;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.Message;
-import io.vertx.core.json.JsonArray;
 import lombok.extern.slf4j.Slf4j;
+
+import java.util.List;
 
 @Slf4j
 public class CellHandlerImpl extends BaseHandler implements CellHandler {
@@ -22,10 +22,10 @@ public class CellHandlerImpl extends BaseHandler implements CellHandler {
     }
 
     @Override
-    public void handleRegister(Message<JsonArray> msg) {
+    public void handleRegister(Message<List<Profile>> msg) {
         log.info("Handle profile register");
         log.debug("Handle profile register: {}", msg.body());
-        service.register(JsonUtil.fromJsonArray(msg.body(), Profile.class));
+        service.register(msg.body());
         success(msg);
     }
 

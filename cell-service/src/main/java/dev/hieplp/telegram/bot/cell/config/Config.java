@@ -7,6 +7,8 @@ import java.util.List;
 
 @Data
 public class Config {
+    private Boolean runInstantly;
+    private Integer durationInMinutes;
     private List<Profile> profiles;
     private List<BaseProxy> proxies;
 }

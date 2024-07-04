@@ -1,10 +1,12 @@
 package dev.hieplp.telegram.bot.gamee.handle;
 
+import dev.hieplp.telegram.bot.gamee.config.Profile;
 import io.vertx.core.eventbus.Message;
-import io.vertx.core.json.JsonArray;
+
+import java.util.List;
 
 public interface GameeHandler {
-    void handleRegister(Message<JsonArray> msg);
+    void handleRegister(Message<List<Profile>> msg);
 
     void handleClaim(Message<String> msg);
 }

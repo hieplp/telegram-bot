@@ -1,10 +1,12 @@
 package dev.hieplp.telegram.bot.mq.handle;
 
+import dev.hieplp.telegram.bot.mq.config.Profile;
 import io.vertx.core.eventbus.Message;
-import io.vertx.core.json.JsonArray;
+
+import java.util.List;
 
 public interface MqHandler {
-    void handleRegister(Message<JsonArray> msg);
+    void handleRegister(Message<List<Profile>> msg);
 
     void handleClaim(Message<String> msg);
 }

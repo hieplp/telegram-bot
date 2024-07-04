@@ -1,10 +1,12 @@
 package dev.hieplp.telegram.bot.cell.handle;
 
+import dev.hieplp.telegram.bot.cell.config.Profile;
 import io.vertx.core.eventbus.Message;
-import io.vertx.core.json.JsonArray;
+
+import java.util.List;
 
 public interface CellHandler {
-    void handleRegister(Message<JsonArray> msg);
+    void handleRegister(Message<List<Profile>> msg);
 
     void handleClaim(Message<String> msg);
 }
