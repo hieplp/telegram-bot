@@ -7,18 +7,13 @@ import io.vertx.core.eventbus.EventBus;
 
 import java.time.Duration;
 
-public abstract class WorkerVerticle extends AbstractVerticle {
+public abstract class WorkerVerticle<T> extends AbstractVerticle {
 
     protected abstract Future<Void> consumer(EventBus eb);
 
-    protected abstract Future<Void> producer(EventBus eb);
+    protected abstract Future<Void> producer(EventBus eb, T config);
 
-    protected Long getDelay() {
-        var durationInMinutes = config().getInteger(ConfigName.DURATION_IN_MINUTES, 60);
-        return Duration.ofMinutes(durationInMinutes).toMillis();
-    }
-
-    protected Boolean runInstantly() {
-        return config().getBoolean(ConfigName.RUN_INSTANTLY, false);
+    protected Long getDelay(int minutes) {
+        return Duration.ofMinutes(minutes).toMillis();
     }
 }

@@ -11,4 +11,8 @@ public class JsonUtil {
                 .map(json -> ((JsonObject) json).mapTo(clazz))
                 .toList();
     }
+
+    public static <T> JsonArray toJsonArray(List<T> list) {
+        return new JsonArray(list);
+    }
 }
