@@ -6,4 +6,5 @@ public class Event {
     public static final String CLAIM = PREFIX + "claim";
     public static final String CHECKIN = PREFIX + "checkin";
     public static final String DAILY_COMBO = PREFIX + "daily.combo";
+    public static final String BUY_PETS = PREFIX + "buy.pets";
 }

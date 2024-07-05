@@ -1,6 +1,7 @@
 package dev.hieplp.telegram.bot.pixel.service;
 
 import dev.hieplp.telegram.bot.pixel.config.DailyCombo;
+import dev.hieplp.telegram.bot.pixel.config.Pet;
 import dev.hieplp.telegram.bot.pixel.config.Profile;
 import io.vertx.core.Future;
 
@@ -31,4 +32,10 @@ public interface PixelService {
     Future<DailyCombo> getDailyCombo(String id);
 
     Future<Profile> claimDailyCombo(String id, DailyCombo combo);
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    void buyPets(String id);
+
+    Future<List<Pet>> getPets(String id);
+
 }

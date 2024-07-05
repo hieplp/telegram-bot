@@ -1,0 +1,3 @@
+rootProject.name = 'arix-service'
+include(":common-service")
+project(':common-service').setProjectDir(new File(settingsDir, '../common-service'))

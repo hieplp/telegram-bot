@@ -5,6 +5,7 @@ import dev.hieplp.telegram.bot.common.util.TelegramUtil;
 import dev.hieplp.telegram.bot.common.util.TimeUtil;
 import dev.hieplp.telegram.bot.common.util.WebUtil;
 import dev.hieplp.telegram.bot.pixel.config.DailyCombo;
+import dev.hieplp.telegram.bot.pixel.config.Pet;
 import dev.hieplp.telegram.bot.pixel.config.Profile;
 import dev.hieplp.telegram.bot.pixel.service.PixelService;
 import io.vertx.core.Future;
@@ -42,6 +43,7 @@ public class PixelServiceImpl implements PixelService {
     private static final String R_STATUS = "status";
     private static final String R_AVAILABLE_OPTIONS = "availableOptions";
     private static final String R_ID = "id";
+    private static final String R_CLICKS_COUNT = "clicksCount";
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private final Vertx vertx;
@@ -88,6 +90,13 @@ public class PixelServiceImpl implements PixelService {
             WebUtil.get(vertx, HOST + "/users", profile, headers)
                     .onSuccess(buffer -> {
                         log.debug("Get user information successfully: {}", buffer);
+                        final var body = getBody(buffer);
+
+                        final var clicksCount = body.getLong(R_CLICKS_COUNT, 0L);
+                        profile.setClicksCount(clicksCount);
+
+                        saveProfile(id, profile);
+
                         promise.complete(profile);
                     })
                     .onFailure(throwable -> {
@@ -309,6 +318,37 @@ public class PixelServiceImpl implements PixelService {
                     })
                     .onFailure(throwable -> {
                         log.error("Error while claiming daily combo", throwable);
+                        promise.fail(throwable);
+                    });
+        });
+    }
+
+    @Override
+    public void buyPets(String id) {
+        log.info("Buy pets for profile: {}", id);
+        getUserInfo(id)
+                .onSuccess(profile -> {
+                    log.debug("Get user information for profile: {} successfully: {}", id, profile);
+                    getPets(id)
+                            .onSuccess(pets -> {
+                                log.debug("Get pets for profile: {} successfully: {}", id, pets);
+                            })
+                            .onFailure(throwable -> log.error("Error while buying pets for profile: {}", id, throwable));
+                });
+    }
+
+    @Override
+    public Future<List<Pet>> getPets(String id) {
+        log.info("Get pets for profile: {}", id);
+        var profile = getProfile(id);
+        return Future.future(promise -> {
+            WebUtil.get(vertx, HOST + "/pets", profile, getHeaders(profile))
+                    .onSuccess(buffer -> {
+                        log.debug("Get pets successfully: {}", buffer);
+                        promise.complete();
+                    })
+                    .onFailure(throwable -> {
+                        log.error("Error while getting pets", throwable);
                         promise.fail(throwable);
                     });
         });

@@ -49,4 +49,11 @@ public class PixelHandlerImpl extends BaseHandler implements PixelHandler {
         service.dailyCombo(msg.body());
         success(msg);
     }
+
+    @Override
+    public void handleBuyPets(Message<String> msg) {
+        log.info("Handle profile buy pets: {}", msg.body());
+        service.buyPets(msg.body());
+        success(msg);
+    }
 }

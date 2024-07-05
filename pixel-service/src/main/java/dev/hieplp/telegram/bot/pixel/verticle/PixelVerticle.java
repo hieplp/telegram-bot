@@ -66,6 +66,10 @@ public class PixelVerticle extends WorkerVerticle<Config> {
                 .handler(handler::handleDailyCombo);
         log.debug("Registered consumer for event: {} successfully", Event.DAILY_COMBO);
 
+        eb.<String>consumer(Event.BUY_PETS)
+                .handler(handler::handleBuyPets);
+        log.debug("Registered consumer for event: {} successfully", Event.BUY_PETS);
+
         return Future.succeededFuture();
     }
 
@@ -82,6 +86,7 @@ public class PixelVerticle extends WorkerVerticle<Config> {
                             claimAll(eb, 0);
                             checkinAll(eb, 0);
                             dailyComboAll(eb, 0);
+                            dailyBuyPets(eb, 0);
                         }
 
                         // Schedule a timer to claim all profiles
@@ -126,6 +131,14 @@ public class PixelVerticle extends WorkerVerticle<Config> {
         PROFILES.values().forEach(profile -> {
             log.debug("Send daily combo event for profile: {}", profile.getId());
             eb.send(Event.DAILY_COMBO, profile.getId());
+        });
+    }
+
+    private void dailyBuyPets(EventBus eb, long id) {
+        log.info("Buy pets all profiles with id: {}", id);
+        PROFILES.values().forEach(profile -> {
+            log.debug("Send buy pets event for profile: {}", profile.getId());
+            eb.send(Event.BUY_PETS, profile.getId());
         });
     }
 }

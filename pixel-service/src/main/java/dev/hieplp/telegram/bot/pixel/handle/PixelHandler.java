@@ -13,4 +13,6 @@ public interface PixelHandler {
     void handleCheckin(Message<String> msg);
 
     void handleDailyCombo(Message<String> msg);
+
+    void handleBuyPets(Message<String> msg);
 }

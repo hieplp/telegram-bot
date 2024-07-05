@@ -25,6 +25,8 @@ public class Profile extends BaseProfile {
 
     private Long nextDailyComboAt = 0L;
 
+    private Long clicksCount = 0L;
+
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     @JsonIgnore
     public Boolean canClaimMining() {
