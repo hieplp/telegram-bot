@@ -53,7 +53,9 @@ public class ArixServiceImpl implements ArixService {
         getUserInfo(id)
                 .onSuccess(profile -> {
                     log.debug("Get user information successfully: {}", profile);
-                    claimFarming(id);
+                    claimFarming(id)
+                            .onSuccess(claimRes -> log.debug("Claim farming successfully: {}", claimRes))
+                            .onFailure(throwable -> log.error("Error while claiming farming", throwable));
                 })
                 .onFailure(throwable -> log.error("Error while claiming farming", throwable));
     }
