@@ -1,0 +1,31 @@
+package dev.hieplp.telegram.bot.common.model;
+
+import io.vertx.core.buffer.Buffer;
+import io.vertx.core.json.JsonObject;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class BaseResponse {
+    private int statusCode;
+    private Buffer body;
+
+    public BaseResponse(String res) {
+        var base = new JsonObject(res);
+        this.statusCode = base.getInteger("statusCode");
+        this.body = Buffer.buffer(base.getString("body"));
+    }
+
+    public String toString() {
+        return new JsonObject()
+                .put("statusCode", this.statusCode)
+                .put("body", this.body.toString())
+                .toString();
+    }
+}

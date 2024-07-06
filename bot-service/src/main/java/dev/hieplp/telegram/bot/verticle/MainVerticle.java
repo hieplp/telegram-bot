@@ -23,28 +23,28 @@ public class MainVerticle extends AbstractVerticle {
         log.info("Loaded config: {}", context.config());
         Future.all(deployWorkers(
                         // Blum
-                        BlumVerticle.class,
+                        BlumVerticle.class
 
                         // PocketFi
-                        PocketFiVerticle.class,
+//                        PocketFiVerticle.class,
 
                         // Arix
-                        ArixVerticle.class,
+//                        ArixVerticle.class,
 
                         // MatchQuest
 //                        MatchQuestVerticle.class,
 
                         // Time Farm
-                        TimeFarmVerticle.class,
+//                        TimeFarmVerticle.class,
 
                         // Gamee
-                        GameeVerticle.class,
+//                        GameeVerticle.class
 
                         // Cexp
-                        CexpVerticle.class,
+//                        CexpVerticle.class,
 
                         // Cedex
-                        CedexVerticle.class
+//                        CedexVerticle.class
                 ))
                 .onComplete(ar -> {
                     if (ar.succeeded()) {
@@ -62,12 +62,12 @@ public class MainVerticle extends AbstractVerticle {
     private void schedule() {
         log.info("Scheduling tasks...");
         scheduleBlum();
-        schedulePocketFi();
-        scheduleArix();
+//        schedulePocketFi();
+//        scheduleArix();
 //        scheduleMatchQuest();
-        scheduleTimeFarm();
-        scheduleCexp();
-        scheduleCedex();
+//        scheduleTimeFarm();
+//        scheduleCexp();
+//        scheduleCedex();
         //scheduleGamee();
         log.info("All tasks were scheduled.");
     }

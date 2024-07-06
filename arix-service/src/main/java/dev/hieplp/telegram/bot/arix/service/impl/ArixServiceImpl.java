@@ -87,9 +87,6 @@ public class ArixServiceImpl implements ArixService {
                         final var firstName = getFirstName(body);
                         profile.setFirstName(firstName);
 
-                        final var claimId = getId(body);
-                        profile.setId(claimId);
-
                         saveProfile(id, profile);
 
                         promise.complete(profile);
@@ -176,11 +173,6 @@ public class ArixServiceImpl implements ArixService {
         // But we add 5 hours to make sure there is no error
         return Duration.ofSeconds(lastClaim).toMillis() + Duration.ofHours(5).toMillis();
     }
-
-    private String getId(JsonObject body) {
-        return body.getString(R_ID);
-    }
-
     private String getFirstName(JsonObject body) {
         return body.getString(R_FIRST_NAME);
     }

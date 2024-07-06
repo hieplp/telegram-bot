@@ -6,15 +6,8 @@
     "maxPoint": 300,
     "profiles": [
       {
-        "phone": "+84567431562",
-        "queryId": "query_id=AAHHjYEOAwAAAMeNgQ4xYZH0&user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22vi%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719676573&hash=b5f0bf69a477545b8b9b2c8412c3ea083761e12e9107ec5ea3dd8180e118a57c",
-        "gamePlayed": true,
-        "proxy": {
-          "host": "103.209.61.238",
-          "port": 50029,
-          "username": "pwam5y8d",
-          "password": "pWaM5y8d"
-        }
+        "phone": "+84335452591",
+        "queryId": "query_id=AAHAZtx_AgAAAMBm3H_lLM4u&user=%7B%22id%22%3A6440117952%2C%22first_name%22%3A%22%24PRETON%22%2C%22last_name%22%3A%22W-COIN%22%2C%22username%22%3A%22Hieplp%22%2C%22language_code%22%3A%22vi%22%2C%22is_premium%22%3Atrue%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719676900&hash=2b5aac9979db86f82e8d51b43818c2af0e510c162f84b7c7f1a9007969a62335"
       }
     ]
   },

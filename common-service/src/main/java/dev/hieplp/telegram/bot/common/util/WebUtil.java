@@ -2,6 +2,7 @@ package dev.hieplp.telegram.bot.common.util;
 
 import dev.hieplp.telegram.bot.common.model.BaseProfile;
 import dev.hieplp.telegram.bot.common.model.BaseProxy;
+import dev.hieplp.telegram.bot.common.model.BaseResponse;
 import io.vertx.core.Future;
 import io.vertx.core.MultiMap;
 import io.vertx.core.Vertx;
@@ -50,7 +51,12 @@ public class WebUtil {
                         if (isStatusCodeValid(res.statusCode())) {
                             promise.complete(res.body());
                         } else {
-                            promise.fail(res.statusMessage());
+                            promise.fail(BaseResponse.builder()
+                                    .body(res.body())
+                                    .statusCode(res.statusCode())
+                                    .build()
+                                    .toString()
+                            );
                         }
                     })
                     .onFailure(promise::fail);
@@ -81,7 +87,12 @@ public class WebUtil {
                         if (isStatusCodeValid(res.statusCode())) {
                             promise.complete(res.body());
                         } else {
-                            promise.fail(res.statusMessage());
+                            promise.fail(BaseResponse.builder()
+                                    .body(res.body())
+                                    .statusCode(res.statusCode())
+                                    .build()
+                                    .toString()
+                            );
                         }
                     })
                     .onFailure(promise::fail);
