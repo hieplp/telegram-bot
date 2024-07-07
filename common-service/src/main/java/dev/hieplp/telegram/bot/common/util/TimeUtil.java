@@ -7,4 +7,8 @@ public class TimeUtil {
         var instant = Instant.parse(time);
         return instant.toEpochMilli();
     }
+
+    public static Long toMillis(Long seconds) {
+        return seconds * 1000;
+    }
 }

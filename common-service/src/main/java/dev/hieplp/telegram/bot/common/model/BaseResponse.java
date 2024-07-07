@@ -17,9 +17,14 @@ public class BaseResponse {
     private Buffer body;
 
     public BaseResponse(String res) {
-        var base = new JsonObject(res);
-        this.statusCode = base.getInteger("statusCode");
-        this.body = Buffer.buffer(base.getString("body"));
+        try {
+            var base = new JsonObject(res);
+            this.statusCode = base.getInteger("statusCode");
+            this.body = Buffer.buffer(base.getString("body"));
+        } catch (Exception e) {
+            this.statusCode = 500;
+            this.body = Buffer.buffer(e.getMessage());
+        }
     }
 
     public String toString() {
