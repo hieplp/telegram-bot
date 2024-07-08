@@ -1,22 +1,17 @@
 {
   "runInstantly": true,
   "durationInMinutes": 30,
-  "playDurationInMinutes": 120,
+  "playDurationInMinutes": 1440,
   "profiles": [
-    //    {
-    //      "id": "+841234567",
-    //      "queryId": "user=%7B%22id%22%3A6440117952%2C%22first_name%22%3A%22%24PRETON%22%2C%22last_name%22%3A%22W-COIN%22%2C%22username%22%3A%22Hieplp%22%2C%22language_code%22%3A%22en%22%2C%22is_premium%22%3Atrue%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-8422542830756072455&chat_type=sender&auth_date=1720363971&hash=8114bb8e956fc6bc486d082241ac64d3578376b9ba1168ad6ee6520f12272d81",
-    //      "proxyId": null,
-    //      "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlblVzZXIiOnsidGVsX2lkIjoiNjQ0MDExNzk1MiIsImlkIjo0MDE3MzksImZuIjoiJFBSRVRPTiIsImxuIjoiVy1DT0lOIn0sImlhdCI6MTcyMDM2NDA2NywiZXhwIjoxNzIyOTU2MDY3fQ.X63QcUhFV4jBH1g14JpsnmnV47OWjxWCWfaNqjfpFzI",
-    //      "accessExpiredAt": 1721660067377
-    //    }
-    //      ,
+    {
+      "id": "84335452591",
+      "queryId": "user=%7B%22id%22%3A6440117952%2C%22first_name%22%3A%22%24PRETON%22%2C%22last_name%22%3A%22W-COIN%22%2C%22username%22%3A%22Hieplp%22%2C%22language_code%22%3A%22en%22%2C%22is_premium%22%3Atrue%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-8422542830756072455&chat_type=sender&auth_date=1720363971&hash=8114bb8e956fc6bc486d082241ac64d3578376b9ba1168ad6ee6520f12272d81",
+      "proxyId": null
+    },
     {
       "queryId": "user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-4219418956559695887&chat_type=sender&auth_date=1720359232&hash=2abf54d8c54756815412a003a6833523f085b4c99091b5082fd110ee398eae0a",
-      "id": "+84335452591",
-      "proxyId": "157.20.225.24:24572",
-      "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlblVzZXIiOnsidGVsX2lkIjoiNjY4NTgyMjQwNyIsImlkIjo0MDIyNjEsImZuIjoiTeG7uSBEdXnDqm4iLCJsbiI6IiJ9LCJpYXQiOjE3MjAzNjEzMzcsImV4cCI6MTcyMjk1MzMzN30.1dPd7xpB-XqfYfAFlzzP7xSJmFECNcSpWnAgAszDsR4",
-      "accessExpiredAt": 1721657337808
+      "id": "84567431562",
+      "proxyId": "157.20.225.24:24572"
     }
   ],
   "proxies": [

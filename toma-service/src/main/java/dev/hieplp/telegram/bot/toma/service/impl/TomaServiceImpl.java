@@ -218,7 +218,7 @@ public class TomaServiceImpl implements TomaService {
     public Future<Profile> endFarming(String id) {
         log.info("End farming profile: {}", id);
         final var profile = getProfile(id);
-        Future.future(promise -> {
+        return Future.future(promise -> {
 
             final var req = new JsonObject();
             req.put(R_GAME_ID, DEFAULT_FARMING_GAME_ID);
@@ -238,7 +238,6 @@ public class TomaServiceImpl implements TomaService {
                         promise.fail(throwable);
                     });
         });
-        return null;
     }
 
     @Override

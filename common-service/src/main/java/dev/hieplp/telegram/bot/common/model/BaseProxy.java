@@ -20,6 +20,7 @@ public class BaseProxy {
                 .setPort(port)
                 .setUsername(username)
                 .setPassword(password)
-                .setType(ProxyType.HTTP);
+                .setType(ProxyType.HTTP)
+                ;
     }
 }

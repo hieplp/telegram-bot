@@ -69,7 +69,7 @@ public class TomaVerticle extends WorkerVerticle<Config> {
                         // Claim all profiles instantly
                         if (config.getRunInstantly()) {
                             claimAll(eb, 0);
-                            playAll(eb, 0);
+                            //playAll(eb, 0);
                         }
 
                         // Schedule a timer to claim all profiles

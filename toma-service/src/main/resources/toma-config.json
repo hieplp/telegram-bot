@@ -1,0 +1,341 @@
+{
+  "runInstantly": true,
+  "durationInMinutes": 30,
+  "playDurationInMinutes": 1440,
+  "profiles": [
+    {
+      "id": "84335452591",
+      "queryId": "user=%7B%22id%22%3A6440117952%2C%22first_name%22%3A%22%24PRETON%22%2C%22last_name%22%3A%22W-COIN%22%2C%22username%22%3A%22Hieplp%22%2C%22language_code%22%3A%22en%22%2C%22is_premium%22%3Atrue%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-8422542830756072455&chat_type=sender&auth_date=1720363971&hash=8114bb8e956fc6bc486d082241ac64d3578376b9ba1168ad6ee6520f12272d81",
+      "proxyId": null
+    },
+    {
+      "queryId": "user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-4219418956559695887&chat_type=sender&auth_date=1720359232&hash=2abf54d8c54756815412a003a6833523f085b4c99091b5082fd110ee398eae0a",
+      "id": "84567431562",
+      "proxyId": "157.20.225.24:24572"
+    }
+  ],
+  "proxies": [
+    {
+      "proxyId": "157.20.225.24:24572",
+      "host": "157.20.225.24",
+      "port": 24572,
+      "username": "wfoz0487",
+      "password": "NIHvsw0214"
+    },
+    {
+      "proxyId": "103.184.96.116:31023",
+      "host": "103.184.96.116",
+      "port": 31023,
+      "username": "eguo5167",
+      "password": "ICMbhk5201"
+    },
+    {
+      "proxyId": "103.39.125.43:37620",
+      "host": "103.39.125.43",
+      "port": 37620,
+      "username": "xjhy7l6h",
+      "password": "xJHY7l6H"
+    },
+    {
+      "proxyId": "103.209.61.238:50029",
+      "host": "103.209.61.238",
+      "port": 50029,
+      "username": "pwam5y8d",
+      "password": "pWaM5y8d"
+    },
+    {
+      "proxyId": "203.175.96.247:36254",
+      "host": "203.175.96.247",
+      "port": 36254,
+      "username": "bestproxy.vn",
+      "password": "555tnes1"
+    },
+    {
+      "proxyId": "171.229.129.156:31423",
+      "host": "171.229.129.156",
+      "port": 31423,
+      "username": "bestproxy.vn",
+      "password": "555vez"
+    },
+    {
+      "proxyId": "171.229.70.133:31423",
+      "host": "171.229.70.133",
+      "port": 31423,
+      "username": "bestproxy.vn",
+      "password": "555vez"
+    },
+    {
+      "proxyId": "198.144.190.32:5879",
+      "host": "198.144.190.32",
+      "port": 5879,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "104.239.124.202:6480",
+      "host": "104.239.124.202",
+      "port": 6480,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "134.73.52.139:6799",
+      "host": "134.73.52.139",
+      "port": 6799,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "107.172.163.101:6617",
+      "host": "107.172.163.101",
+      "port": 6617,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "198.144.190.93:5940",
+      "host": "198.144.190.93",
+      "port": 5940,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "98.159.38.109:6409",
+      "host": "98.159.38.109",
+      "port": 6409,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "23.94.138.227:6501",
+      "host": "23.94.138.227",
+      "port": 6501,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "45.41.179.185:6720",
+      "host": "45.41.179.185",
+      "port": 6720,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "173.211.30.159:6593",
+      "host": "173.211.30.159",
+      "port": 6593,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "142.147.242.92:6071",
+      "host": "142.147.242.92",
+      "port": 6071,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "103.176.112.47:22221",
+      "host": "103.176.112.47",
+      "port": 22221,
+      "username": "ProxyVN271166",
+      "password": "zHqB2u7K"
+    },
+    {
+      "proxyId": "103.141.137.188:63149",
+      "host": "103.141.137.188",
+      "port": 63149,
+      "username": "root",
+      "password": "uCdS4l7R"
+    },
+    {
+      "proxyId": "103.74.103.84:34180",
+      "host": "103.74.103.84",
+      "port": 34180,
+      "username": "lsqi1y7c",
+      "password": "jBrO7e9O"
+    },
+    {
+      "proxyId": "103.57.128.135:56343",
+      "host": "103.57.128.135",
+      "port": 56343,
+      "username": "ntnq5s8y",
+      "password": "nTnQ5s8Y"
+    },
+    {
+      "proxyId": "103.207.36.236:20211",
+      "host": "103.207.36.236",
+      "port": 20211,
+      "username": "PVN329586",
+      "password": "fHiA9e7Q"
+    },
+    {
+      "proxyId": "103.180.150.82:22221",
+      "host": "103.180.150.82",
+      "port": 22221,
+      "username": "ProxyVN2022182",
+      "password": "sPwC9n7q"
+    },
+    {
+      "proxyId": "14.225.62.116:6666",
+      "host": "14.225.62.116",
+      "port": 6666,
+      "username": "PVN699384",
+      "password": "yCCV7h3m"
+    },
+    {
+      "proxyId": "103.30.11.213:31245",
+      "host": "103.30.11.213",
+      "port": 31245,
+      "username": "zibi0y8n",
+      "password": "fQXK1d3B"
+    },
+    {
+      "proxyId": "103.133.107.201:20211",
+      "host": "103.133.107.201",
+      "port": 20211,
+      "username": "vxdr8t3v",
+      "password": "cRiD0k5b"
+    },
+    {
+      "proxyId": "107.173.137.59:6313",
+      "host": "107.173.137.59",
+      "port": 6313,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "104.232.211.121:5734",
+      "host": "104.232.211.121",
+      "port": 5734,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "104.233.15.117:5840",
+      "host": "104.233.15.117",
+      "port": 5840,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "104.143.250.149:5781",
+      "host": "104.143.250.149",
+      "port": 5781,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "43.245.119.87:5861",
+      "host": "43.245.119.87",
+      "port": 5861,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "107.179.114.121:5894",
+      "host": "107.179.114.121",
+      "port": 5894,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "104.239.80.183:5761",
+      "host": "104.239.80.183",
+      "port": 5761,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "64.64.118.246:6829",
+      "host": "64.64.118.246",
+      "port": 6829,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "192.186.151.195:8696",
+      "host": "192.186.151.195",
+      "port": 8696,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "198.46.202.30:5310",
+      "host": "198.46.202.30",
+      "port": 5310,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "104.233.12.101:6652",
+      "host": "104.233.12.101",
+      "port": 6652,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "209.35.5.222:6913",
+      "host": "209.35.5.222",
+      "port": 6913,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "154.30.244.249:9690",
+      "host": "154.30.244.249",
+      "port": 9690,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "107.179.114.232:6005",
+      "host": "107.179.114.232",
+      "port": 6005,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "154.30.252.81:5212",
+      "host": "154.30.252.81",
+      "port": 5212,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "38.154.224.138:6679",
+      "host": "38.154.224.138",
+      "port": 6679,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "206.206.71.234:5874",
+      "host": "206.206.71.234",
+      "port": 5874,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "216.173.120.237:6529",
+      "host": "216.173.120.237",
+      "port": 6529,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "173.211.0.200:6693",
+      "host": "173.211.0.200",
+      "port": 6693,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    },
+    {
+      "proxyId": "154.30.251.203:5344",
+      "host": "154.30.251.203",
+      "port": 5344,
+      "username": "ipqsywcu",
+      "password": "645fxd9tpc8i"
+    }
+  ]
+}
