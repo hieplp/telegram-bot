@@ -3,15 +3,16 @@ import ContentLayout from '../shared/layout-components/layout/content-layout';
 import Authenticationlayout from "../shared/layout-components/layout/authentication-layout";
 import Landinglayout from '@/shared/layout-components/layout/landing-layout';
 
-const layouts:any = {
+const layouts: any = {
 
   Contentlayout: ContentLayout,
   Landinglayout: Landinglayout,
   Authenticationlayout: Authenticationlayout,
 
 };
-function MyApp({ Component, pageProps }:any) {
-  
+
+function MyApp({Component, pageProps}: any) {
+
   const Layout = layouts[Component.layout] || ((pageProps: any) => <Component>{pageProps}</Component>);
 
   return (
@@ -19,7 +20,7 @@ function MyApp({ Component, pageProps }:any) {
     <Layout>
       <Component {...pageProps} />
     </Layout>
-    
+
   )
 }
 

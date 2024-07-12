@@ -1,11 +1,11 @@
 @charset "UTF-8";
 /*------------------------------------------------------------------
 [Master Stylesheet]
-Project                        :   Ynex - NextJs Tailwind CSS & Admin Dashboard Template 
+Project                        :   Ynex - NextJs Tailwind CSS & Admin Dashboard Template
 
 Created Date                   :   12/03/2024
 
-Author & Copyright Ownership   :   Spruko Technologies Private Limited 
+Author & Copyright Ownership   :   Spruko Technologies Private Limited
 
 Author URL                     :   https://themeforest.net/user/spruko
 
@@ -14,7 +14,7 @@ Support	                       :   https://support.spruko.com/
 License Details                :   https://spruko.com/licenses-details
 
 -------------------------------------------------------------------*/
-/*------------------- Start Table of Content 
+/*------------------- Start Table of Content
 
 FontFamily
 Tailwind
@@ -92,11 +92,11 @@ Menu-Scrollable
 Header-Scrollable
 Closed-Menu
 Icon-Overlay
-IconText-Menu 
+IconText-Menu
 Detached-Menu
 Double-Menu
 Menu Styles
-Header Styles 
+Header Styles
 Background Image
 
 -------------------*/
@@ -2121,7 +2121,7 @@ Background Image
 }
 
 .landing-body .landing-main-footer .landing-footer-list li:not(:first-child) {
-  @apply relative before:absolute before:w-[0.3rem] before:h-[0.3rem] before:border before:border-solid before:border-defaultborder before:rounded-full before:bg-transparent 
+  @apply relative before:absolute before:w-[0.3rem] before:h-[0.3rem] before:border before:border-solid before:border-defaultborder before:rounded-full before:bg-transparent
   before:-start-[0.2rem] before:top-2;
 }
 
@@ -9755,7 +9755,7 @@ input.gridjs-input {
   @apply relative;
 }
 .ti-btn-hover.ti-btn-hover-animate {
-  @apply transition-all duration-[0.2s] ease-linear delay-[0s] before:content-[""] before:text-[0.8125rem] before:absolute 
+  @apply transition-all duration-[0.2s] ease-linear delay-[0s] before:content-[""] before:text-[0.8125rem] before:absolute
         before:flex before:items-center before:justify-center before:end-0 before:top-0 before:opacity-0 before:h-full before:w-[2rem] before:transition-all
         before:duration-[0.2s] before:ease-linear before:delay-[0s];
 }
@@ -10251,7 +10251,7 @@ body {
 }
 
 .box-footer {
-  @apply border-t rounded-b-sm py-4 px-[1.25rem] text-defaultsize text-defaulttextcolor md:py-4 md:px-5 dark:border-white/10;
+  @apply border-t rounded-b-sm py-4 text-defaultsize text-defaulttextcolor md:py-4 dark:border-white/10;
 }
 
 .display-1 {
@@ -13082,8 +13082,8 @@ caption {
 }
 
 .Select2__dropdown-indicator {
-  @apply after:absolute after:h-0 after:w-0 after:border-solid after:border-b-transparent 
-  after:border-l-transparent after:border-t-textmuted after:border-r-transparent after:border-[5px] after:right-[11.5px] after:top-[50%] 
+  @apply after:absolute after:h-0 after:w-0 after:border-solid after:border-b-transparent
+  after:border-l-transparent after:border-t-textmuted after:border-r-transparent after:border-[5px] after:right-[11.5px] after:top-[50%]
   after:-mt-[2.5px] after:pointer-events-none !important;
 }
 .Select2__dropdown-indicator svg {

@@ -1,16 +1,18 @@
 import Link from 'next/link'
-import React, { Fragment, useEffect, useState } from 'react';
-import { ThemeChanger } from "../../redux/action";
-import { connect } from 'react-redux';
+import React, {Fragment, useEffect, useState} from 'react';
+import {ThemeChanger} from "../../redux/action";
+import {connect} from 'react-redux';
 import store from '@/shared/redux/store';
 import Modalsearch from '../modal-search/modalsearch';
-import { basePath } from '@/next.config';
+import {basePath} from '@/next.config';
 
-const Header = ({ local_varaiable, ThemeChanger }: any) => {
+const Header = ({local_varaiable, ThemeChanger}: any) => {
 
   const [passwordshow1, setpasswordshow1] = useState(false);
 
-  const data = <span className="font-[600] py-[0.25rem] px-[0.45rem] rounded-[0.25rem] bg-pink/10 text-pink text-[0.625rem]">Free shipping</span>
+  const data = <span
+    className="font-[600] py-[0.25rem] px-[0.45rem] rounded-[0.25rem] bg-pink/10 text-pink text-[0.625rem]">Free
+    shipping</span>
 
   const cartProduct = [
     {
@@ -74,14 +76,56 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
   const span1 = <span className="text-warning">ID: #1116773</span>
   const span2 = <span className="text-success">ID: 7731116</span>
 
-  const span3 = <span className="font-[600] py-[0.25rem] px-[0.45rem] rounded-[0.25rem] bg-pink/10 text-pink text-[0.625rem]">Free shipping</span>
+  const span3 = <span
+    className="font-[600] py-[0.25rem] px-[0.45rem] rounded-[0.25rem] bg-pink/10 text-pink text-[0.625rem]">Free
+    shipping</span>
 
   const notifydata = [
-    { id: 1, class: "Your Order Has Been Shipped", data: "Order No: 123456 Has Shipped To Your Delivery Address", icon: "gift", class2: "", color: "!bg-primary/10", color2: "primary" },
-    { id: 2, class: "Discount Available", data: "Discount Available On Selected Products", icon: "discount-2", class2: "", color: "!bg-secondary/10", color2: "secondary" },
-    { id: 3, class: "Account Has Been Verified", data: "Your Account Has Been Verified Sucessfully", icon: "user-check", class2: "", color: "!bg-pink/10", color2: "pink" },
-    { id: 4, class: "Order Placed", data: "Order Placed Successfully", icon: "circle-check", class2: span1, color: "!bg-warning/10", color2: "warning" },
-    { id: 5, class: "Order Delayed", data: "Order Delayed Unfortunately", icon: "clock", class2: span2, color: "!bg-success/10", color2: "success" },
+    {
+      id: 1,
+      class: "Your Order Has Been Shipped",
+      data: "Order No: 123456 Has Shipped To Your Delivery Address",
+      icon: "gift",
+      class2: "",
+      color: "!bg-primary/10",
+      color2: "primary"
+    },
+    {
+      id: 2,
+      class: "Discount Available",
+      data: "Discount Available On Selected Products",
+      icon: "discount-2",
+      class2: "",
+      color: "!bg-secondary/10",
+      color2: "secondary"
+    },
+    {
+      id: 3,
+      class: "Account Has Been Verified",
+      data: "Your Account Has Been Verified Sucessfully",
+      icon: "user-check",
+      class2: "",
+      color: "!bg-pink/10",
+      color2: "pink"
+    },
+    {
+      id: 4,
+      class: "Order Placed",
+      data: "Order Placed Successfully",
+      icon: "circle-check",
+      class2: span1,
+      color: "!bg-warning/10",
+      color2: "warning"
+    },
+    {
+      id: 5,
+      class: "Order Delayed",
+      data: "Order Delayed Unfortunately",
+      icon: "clock",
+      class2: span2,
+      color: "!bg-success/10",
+      color2: "success"
+    },
   ]
 
   const [notifications, setNotifications] = useState([...notifydata]);
@@ -172,10 +216,10 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
   function menuClose() {
     const theme = store.getState();
     if (window.innerWidth <= 992) {
-      ThemeChanger({ ...theme, dataToggled: "close" });
+      ThemeChanger({...theme, dataToggled: "close"});
     }
     if (window.innerWidth >= 992) {
-      ThemeChanger({ ...theme, dataToggled: local_varaiable.dataToggled ? local_varaiable.dataToggled : '' });
+      ThemeChanger({...theme, dataToggled: local_varaiable.dataToggled ? local_varaiable.dataToggled : ''});
       // local_varaiable.dataHeaderStyles == 'dark' ? 'light' : 'dark',
     }
   }
@@ -190,48 +234,48 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
         switch (verticalStyle) {
           // closed
           case "closed":
-            ThemeChanger({ ...theme, "dataNavStyle": "" });
+            ThemeChanger({...theme, "dataNavStyle": ""});
             if (theme.dataToggled === "close-menu-close") {
-              ThemeChanger({ ...theme, "dataToggled": "" });
+              ThemeChanger({...theme, "dataToggled": ""});
             } else {
-              ThemeChanger({ ...theme, "dataToggled": "close-menu-close" });
+              ThemeChanger({...theme, "dataToggled": "close-menu-close"});
             }
             break;
           // icon-overlay
           case "overlay":
-            ThemeChanger({ ...theme, "dataNavStyle": "" });
+            ThemeChanger({...theme, "dataNavStyle": ""});
             if (theme.dataToggled === "icon-overlay-close") {
-              ThemeChanger({ ...theme, "dataToggled": "", "iconOverlay": '' });
+              ThemeChanger({...theme, "dataToggled": "", "iconOverlay": ''});
             } else {
               if (window.innerWidth >= 992) {
-                ThemeChanger({ ...theme, "dataToggled": "icon-overlay-close", "iconOverlay": '' });
+                ThemeChanger({...theme, "dataToggled": "icon-overlay-close", "iconOverlay": ''});
               }
             }
             break;
           // icon-text
           case "icontext":
-            ThemeChanger({ ...theme, "dataNavStyle": "" });
+            ThemeChanger({...theme, "dataNavStyle": ""});
             if (theme.dataToggled === "icon-text-close") {
-              ThemeChanger({ ...theme, "dataToggled": "" });
+              ThemeChanger({...theme, "dataToggled": ""});
             } else {
-              ThemeChanger({ ...theme, "dataToggled": "icon-text-close" });
+              ThemeChanger({...theme, "dataToggled": "icon-text-close"});
             }
             break;
           // doublemenu
           case "doublemenu":
-            ThemeChanger({ ...theme, "dataNavStyle": "" });
-            ThemeChanger({ ...theme, "dataNavStyle": "" });
+            ThemeChanger({...theme, "dataNavStyle": ""});
+            ThemeChanger({...theme, "dataNavStyle": ""});
             if (theme.dataToggled === "double-menu-open") {
-              ThemeChanger({ ...theme, "dataToggled": "double-menu-close" });
+              ThemeChanger({...theme, "dataToggled": "double-menu-close"});
             } else {
               let sidemenu = document.querySelector(".side-menu__item.active");
               if (sidemenu) {
-                ThemeChanger({ ...theme, "dataToggled": "double-menu-open" });
+                ThemeChanger({...theme, "dataToggled": "double-menu-open"});
                 if (sidemenu.nextElementSibling) {
                   sidemenu.nextElementSibling.classList.add("double-menu-active");
                 } else {
 
-                  ThemeChanger({ ...theme, "dataToggled": "" });
+                  ThemeChanger({...theme, "dataToggled": ""});
                 }
               }
             }
@@ -240,58 +284,56 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
           // detached
           case "detached":
             if (theme.dataToggled === "detached-close") {
-              ThemeChanger({ ...theme, "dataToggled": "", "iconOverlay": '' });
+              ThemeChanger({...theme, "dataToggled": "", "iconOverlay": ''});
             } else {
-              ThemeChanger({ ...theme, "dataToggled": "detached-close", "iconOverlay": '' });
+              ThemeChanger({...theme, "dataToggled": "detached-close", "iconOverlay": ''});
             }
 
             break;
 
           // default
           case "default":
-            ThemeChanger({ ...theme, "dataToggled": "" });
+            ThemeChanger({...theme, "dataToggled": ""});
         }
         switch (navStyle) {
           case "menu-click":
             if (theme.dataToggled === "menu-click-closed") {
-              ThemeChanger({ ...theme, "dataToggled": "" });
-            }
-            else {
-              ThemeChanger({ ...theme, "dataToggled": "menu-click-closed" });
+              ThemeChanger({...theme, "dataToggled": ""});
+            } else {
+              ThemeChanger({...theme, "dataToggled": "menu-click-closed"});
             }
             break;
           // icon-overlay
           case "menu-hover":
             if (theme.dataToggled === "menu-hover-closed") {
-              ThemeChanger({ ...theme, "dataToggled": "" });
+              ThemeChanger({...theme, "dataToggled": ""});
             } else {
-              ThemeChanger({ ...theme, "dataToggled": "menu-hover-closed" });
+              ThemeChanger({...theme, "dataToggled": "menu-hover-closed"});
 
             }
             break;
           case "icon-click":
             if (theme.dataToggled === "icon-click-closed") {
-              ThemeChanger({ ...theme, "dataToggled": "" });
+              ThemeChanger({...theme, "dataToggled": ""});
             } else {
-              ThemeChanger({ ...theme, "dataToggled": "icon-click-closed" });
+              ThemeChanger({...theme, "dataToggled": "icon-click-closed"});
 
             }
             break;
           case "icon-hover":
             if (theme.dataToggled === "icon-hover-closed") {
-              ThemeChanger({ ...theme, "dataToggled": "" });
+              ThemeChanger({...theme, "dataToggled": ""});
             } else {
-              ThemeChanger({ ...theme, "dataToggled": "icon-hover-closed" });
+              ThemeChanger({...theme, "dataToggled": "icon-hover-closed"});
 
             }
             break;
 
         }
       }
-    }
-    else {
+    } else {
       if (theme.dataToggled === "close") {
-        ThemeChanger({ ...theme, "dataToggled": "open" });
+        ThemeChanger({...theme, "dataToggled": "open"});
 
         setTimeout(() => {
           if (theme.dataToggled == "open") {
@@ -321,7 +363,7 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
           });
         }, 100);
       } else {
-        ThemeChanger({ ...theme, "dataToggled": "close" });
+        ThemeChanger({...theme, "dataToggled": "close"});
       }
     }
 
@@ -352,9 +394,7 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
       localStorage.removeItem("ynexHeader");
       localStorage.removeItem("ynexMenu");
 
-    }
-
-    else {
+    } else {
       localStorage.setItem("ynexdarktheme", "dark");
       localStorage.removeItem("ynexlighttheme");
     }
@@ -366,6 +406,7 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
     const navbar = document?.querySelector(".header");
     const navbar1 = document?.querySelector(".app-sidebar");
     const sticky: any = navbar?.clientHeight;
+
     // const sticky1 = navbar1.clientHeight;
 
     function stickyFn() {
@@ -398,42 +439,60 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
               <div className="header-element">
                 <div className="horizontal-logo">
                   <Link href="/components/dashboards/crm/" className="header-logo">
-                    <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/desktop-logo.png`} alt="logo" className="desktop-logo" />
-                    <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/toggle-logo.png`} alt="logo" className="toggle-logo" />
-                    <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/desktop-dark.png`} alt="logo" className="desktop-dark" />
-                    <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/toggle-dark.png`} alt="logo" className="toggle-dark" />
-                    <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/desktop-white.png`} alt="logo" className="desktop-white" />
-                    <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/toggle-white.png`} alt="logo" className="toggle-white" />
+                    <img
+                      src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/desktop-logo.png`}
+                      alt="logo" className="desktop-logo"/>
+                    <img
+                      src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/toggle-logo.png`}
+                      alt="logo" className="toggle-logo"/>
+                    <img
+                      src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/desktop-dark.png`}
+                      alt="logo" className="desktop-dark"/>
+                    <img
+                      src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/toggle-dark.png`}
+                      alt="logo" className="toggle-dark"/>
+                    <img
+                      src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/desktop-white.png`}
+                      alt="logo" className="desktop-white"/>
+                    <img
+                      src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/toggle-white.png`}
+                      alt="logo" className="toggle-white"/>
                   </Link>
                 </div>
               </div>
               <div className="header-element md:px-[0.325rem] !items-center" onClick={() => toggleSidebar()}>
                 <Link aria-label="Hide Sidebar"
-                  className="sidemenu-toggle animated-arrow  hor-toggle horizontal-navtoggle inline-flex items-center" href="#!"><span></span></Link>
+                      className="sidemenu-toggle animated-arrow  hor-toggle horizontal-navtoggle inline-flex items-center"
+                      href="#!"><span></span></Link>
               </div>
             </div>
             <div className="header-content-right">
 
               <div className="header-element py-[1rem] md:px-[0.65rem] px-2 header-search">
                 <button aria-label="button" type="button" data-hs-overlay="#search-modal"
-                  className="inline-flex flex-shrink-0 justify-center items-center gap-2  rounded-full font-medium focus:ring-offset-0 focus:ring-offset-white transition-all text-xs dark:bg-bgdark dark:hover:bg-black/20 dark:text-[#8c9097] dark:text-white/50 dark:hover:text-white dark:focus:ring-white/10 dark:focus:ring-offset-white/10">
+                        className="inline-flex flex-shrink-0 justify-center items-center gap-2  rounded-full font-medium focus:ring-offset-0 focus:ring-offset-white transition-all text-xs dark:bg-bgdark dark:hover:bg-black/20 dark:text-[#8c9097] dark:text-white/50 dark:hover:text-white dark:focus:ring-white/10 dark:focus:ring-offset-white/10">
                   <i className="bx bx-search-alt-2 header-link-icon"></i>
                 </button>
               </div>
-              <div className="header-element py-[1rem] md:px-[0.65rem] px-2  header-country hs-dropdown ti-dropdown  hidden sm:block [--placement:bottom-left]">
+              <div
+                className="header-element py-[1rem] md:px-[0.65rem] px-2  header-country hs-dropdown ti-dropdown  hidden sm:block [--placement:bottom-left]">
                 <button id="dropdown-flag" type="button"
-                  className="hs-dropdown-toggle ti-dropdown-toggle !p-0 flex-shrink-0  !border-0 !rounded-full !shadow-none">
-                  <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/flags/us_flag.jpg`} alt="flag-img" className="h-[1.25rem] w-[1.25rem] rounded-full" />
+                        className="hs-dropdown-toggle ti-dropdown-toggle !p-0 flex-shrink-0  !border-0 !rounded-full !shadow-none">
+                  <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/flags/us_flag.jpg`}
+                       alt="flag-img" className="h-[1.25rem] w-[1.25rem] rounded-full"/>
                 </button>
 
-                <div className="hs-dropdown-menu ti-dropdown-menu min-w-[10rem] hidden !-mt-3" aria-labelledby="dropdown-flag">
+                <div className="hs-dropdown-menu ti-dropdown-menu min-w-[10rem] hidden !-mt-3"
+                     aria-labelledby="dropdown-flag">
                   <div className="ti-dropdown-divider divide-y divide-gray-200 dark:divide-white/10">
                     <div className="py-2 first:pt-0 last:pb-0">
                       <div className="ti-dropdown-item !p-[0.65rem] ">
                         <div className="flex items-center space-x-2 rtl:space-x-reverse w-full">
                           <div className="h-[1.375rem] flex items-center w-[1.375rem] rounded-full">
-                            <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/flags/us_flag.jpg`} alt="flag-img"
-                              className="h-[1rem] w-[1rem] rounded-full" />
+                            <img
+                              src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/flags/us_flag.jpg`}
+                              alt="flag-img"
+                              className="h-[1rem] w-[1rem] rounded-full"/>
                           </div>
                           <div>
                             <p className="!text-[0.8125rem] font-medium">
@@ -445,8 +504,10 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
                       <div className="ti-dropdown-item !p-[0.65rem]">
                         <div className="flex items-center space-x-2 rtl:space-x-reverse w-full">
                           <div className="h-[1.375rem] w-[1.375rem] flex items-center rounded-full">
-                            <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/flags/spain_flag.jpg`} alt="flag-img"
-                              className="h-[1rem] w-[1rem] rounded-full" />
+                            <img
+                              src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/flags/spain_flag.jpg`}
+                              alt="flag-img"
+                              className="h-[1rem] w-[1rem] rounded-full"/>
                           </div>
                           <div>
                             <p className="!text-[0.8125rem] font-medium">
@@ -458,8 +519,10 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
                       <div className="ti-dropdown-item !p-[0.65rem]">
                         <div className="flex items-center space-x-2 rtl:space-x-reverse w-full">
                           <div className="h-[1.375rem] w-[1.375rem] flex items-center rounded-full">
-                            <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/flags/french_flag.jpg`} alt="flag-img"
-                              className="h-[1rem] w-[1rem] rounded-full" />
+                            <img
+                              src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/flags/french_flag.jpg`}
+                              alt="flag-img"
+                              className="h-[1rem] w-[1rem] rounded-full"/>
                           </div>
                           <div>
                             <p className="!text-[0.8125rem] font-medium">
@@ -471,8 +534,10 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
                       <div className="ti-dropdown-item !p-[0.65rem]">
                         <div className="flex items-center space-x-2 rtl:space-x-reverse w-full">
                           <div className="h-[1.375rem] w-[1.375rem] flex items-center rounded-full">
-                            <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/flags/germany_flag.jpg`} alt="flag-img"
-                              className="h-[1rem] w-[1rem] rounded-full" />
+                            <img
+                              src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/flags/germany_flag.jpg`}
+                              alt="flag-img"
+                              className="h-[1rem] w-[1rem] rounded-full"/>
                           </div>
                           <div>
                             <p className="!text-[0.8125rem] font-medium">
@@ -484,8 +549,10 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
                       <div className="ti-dropdown-item !p-[0.65rem]">
                         <div className="flex items-center space-x-2 rtl:space-x-reverse w-full">
                           <div className="h-[1.375rem] w-[1.375rem] flex items-center rounded-full">
-                            <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/flags/italy_flag.jpg`} alt="flag-img"
-                              className="h-[1rem] w-[1rem] rounded-full" />
+                            <img
+                              src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/flags/italy_flag.jpg`}
+                              alt="flag-img"
+                              className="h-[1rem] w-[1rem] rounded-full"/>
                           </div>
                           <div>
                             <p className="!text-[0.8125rem] font-medium">
@@ -497,8 +564,10 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
                       <div className="ti-dropdown-item !p-[0.65rem]">
                         <div className="flex items-center space-x-2 rtl:space-x-reverse w-full">
                           <div className="h-[1.375rem] w-[1.375rem] flex items-center  rounded-sm">
-                            <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/flags/russia_flag.jpg`} alt="flag-img"
-                              className="h-[1rem] w-[1rem] rounded-full" />
+                            <img
+                              src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/flags/russia_flag.jpg`}
+                              alt="flag-img"
+                              className="h-[1rem] w-[1rem] rounded-full"/>
                           </div>
                           <div>
                             <p className="!text-[0.8125rem] font-medium">
@@ -511,57 +580,69 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
                   </div>
                 </div>
               </div>
-              <div className="header-element header-theme-mode hidden !items-center sm:block !py-[1rem] md:!px-[0.65rem] px-2" onClick={() => ToggleDark()}>
+              <div
+                className="header-element header-theme-mode hidden !items-center sm:block !py-[1rem] md:!px-[0.65rem] px-2"
+                onClick={() => ToggleDark()}>
                 <Link aria-label="anchor"
-                  className="hs-dark-mode-active:hidden flex hs-dark-mode group flex-shrink-0 justify-center items-center gap-2  rounded-full font-medium transition-all text-xs dark:bg-bgdark dark:hover:bg-black/20 dark:text-[#8c9097] dark:text-white/50 dark:hover:text-white dark:focus:ring-white/10 dark:focus:ring-offset-white/10"
-                  href="#!" data-hs-theme-click-value="dark">
+                      className="hs-dark-mode-active:hidden flex hs-dark-mode group flex-shrink-0 justify-center items-center gap-2  rounded-full font-medium transition-all text-xs dark:bg-bgdark dark:hover:bg-black/20 dark:text-[#8c9097] dark:text-white/50 dark:hover:text-white dark:focus:ring-white/10 dark:focus:ring-offset-white/10"
+                      href="#!" data-hs-theme-click-value="dark">
                   <i className="bx bx-moon header-link-icon"></i>
                 </Link>
                 <Link aria-label="anchor"
-                  className="hs-dark-mode-active:flex hidden hs-dark-mode group flex-shrink-0 justify-center items-center gap-2  rounded-full font-medium text-defaulttextcolor  transition-all text-xs dark:bg-bodybg dark:bg-bgdark dark:hover:bg-black/20 dark:text-[#8c9097] dark:text-white/50 dark:hover:text-white dark:focus:ring-white/10 dark:focus:ring-offset-white/10"
-                  href="#!" data-hs-theme-click-value="light">
+                      className="hs-dark-mode-active:flex hidden hs-dark-mode group flex-shrink-0 justify-center items-center gap-2  rounded-full font-medium text-defaulttextcolor  transition-all text-xs dark:bg-bodybg dark:bg-bgdark dark:hover:bg-black/20 dark:text-[#8c9097] dark:text-white/50 dark:hover:text-white dark:focus:ring-white/10 dark:focus:ring-offset-white/10"
+                      href="#!" data-hs-theme-click-value="light">
                   <i className="bx bx-sun header-link-icon"></i>
                 </Link>
               </div>
-              <div className="header-element cart-dropdown hs-dropdown ti-dropdown md:!block !hidden py-[1rem] md:px-[0.65rem] px-2 [--placement:bottom-right] rtl:[--placement:bottom-left]">
+              <div
+                className="header-element cart-dropdown hs-dropdown ti-dropdown md:!block !hidden py-[1rem] md:px-[0.65rem] px-2 [--placement:bottom-right] rtl:[--placement:bottom-left]">
                 <button id="dropdown-cart" type="button"
-                  className="hs-dropdown-toggle relative ti-dropdown-toggle !p-0 !border-0 flex-shrink-0  !rounded-full !shadow-none align-middle text-xs">
+                        className="hs-dropdown-toggle relative ti-dropdown-toggle !p-0 !border-0 flex-shrink-0  !rounded-full !shadow-none align-middle text-xs">
                   <i className="bx bx-cart header-link-icon"></i>
                   <span className="flex absolute h-5 w-5 -top-[0.25rem] end-0 -me-[0.6rem]">
-                    <span className="relative inline-flex rounded-full h-[14.7px] w-[14px] text-[0.625rem] bg-primary text-white justify-center items-center"
+                    <span
+                      className="relative inline-flex rounded-full h-[14.7px] w-[14px] text-[0.625rem] bg-primary text-white justify-center items-center"
                       id="cart-icon-badge">{cartItemCount}</span>
                   </span>
                 </button>
 
-                <div className="main-header-dropdown bg-white !-mt-3 !p-0 hs-dropdown-menu ti-dropdown-menu w-[22rem] border-0 border-defaultborder hidden"
+                <div
+                  className="main-header-dropdown bg-white !-mt-3 !p-0 hs-dropdown-menu ti-dropdown-menu w-[22rem] border-0 border-defaultborder hidden"
                   aria-labelledby="dropdown-cart">
 
                   <div className="ti-dropdown-header !bg-transparent flex justify-between items-center !m-0 !p-4">
-                    <p className="text-defaulttextcolor  !text-[1.0625rem] dark:text-[#8c9097] dark:text-white/50 font-semibold">Cart Items</p>
+                    <p
+                      className="text-defaulttextcolor  !text-[1.0625rem] dark:text-[#8c9097] dark:text-white/50 font-semibold">Cart
+                      Items</p>
                     <Link href="#!"
-                      className="font-[600] py-[0.25/2rem] px-[0.45rem] rounded-[0.25rem] bg-success/10 text-success text-[0.75em] "
-                      id="cart-data">{cartItemCount} Item{cartItemCount !== 1 ? 's' : ''}</Link>
+                          className="font-[600] py-[0.25/2rem] px-[0.45rem] rounded-[0.25rem] bg-success/10 text-success text-[0.75em] "
+                          id="cart-data">{cartItemCount} Item{cartItemCount !== 1 ? 's' : ''}</Link>
                   </div>
                   <div>
-                    <hr className="dropdown-divider dark:border-white/10" />
+                    <hr className="dropdown-divider dark:border-white/10"/>
                   </div>
                   <ul className="list-none mb-0" id="header-cart-items-scroll">
                     {cartItems.map((idx) => (
-                      <li className={`ti-dropdown-item border-b dark:border-defaultborder/10 border-defaultborder ${idx.class}`} key={Math.random()}>
+                      <li
+                        className={`ti-dropdown-item border-b dark:border-defaultborder/10 border-defaultborder ${idx.class}`}
+                        key={Math.random()}>
                         <div className="flex items-start cart-dropdown-item">
 
                           <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}${idx.src}`} alt="img"
-                            className="!h-[1.75rem] !w-[1.75rem] leading-[1.75rem] text-[0.65rem] rounded-[50%] br-5 me-3" />
+                               className="!h-[1.75rem] !w-[1.75rem] leading-[1.75rem] text-[0.65rem] rounded-[50%] br-5 me-3"/>
 
                           <div className="grow">
                             <div className="flex items-start justify-between mb-0">
-                              <div className="mb-0 !text-[0.8125rem] text-[#232323] font-semibold dark:text-[#8c9097] dark:text-white/50">
+                              <div
+                                className="mb-0 !text-[0.8125rem] text-[#232323] font-semibold dark:text-[#8c9097] dark:text-white/50">
                                 <Link href="#!">{idx.name}</Link>
                               </div>
 
                               <div className="inline-flex">
                                 <span className="text-black mb-1 dark:text-white !font-medium">{idx.price}</span>
-                                <Link aria-label="anchor" href="#!" className="header-cart-remove ltr:float-right rtl:float-left dropdown-item-close" onClick={(event) => handleRemove(idx.id, event)}><i
+                                <Link aria-label="anchor" href="#!"
+                                      className="header-cart-remove ltr:float-right rtl:float-left dropdown-item-close"
+                                      onClick={(event) => handleRemove(idx.id, event)}><i
                                   className="ti ti-trash"></i></Link>
                               </div>
                             </div>
@@ -584,21 +665,28 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
                   </div>
                   <div className={`p-[3rem] empty-item ${cartItemCount === 0 ? 'block' : 'hidden'}`}>
                     <div className="text-center">
-                      <span className="!w-[4rem] !h-[4rem] !leading-[4rem] rounded-[50%] avatar bg-warning/10 !text-warning">
+                      <span
+                        className="!w-[4rem] !h-[4rem] !leading-[4rem] rounded-[50%] avatar bg-warning/10 !text-warning">
                         <i className="ri-shopping-cart-2-line text-[2rem]"></i>
                       </span>
-                      <h6 className="font-bold mb-1 mt-3 text-[1rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Your Cart is Empty</h6>
-                      <span className="mb-3 !font-normal text-[0.8125rem] block text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Add some items to make me happy :)</span>
-                      <Link href="#!" className="ti-btn ti-btn-primary btn-wave ti-btn-wave btn-sm m-1 !text-[0.75rem] !py-[0.25rem] !px-[0.5rem]"
-                        data-abc="true">continue shopping <i className="bi bi-arrow-right ms-1"></i></Link>
+                      <h6
+                        className="font-bold mb-1 mt-3 text-[1rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Your
+                        Cart is Empty</h6>
+                      <span
+                        className="mb-3 !font-normal text-[0.8125rem] block text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Add
+                        some items to make me happy :)</span>
+                      <Link href="#!"
+                            className="ti-btn ti-btn-primary btn-wave ti-btn-wave btn-sm m-1 !text-[0.75rem] !py-[0.25rem] !px-[0.5rem]"
+                            data-abc="true">continue shopping <i className="bi bi-arrow-right ms-1"></i></Link>
                     </div>
                   </div>
 
                 </div>
               </div>
-              <div className="header-element py-[1rem] md:px-[0.65rem] px-2 notifications-dropdown header-notification hs-dropdown ti-dropdown !hidden md:!block [--placement:bottom-right]">
+              <div
+                className="header-element py-[1rem] md:px-[0.65rem] px-2 notifications-dropdown header-notification hs-dropdown ti-dropdown !hidden md:!block [--placement:bottom-right]">
                 <button id="dropdown-notification" type="button"
-                  className="hs-dropdown-toggle relative ti-dropdown-toggle !p-0 !border-0 flex-shrink-0  !rounded-full !shadow-none align-middle text-xs">
+                        className="hs-dropdown-toggle relative ti-dropdown-toggle !p-0 !border-0 flex-shrink-0  !rounded-full !shadow-none align-middle text-xs">
                   <i className="bx bx-bell header-link-icon  text-[1.125rem]"></i>
                   <span className="flex absolute h-5 w-5 -top-[0.25rem] end-0  -me-[0.6rem]">
                     <span
@@ -608,12 +696,15 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
                       id="notification-icon-badge">{notifications.length}</span>
                   </span>
                 </button>
-                <div className="main-header-dropdown !-mt-3 !p-0 hs-dropdown-menu ti-dropdown-menu bg-white !w-[22rem] border-0 border-defaultborder hidden !m-0"
+                <div
+                  className="main-header-dropdown !-mt-3 !p-0 hs-dropdown-menu ti-dropdown-menu bg-white !w-[22rem] border-0 border-defaultborder hidden !m-0"
                   aria-labelledby="dropdown-notification">
 
                   <div className="ti-dropdown-header !m-0 !p-4 !bg-transparent flex justify-between items-center">
-                    <p className="mb-0 text-[1.0625rem] text-defaulttextcolor font-semibold dark:text-[#8c9097] dark:text-white/50">Notifications</p>
-                    <span className="text-[0.75em] py-[0.25rem/2] px-[0.45rem] font-[600] rounded-sm bg-secondary/10 text-secondary"
+                    <p
+                      className="mb-0 text-[1.0625rem] text-defaulttextcolor font-semibold dark:text-[#8c9097] dark:text-white/50">Notifications</p>
+                    <span
+                      className="text-[0.75em] py-[0.25rem/2] px-[0.45rem] font-[600] rounded-sm bg-secondary/10 text-secondary"
                       id="notifiation-data">{`${notifications.length} Unread`}</span>
                   </div>
                   <div className="dropdown-divider"></div>
@@ -624,16 +715,21 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
                           <div className="pe-2">
                             <span
                               className={`inline-flex text-${idx.color2} justify-center items-center !w-[2.5rem] !h-[2.5rem] !leading-[2.5rem] !text-[0.8rem] ${idx.color} !rounded-[50%]`}><i
-                                className={`ti ti-${idx.icon} text-[1.125rem]`}></i></span>
+                              className={`ti ti-${idx.icon} text-[1.125rem]`}></i></span>
                           </div>
                           <div className="grow flex items-center justify-between">
                             <div>
-                              <p className="mb-0 text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50 text-[0.8125rem] font-semibold"><Link
-                                href="#!">{idx.class} {idx.class2}</Link></p>
-                              <span className="text-[#8c9097] dark:text-white/50 font-normal text-[0.75rem] header-notification-text">{idx.data}</span>
+                              <p
+                                className="mb-0 text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50 text-[0.8125rem] font-semibold">
+                                <Link
+                                  href="#!">{idx.class} {idx.class2}</Link></p>
+                              <span
+                                className="text-[#8c9097] dark:text-white/50 font-normal text-[0.75rem] header-notification-text">{idx.data}</span>
                             </div>
                             <div>
-                              <Link aria-label="anchor" href="#!" className="min-w-fit text-[#8c9097] dark:text-white/50 me-1 dropdown-item-close1" onClick={(event) => handleNotificationClose(index, event)}><i
+                              <Link aria-label="anchor" href="#!"
+                                    className="min-w-fit text-[#8c9097] dark:text-white/50 me-1 dropdown-item-close1"
+                                    onClick={(event) => handleNotificationClose(index, event)}><i
                                 className="ti ti-x text-[1rem]"></i></Link>
                             </div>
                           </div>
@@ -642,25 +738,30 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
                     ))}
                   </ul>
 
-                  <div className={`p-4 empty-header-item1 border-t mt-2 ${notifications.length === 0 ? 'hidden' : 'block'}`}>
+                  <div
+                    className={`p-4 empty-header-item1 border-t mt-2 ${notifications.length === 0 ? 'hidden' : 'block'}`}>
                     <div className="grid">
                       <Link href="#!" className="ti-btn ti-btn-primary-full !m-0 w-full p-2">View All</Link>
                     </div>
                   </div>
                   <div className={`p-[3rem] empty-item1 ${notifications.length === 0 ? 'block' : 'hidden'}`}>
                     <div className="text-center">
-                      <span className="!h-[4rem]  !w-[4rem] avatar !leading-[4rem] !rounded-full !bg-secondary/10 !text-secondary">
+                      <span
+                        className="!h-[4rem]  !w-[4rem] avatar !leading-[4rem] !rounded-full !bg-secondary/10 !text-secondary">
                         <i className="ri-notification-off-line text-[2rem]  "></i>
                       </span>
-                      <h6 className="font-semibold mt-3 text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50 text-[1rem]">No New Notifications</h6>
+                      <h6
+                        className="font-semibold mt-3 text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50 text-[1rem]">No
+                        New Notifications</h6>
                     </div>
                   </div>
                 </div>
               </div>
-              <div className="header-element header-apps dark:text-[#8c9097] dark:text-white/50 py-[1rem] md:px-[0.65rem] px-2 hs-dropdown ti-dropdown md:!block !hidden [--placement:bottom-left]">
+              <div
+                className="header-element header-apps dark:text-[#8c9097] dark:text-white/50 py-[1rem] md:px-[0.65rem] px-2 hs-dropdown ti-dropdown md:!block !hidden [--placement:bottom-left]">
 
                 <button aria-label="button" id="dropdown-apps" type="button"
-                  className="hs-dropdown-toggle ti-dropdown-toggle !p-0 !border-0 flex-shrink-0  !rounded-full !shadow-none text-xs">
+                        className="hs-dropdown-toggle ti-dropdown-toggle !p-0 !border-0 flex-shrink-0  !rounded-full !shadow-none text-xs">
                   <i className="bx bx-grid-alt header-link-icon text-[1.125rem]"></i>
                 </button>
 
@@ -670,76 +771,127 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
 
                   <div className="p-4">
                     <div className="flex items-center justify-between">
-                      <p className="mb-0 text-defaulttextcolor text-[1.0625rem] dark:text-[#8c9097] dark:text-white/50 font-semibold">Related Apps</p>
+                      <p
+                        className="mb-0 text-defaulttextcolor text-[1.0625rem] dark:text-[#8c9097] dark:text-white/50 font-semibold">Related
+                        Apps</p>
                     </div>
                   </div>
                   <div className="dropdown-divider mb-0"></div>
-                  <div className="ti-dropdown-divider divide-y divide-gray-200 dark:divide-white/10 main-header-shortcuts p-2" id="header-shortcut-scroll">
+                  <div
+                    className="ti-dropdown-divider divide-y divide-gray-200 dark:divide-white/10 main-header-shortcuts p-2"
+                    id="header-shortcut-scroll">
                     <div className="grid grid-cols-3 gap-2">
                       <div className="">
-                        <Link href="#!" className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
+                        <Link href="#!"
+                              className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
                           <div>
-                            <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/figma.png`} alt="figma"
-                              className="!h-[1.75rem] !w-[1.75rem] text-2xl avatar text-primary flex justify-center items-center mx-auto" />
-                            <div className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Figma</div>
+                            <img
+                              src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/figma.png`}
+                              alt="figma"
+                              className="!h-[1.75rem] !w-[1.75rem] text-2xl avatar text-primary flex justify-center items-center mx-auto"/>
+                            <div
+                              className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Figma
+                            </div>
                           </div>
                         </Link>
                       </div>
                       <div className="">
-                        <Link href="#!" className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
-                          <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/microsoft-powerpoint.png`} alt="miscrosoft"
-                            className="leading-[1.75] text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto" />
-                          <div className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Power Point</div>
+                        <Link href="#!"
+                              className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
+                          <img
+                            src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/microsoft-powerpoint.png`}
+                            alt="miscrosoft"
+                            className="leading-[1.75] text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto"/>
+                          <div
+                            className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Power
+                            Point
+                          </div>
                         </Link>
                       </div>
                       <div className="">
-                        <Link href="#!" className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
-                          <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/microsoft-word.png`} alt="miscrodoftword"
+                        <Link href="#!"
+                              className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
+                          <img
+                            src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/microsoft-word.png`}
+                            alt="miscrodoftword"
                             className="leading-none
                          text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto"/>
-                          <div className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">MS Word</div>
+                          <div
+                            className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">MS
+                            Word
+                          </div>
                         </Link>
                       </div>
                       <div className="">
-                        <Link href="#!" className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
-                          <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/calender.png`} alt="calander"
-                            className="leading-none text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto" />
-                          <div className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Calendar</div>
+                        <Link href="#!"
+                              className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
+                          <img
+                            src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/calender.png`}
+                            alt="calander"
+                            className="leading-none text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto"/>
+                          <div
+                            className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Calendar
+                          </div>
                         </Link>
                       </div>
                       <div className="">
-                        <Link href="#!" className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
-                          <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/sketch.png`} alt="apps"
-                            className="leading-none text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto" />
-                          <div className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Sketch</div>
+                        <Link href="#!"
+                              className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
+                          <img
+                            src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/sketch.png`}
+                            alt="apps"
+                            className="leading-none text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto"/>
+                          <div
+                            className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Sketch
+                          </div>
                         </Link>
                       </div>
                       <div className="">
-                        <Link href="#!" className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
-                          <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/google-docs.png`} alt="docs"
-                            className="leading-none text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto" />
-                          <div className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Docs</div>
+                        <Link href="#!"
+                              className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
+                          <img
+                            src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/google-docs.png`}
+                            alt="docs"
+                            className="leading-none text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto"/>
+                          <div
+                            className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Docs
+                          </div>
                         </Link>
                       </div>
                       <div className="">
-                        <Link href="#!" className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
-                          <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/google.png`} alt="google"
-                            className="leading-none text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto" />
-                          <div className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Google</div>
+                        <Link href="#!"
+                              className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
+                          <img
+                            src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/google.png`}
+                            alt="google"
+                            className="leading-none text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto"/>
+                          <div
+                            className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Google
+                          </div>
                         </Link>
                       </div>
                       <div className="">
-                        <Link href="#!" className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
-                          <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/translate.png`} alt="translate"
-                            className="leading-none text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto" />
-                          <div className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Translate</div>
+                        <Link href="#!"
+                              className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
+                          <img
+                            src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/translate.png`}
+                            alt="translate"
+                            className="leading-none text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto"/>
+                          <div
+                            className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Translate
+                          </div>
                         </Link>
                       </div>
                       <div className="">
-                        <Link href="#!" className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
-                          <img src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/google-sheets.png`} alt="sheets"
-                            className="leading-none text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto" />
-                          <div className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Sheets</div>
+                        <Link href="#!"
+                              className="p-4 items-center related-app block text-center rounded-sm hover:bg-gray-50 dark:hover:bg-black/20">
+                          <img
+                            src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/apps/google-sheets.png`}
+                            alt="sheets"
+                            className="leading-none text-2xl !h-[1.75rem] !w-[1.75rem] align-middle flex justify-center mx-auto"/>
+                          <div
+                            className="text-[0.75rem] text-defaulttextcolor dark:text-[#8c9097] dark:text-white/50">Sheets
+                          </div>
                         </Link>
                       </div>
                     </div>
@@ -754,9 +906,9 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
               </div>
               <div className="header-element header-fullscreen py-[1rem] md:px-[0.65rem] px-2">
                 <Link aria-label="anchor"
-                  onClick={() => toggleFullscreen()}
-                  href="#!"
-                  className="inline-flex flex-shrink-0 justify-center items-center gap-2  !rounded-full font-medium dark:hover:bg-black/20 dark:text-[#8c9097] dark:text-white/50 dark:hover:text-white dark:focus:ring-white/10 dark:focus:ring-offset-white/10">
+                      onClick={() => toggleFullscreen()}
+                      href="#!"
+                      className="inline-flex flex-shrink-0 justify-center items-center gap-2  !rounded-full font-medium dark:hover:bg-black/20 dark:text-[#8c9097] dark:text-white/50 dark:hover:text-white dark:focus:ring-white/10 dark:focus:ring-offset-white/10">
                   {isFullscreen ? (
                     <i className="bx bx-exit-fullscreen full-screen-close header-link-icon"></i>
                   ) : (
@@ -764,11 +916,14 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
                   )}
                 </Link>
               </div>
-              <div className="header-element md:!px-[0.65rem] px-2 hs-dropdown !items-center ti-dropdown [--placement:bottom-left]">
+              <div
+                className="header-element md:!px-[0.65rem] px-2 hs-dropdown !items-center ti-dropdown [--placement:bottom-left]">
 
                 <button id="dropdown-profile" type="button"
-                  className="hs-dropdown-toggle ti-dropdown-toggle !gap-2 !p-0 flex-shrink-0 sm:me-2 me-0 !rounded-full !shadow-none text-xs align-middle !border-0 !shadow-transparent ">
-                  <img className="inline-block rounded-full " src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/faces/9.jpg`} width="32" height="32" alt="Image Description" />
+                        className="hs-dropdown-toggle ti-dropdown-toggle !gap-2 !p-0 flex-shrink-0 sm:me-2 me-0 !rounded-full !shadow-none text-xs align-middle !border-0 !shadow-transparent ">
+                  <img className="inline-block rounded-full "
+                       src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/faces/9.jpg`}
+                       width="32" height="32" alt="Image Description"/>
                 </button>
                 <div className="md:block hidden dropdown-profile">
                   <p className="font-semibold mb-0 leading-none text-[#536485] text-[0.813rem] ">Json Taylor</p>
@@ -780,33 +935,41 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
 
                   <ul className="text-defaulttextcolor font-medium dark:text-[#8c9097] dark:text-white/50">
                     <li>
-                      <Link className="w-full ti-dropdown-item !text-[0.8125rem] !gap-x-0  !p-[0.65rem] !inline-flex" href="#!">
+                      <Link className="w-full ti-dropdown-item !text-[0.8125rem] !gap-x-0  !p-[0.65rem] !inline-flex"
+                            href="#!">
                         <i className="ti ti-user-circle text-[1.125rem] me-2 opacity-[0.7]"></i>Profile
                       </Link>
                     </li>
                     <li>
-                      <Link className="w-full ti-dropdown-item !text-[0.8125rem] !gap-x-0  !p-[0.65rem] !inline-flex" href="#!"><i
+                      <Link className="w-full ti-dropdown-item !text-[0.8125rem] !gap-x-0  !p-[0.65rem] !inline-flex"
+                            href="#!"><i
                         className="ti ti-inbox text-[1.125rem] me-2 opacity-[0.7]"></i>Inbox <span
-                          className="!py-1 !px-[0.45rem] !font-semibold !rounded-sm text-success text-[0.75em] bg-success/10 ms-auto">25</span>
+                        className="!py-1 !px-[0.45rem] !font-semibold !rounded-sm text-success text-[0.75em] bg-success/10 ms-auto">25</span>
                       </Link>
                     </li>
-                    <li><Link className="w-full ti-dropdown-item !text-[0.8125rem] !gap-x-0 !p-[0.65rem] !inline-flex" href="#!"><i
+                    <li><Link className="w-full ti-dropdown-item !text-[0.8125rem] !gap-x-0 !p-[0.65rem] !inline-flex"
+                              href="#!"><i
                       className="ti ti-clipboard-check text-[1.125rem] me-2 opacity-[0.7]"></i>Task Manager</Link></li>
-                    <li><Link className="w-full ti-dropdown-item !text-[0.8125rem] !gap-x-0 !p-[0.65rem] !inline-flex" href="#!"><i
-                      className="ti ti-adjustments-horizontal text-[1.125rem] me-2 opacity-[0.7]"></i>Settings</Link></li>
-                    <li><Link className="w-full ti-dropdown-item !text-[0.8125rem] !gap-x-0 !p-[0.65rem] !inline-flex " href="#!"><i
+                    <li><Link className="w-full ti-dropdown-item !text-[0.8125rem] !gap-x-0 !p-[0.65rem] !inline-flex"
+                              href="#!"><i
+                      className="ti ti-adjustments-horizontal text-[1.125rem] me-2 opacity-[0.7]"></i>Settings</Link>
+                    </li>
+                    <li><Link className="w-full ti-dropdown-item !text-[0.8125rem] !gap-x-0 !p-[0.65rem] !inline-flex "
+                              href="#!"><i
                       className="ti ti-wallet text-[1.125rem] me-2 opacity-[0.7]"></i>Bal: $7,12,950</Link></li>
-                    <li><Link className="w-full ti-dropdown-item !text-[0.8125rem] !p-[0.65rem] !gap-x-0 !inline-flex" href="#!"><i
+                    <li><Link className="w-full ti-dropdown-item !text-[0.8125rem] !p-[0.65rem] !gap-x-0 !inline-flex"
+                              href="#!"><i
                       className="ti ti-headset text-[1.125rem] me-2 opacity-[0.7]"></i>Support</Link></li>
-                    <li><Link className="w-full ti-dropdown-item !text-[0.8125rem] !p-[0.65rem] !gap-x-0 !inline-flex" href="#!"><i
+                    <li><Link className="w-full ti-dropdown-item !text-[0.8125rem] !p-[0.65rem] !gap-x-0 !inline-flex"
+                              href="#!"><i
                       className="ti ti-logout text-[1.125rem] me-2 opacity-[0.7]"></i>Log Out</Link></li>
                   </ul>
                 </div>
               </div>
               <div className="header-element md:px-[0.48rem]">
                 <button aria-label="button" type="button"
-                  className="hs-dropdown-toggle switcher-icon inline-flex flex-shrink-0 justify-center items-center gap-2  rounded-full font-medium  align-middle transition-all text-xs dark:text-[#8c9097] dark:text-white/50 dark:hover:text-white dark:focus:ring-white/10 dark:focus:ring-offset-white/10"
-                  data-hs-overlay="#hs-overlay-switcher">
+                        className="hs-dropdown-toggle switcher-icon inline-flex flex-shrink-0 justify-center items-center gap-2  rounded-full font-medium  align-middle transition-all text-xs dark:text-[#8c9097] dark:text-white/50 dark:hover:text-white dark:focus:ring-white/10 dark:focus:ring-offset-white/10"
+                        data-hs-overlay="#hs-overlay-switcher">
                   <i className="bx bx-cog header-link-icon animate-spin-slow"></i>
                 </button>
               </div>
@@ -814,7 +977,7 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
           </div>
         </nav>
       </div>
-      <Modalsearch />
+      <Modalsearch/>
     </Fragment>
   )
 }
@@ -822,4 +985,4 @@ const Header = ({ local_varaiable, ThemeChanger }: any) => {
 const mapStateToProps = (state: any) => ({
   local_varaiable: state
 });
-export default connect(mapStateToProps, { ThemeChanger })(Header);
+export default connect(mapStateToProps, {ThemeChanger})(Header);

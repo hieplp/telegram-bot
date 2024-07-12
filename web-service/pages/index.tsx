@@ -75,15 +75,14 @@ const Firebaselogin = () => {
             <div
               className="xxl:col-span-4 xl:col-span-4 lg:col-span-4 md:col-span-6 sm:col-span-8 col-span-12">
               <div className="my-[2.5rem] flex justify-center">
-                Telegram
-                {/*<Link href="/components/dashboards/crm/">*/}
-                {/*  <img*/}
-                {/*    src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/desktop-logo.png`}*/}
-                {/*    alt="logo" className="desktop-logo"/>*/}
-                {/*  <img*/}
-                {/*    src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/desktop-dark.png`}*/}
-                {/*    alt="logo" className="desktop-dark"/>*/}
-                {/*</Link>*/}
+                <Link href="/components/dashboards/crm/">
+                  <img
+                    src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/desktop-logo.png`}
+                    alt="logo" className="desktop-logo"/>
+                  <img
+                    src={`${process.env.NODE_ENV === "production" ? basePath : ""}/assets/images/brand-logos/desktop-dark.png`}
+                    alt="logo" className="desktop-dark"/>
+                </Link>
               </div>
 
               <div className="box !p-[3rem]">

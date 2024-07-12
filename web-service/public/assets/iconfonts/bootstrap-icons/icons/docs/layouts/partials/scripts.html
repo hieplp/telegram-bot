@@ -5,7 +5,7 @@
 <script src="/assets/js/list.min.js"></script>
 <script>
   new List('icons-body', {
-    valueNames: ['name', { data: ['tags', 'categories'] }]
+    valueNames: ['name', {data: ['tags', 'categories']}]
   });
 </script>
 {{- end }}
@@ -15,6 +15,6 @@
 {{- $docsJs := append $js $vendor | resources.Concat "assets/js/application.js" -}}
 
 {{- if eq hugo.Environment "production" -}}
-  {{- $docsJs = $docsJs | resources.Minify -}}
+{{- $docsJs = $docsJs | resources.Minify -}}
 {{- end }}
 <script async src="{{ $docsJs.Permalink | relURL }}"></script>
