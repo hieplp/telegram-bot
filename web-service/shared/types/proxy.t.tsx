@@ -3,10 +3,11 @@ export default interface Proxy {
   host: string,
   port: number,
   username: string,
-  password: string
-  status: string
+  password: string,
+  type: string,
+  status: string,
   createdAt: Date,
-  updatedAt?: Date
-  expiredAt?: Date
+  updatedAt?: Date,
+  expiredAt?: Date,
   profileCount: number
 }

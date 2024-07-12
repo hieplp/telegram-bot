@@ -3,6 +3,7 @@ import Link from "next/link";
 import Proxy from "@/shared/types/proxy.t";
 import ProxyStatus from "@/shared/constants/ProxyStatus";
 import DateUtil from "@/shared/utils/date.util";
+import ProxyType from "@/shared/constants/ProxyType";
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 const ActionGroup = ({proxyId}: { proxyId: string }) => {
@@ -84,6 +85,25 @@ const StatusColumn = ({status}: { status: string }) => {
 }
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+const TypeColumn = ({type}: { type: string }) => {
+  const color = useMemo(() => {
+    if (type === ProxyType.HTTP) {
+      return "text-success bg-success/10"
+    } else if (type === ProxyType.SOCKS5) {
+      return "text-danger bg-danger/10"
+    } else {
+      return "text-warning bg-warning/10"
+    }
+  }, [type])
+
+  return (
+    <span className={"badge text-md py-1 " + color}>
+      {type}
+    </span>
+  )
+}
+
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 interface ProxyTableProps {
 
@@ -98,6 +118,7 @@ export default function ProxyTable({}: ProxyTableProps) {
       port: 8080,
       username: "admin",
       password: "admin",
+      type: ProxyType.HTTP,
       status: ProxyStatus.ACTIVE,
       createdAt: new Date(),
       expiredAt: new Date("2022-12-12"),
@@ -123,7 +144,7 @@ export default function ProxyTable({}: ProxyTableProps) {
           <th scope="col" className="text-center">Host</th>
           <th scope="col" className="text-center">Port</th>
           <th scope="col" className="text-center">Username</th>
-          <th scope="col" className="text-center">Password</th>
+          <th scope="col" className="text-center">Type</th>
           <th scope="col" className="text-center">Status</th>
           <th scope="col" className="text-center">Created Date</th>
           <th scope="col" className="text-center">Expires on</th>
@@ -152,7 +173,9 @@ export default function ProxyTable({}: ProxyTableProps) {
             <td className="">{proxy.host}</td>
             <td className="">{proxy.port}</td>
             <td className="">{proxy.username}</td>
-            <td className="">{proxy.password}</td>
+            <td className="">
+              <TypeColumn type={proxy.type}/>
+            </td>
             <td className="">
               <StatusColumn status={proxy.status}/>
             </td>

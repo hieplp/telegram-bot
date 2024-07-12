@@ -10251,7 +10251,7 @@ body {
 }
 
 .box-footer {
-  @apply border-t rounded-b-sm py-4 text-defaultsize text-defaulttextcolor md:py-4 dark:border-white/10;
+  @apply border-t rounded-b-sm py-4 px-[1.25rem] text-defaultsize text-defaulttextcolor md:py-4 md:px-5 dark:border-white/10;
 }
 
 .display-1 {

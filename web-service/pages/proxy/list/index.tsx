@@ -34,16 +34,16 @@ const ProxyList = () => {
         <div className="box-body !p-0">
           <ProxyTable/>
         </div>
-      </FullWidthLayout>
 
-      <div className="box-footer border-t-0 px-0">
-        <Pagination
-          total={totalProxies}
-          currentPage={currentPage}
-          setCurrentPage={setCurrentPage}
-          pageSize={10}
-        />
-      </div>
+        <div className="box-footer border-t-0">
+          <Pagination
+            total={totalProxies}
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+            pageSize={10}
+          />
+        </div>
+      </FullWidthLayout>
 
     </Fragment>
   )

@@ -23,7 +23,6 @@ export default function SearchBox(props: SearchBoxProps) {
     }
   ]
 
-
   return (
     <div className="flex flex-wrap gap-2">
       <Link
