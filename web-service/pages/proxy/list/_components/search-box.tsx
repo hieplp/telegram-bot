@@ -25,12 +25,21 @@ export default function SearchBox(props: SearchBoxProps) {
 
   return (
     <div className="flex flex-wrap gap-2">
+
+      <Link
+        className="ti-btn ti-btn-primary-full !py-1 !px-2 !text-[0.75rem]"
+        href={PathConst.PROXY.BULK_CREATE}
+      >
+        <AddIcon/> Bulk Create
+      </Link>
+
       <Link
         className="ti-btn ti-btn-primary-full !py-1 !px-2 !text-[0.75rem]"
         href={PathConst.PROXY.CREATE}
       >
-        <AddIcon/> Create Proxy
+        <AddIcon/> Create
       </Link>
+
       <div>
         <input
           className="form-control form-control-sm"

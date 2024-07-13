@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "fast": "next dev --turbo",
     "build": "next build 2>&1 | findstr /V /C:\"API routes and middleware\"",
     "start": "next start",
     "lint": "next lint",

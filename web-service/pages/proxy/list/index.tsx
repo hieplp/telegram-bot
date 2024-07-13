@@ -6,6 +6,7 @@ import {FullWidthLayout} from "@/shared/layout-components/layout/full-width-layo
 import SearchBox from "@/pages/proxy/list/_components/search-box";
 import ProxyTable from "@/pages/proxy/list/_components/proxy-table";
 import Pagination from "@/shared/layout-components/pagination";
+import PathConst from "@/shared/constants/PathConst";
 
 const ProxyList = () => {
 
@@ -19,6 +20,7 @@ const ProxyList = () => {
       <PageHeader
         currentPage={"Proxy list"}
         activePage={"Proxy list"}
+        activePageLink={PathConst.PROXY.LIST}
         mainPage={"Proxy"}
       />
 

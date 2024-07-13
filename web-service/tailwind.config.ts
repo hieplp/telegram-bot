@@ -13,7 +13,7 @@ module.exports = {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./shared/**/*.{js,ts,jsx,tsx,mdx}",
     "./styles/globals.scss",
-    './node_modules/preline/dist/*.js', // <-- Problematic entry
+    // './node_modules/preline/dist/*.js', // <-- Problematic entry
   ],
   theme: {
     screens: {

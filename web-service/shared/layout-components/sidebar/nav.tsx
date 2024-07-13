@@ -49,6 +49,13 @@ export const MenuItems: any = [
         active: false,
         selected: false,
         title: "Create Proxy"
+      },
+      {
+        path: PathConst.PROXY.BULK_CREATE,
+        type: "link",
+        active: false,
+        selected: false,
+        title: "Create Bulk Proxies"
       }
     ]
   },

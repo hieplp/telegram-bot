@@ -1,32 +1,43 @@
 import React, {Fragment} from 'react'
+import Link from "next/link";
 
 interface PageHeaderProps {
   currentPage: string;
   activePage: string;
+  activePageLink: string;
   mainPage: string;
 }
 
-const PageHeader = (props: PageHeaderProps) => {
+const PageHeader = ({
+                      currentPage,
+                      activePage,
+                      activePageLink,
+                      mainPage
+                    }: PageHeaderProps) => {
   return (
     <Fragment>
       <div className="block justify-between page-header md:flex">
         <div>
           <h3
-            className="!text-defaulttextcolor dark:!text-defaulttextcolor/70 dark:text-white dark:hover:text-white text-[1.125rem] font-semibold">{props.currentPage}</h3>
+            className="!text-defaulttextcolor dark:!text-defaulttextcolor/70 dark:text-white dark:hover:text-white text-[1.125rem] font-semibold">
+            {currentPage}
+          </h3>
         </div>
         <ol className="flex items-center whitespace-nowrap min-w-0">
           <li className="text-[0.813rem] ps-[0.5rem]">
-            <a className="flex items-center text-primary hover:text-primary dark:text-primary truncate"
-               href="#!">
-              {props.activePage}
+            <Link
+              className="flex items-center text-primary hover:text-primary dark:text-primary truncate"
+              href={activePageLink}
+            >
+              {activePage}
               <i
                 className="ti ti-chevrons-right flex-shrink-0 text-[#8c9097] dark:text-white/50 px-[0.5rem] overflow-visible rtl:rotate-180"></i>
-            </a>
+            </Link>
           </li>
           <li
             className="text-[0.813rem] text-defaulttextcolor font-semibold hover:text-primary dark:text-[#8c9097] dark:text-white/50 "
             aria-current="page">
-            {props.mainPage}
+            {mainPage}
           </li>
         </ol>
       </div>

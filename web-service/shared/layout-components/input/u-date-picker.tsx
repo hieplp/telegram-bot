@@ -2,7 +2,7 @@ import DatePicker from "react-datepicker";
 import React from "react";
 
 interface UDatePickerProps {
-  value: Date;
+  value?: Date;
   onChange: (date: any) => void;
   label: string;
 }
