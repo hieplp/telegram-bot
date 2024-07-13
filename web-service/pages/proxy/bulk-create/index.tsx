@@ -8,6 +8,9 @@ import QuickAddForm from "@/pages/proxy/bulk-create/_components/QuickAddForm";
 import LoadingButton from "@/shared/layout-components/buttons/loading-button";
 import {ProxyFomData} from "@/pages/proxy/create/_components/CreateForm";
 import BulkCreateForm from "@/pages/proxy/bulk-create/_components/BulkCreateForm";
+import ProxyService from "@/services/proxy.service";
+import {useRouter} from "next/router";
+import {toast} from "react-toastify";
 
 const BulkCreate = () => {
 
@@ -19,8 +22,26 @@ const BulkCreate = () => {
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+  const router = useRouter()
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
   const handleCreate = () => {
     setLoading(true);
+    ProxyService.bulkCreate(proxies)
+      .then((data) => {
+        toast.success("Proxies created successfully")
+        // Redirect to proxy list
+        router.push(PathConst.PROXY.LIST)
+          .then(() => {
+          })
+      })
+      .catch((error) => {
+        toast.error("Failed to create proxies")
+      })
+      .finally(() => {
+        setLoading(false);
+      })
   }
 
   return (
@@ -35,6 +56,7 @@ const BulkCreate = () => {
 
       <QuickAddForm
         setProxies={setProxies}
+        disabled={loading}
       />
 
       <FullWidthLayout>
@@ -47,6 +69,7 @@ const BulkCreate = () => {
         <div className="box-body">
           <BulkCreateForm
             proxies={proxies}
+            disabled={loading}
           />
         </div>
 

@@ -1,24 +1,30 @@
-import React from "react";
+import React, {useMemo} from "react";
 import PasswordInput from "@/shared/layout-components/input/password-input";
 import UDatePicker from "@/shared/layout-components/input/u-date-picker";
+import USelect from "@/shared/layout-components/input/u-select";
+import ProxyType from "@/shared/constants/ProxyType";
+
 
 export interface ProxyFomData {
   host: string
   port: number
   username: string
   password: string
+  type?: string
   createdAt?: Date
   expiredAt?: Date
 }
 
 interface CreateFormProps {
-  data: ProxyFomData
-  setData: (form: any) => void
+  data: ProxyFomData,
+  setData: (form: any) => void,
+  disabled?: boolean,
 }
 
 export default function CreateForm({
                                      data,
-                                     setData
+                                     setData,
+                                     disabled
                                    }: CreateFormProps) {
 
   const updateData = (key: string, value: any) => {
@@ -27,6 +33,10 @@ export default function CreateForm({
       [key]: value
     })
   }
+
+  const typeOptions = useMemo(() => {
+    return Object.values(ProxyType).map((value) => ({value: value, label: value}))
+  }, [])
 
   return (
     <div className="grid grid-cols-12 sm:gap-3 mb-4">
@@ -41,6 +51,7 @@ export default function CreateForm({
           placeholder="172.1.1.1"
           value={data.host}
           onChange={(e) => updateData("host", e.target.value)}
+          disabled={disabled}
         />
       </div>
 
@@ -55,6 +66,7 @@ export default function CreateForm({
           placeholder="8080"
           value={data.port}
           onChange={(e) => updateData("port", e.target.value)}
+          disabled={disabled}
         />
       </div>
 
@@ -69,6 +81,7 @@ export default function CreateForm({
           placeholder="admin"
           value={data.username}
           onChange={(e) => updateData("username", e.target.value)}
+          disabled={disabled}
         />
       </div>
 
@@ -77,6 +90,7 @@ export default function CreateForm({
           label={"Password"}
           value={data.password}
           onChange={(value) => updateData("password", value)}
+          disabled={disabled}
         />
       </div>
 
@@ -85,6 +99,7 @@ export default function CreateForm({
           label="Created At"
           value={data.createdAt}
           onChange={(date) => updateData("createdAt", date)}
+          disabled={disabled}
         />
       </div>
 
@@ -93,8 +108,19 @@ export default function CreateForm({
           label="Expired At"
           value={data.expiredAt}
           onChange={(date) => updateData("expiredAt", date)}
+          disabled={disabled}
         />
       </div>
+
+      <div className="md:col-span-6 col-span-12">
+        <USelect
+          label="Type"
+          options={typeOptions}
+          onChange={(value) => updateData("type", value)}
+          disabled={disabled}
+        />
+      </div>
+
     </div>
   )
 }

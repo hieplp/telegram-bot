@@ -17,6 +17,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/proxies")
+@CrossOrigin(origins = "*", maxAge = 3600)
 public class ProxyController {
 
     private final ProxyService service;
@@ -28,7 +29,7 @@ public class ProxyController {
         return CommonResponse.success(res);
     }
 
-    @PostMapping("/batch")
+    @PostMapping("/bulk")
     public CommonResponse<List<CommonProxyRes>> create(@RequestBody List<CreateProxyReq> reqs) {
         log.debug("Create proxies with request: {}", reqs);
         final var res = service.create(reqs);

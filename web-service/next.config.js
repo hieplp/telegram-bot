@@ -11,6 +11,19 @@ const nextConfig = {
     loader: "imgix",
     path: "/",
   },
+  experimental: {
+    turbo: {
+      resolveExtensions: [
+        '.mdx',
+        '.tsx',
+        '.ts',
+        '.jsx',
+        '.js',
+        '.mjs',
+        '.json',
+      ],
+    },
+  },
 };
 
 module.exports = nextConfig;

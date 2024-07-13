@@ -8,7 +8,7 @@ export const FullWidthLayout = ({children}: FullWidthLayoutProps) => {
   return (
     <div className="grid grid-cols-12">
       <div className="xl:col-span-12 col-span-12">
-        <div className="box overflow-hidden">
+        <div className="box">
           {children}
         </div>
       </div>

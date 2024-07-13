@@ -1,15 +1,17 @@
 import React from "react";
 
 type PasswordInputProps = {
-  label: string
-  value: string;
-  onChange: (value: string) => void;
+  label: string,
+  value: string,
+  onChange: (value: string) => void,
+  disabled?: boolean
 }
 
 export default function PasswordInput({
                                         label,
                                         value,
-                                        onChange
+                                        onChange,
+                                        disabled
                                       }: PasswordInputProps) {
 
   const [passwordVisible, setPasswordVisible] = React.useState(false)
@@ -32,12 +34,14 @@ export default function PasswordInput({
           onChange={handleChange}
           className="form-control form-control-lg !rounded-s-m"
           placeholder="*********"
+          disabled={disabled}
         />
         <button
           onClick={() => setPasswordVisible(!passwordVisible)}
           aria-label="button"
           className="ti-btn ti-btn-light !rounded-s-none !mb-0"
           type="button"
+          disabled={disabled}
         >
           <i className={`${passwordVisible ? 'ri-eye-line' : 'ri-eye-off-line'} align-middle`}></i>
         </button>

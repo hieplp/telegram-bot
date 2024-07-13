@@ -3,10 +3,14 @@ import {FullWidthLayout} from "@/shared/layout-components/layout/full-width-layo
 import {ProxyFomData} from "@/pages/proxy/create/_components/CreateForm";
 
 interface QuickAddFormProps {
-  updateForm: (newProxy: ProxyFomData) => void
+  updateForm: (newProxy: ProxyFomData) => void;
+  disabled?: boolean;
 }
 
-export default function QuickAddForm({updateForm}: QuickAddFormProps) {
+export default function QuickAddForm({
+                                       updateForm,
+                                       disabled
+                                     }: QuickAddFormProps) {
 
   const [data, setData] = React.useState("")
 
@@ -45,6 +49,7 @@ export default function QuickAddForm({updateForm}: QuickAddFormProps) {
               placeholder="host:port:username:password"
               value={data}
               onChange={(e) => onDataChange(e.target.value)}
+              disabled={disabled}
             />
           </div>
 
@@ -59,6 +64,7 @@ export default function QuickAddForm({updateForm}: QuickAddFormProps) {
               placeholder="host:port:username:password"
               value={format}
               onChange={(e) => setFormat(e.target.value)}
+              disabled={disabled}
             />
           </div>
         </div>

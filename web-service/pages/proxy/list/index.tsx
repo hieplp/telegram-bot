@@ -1,4 +1,4 @@
-import React, {Fragment} from "react";
+import React, {Fragment, useEffect} from "react";
 import Seo from "@/shared/layout-components/seo/seo";
 import PageHeader from "@/shared/layout-components/page-header/pageHeader";
 import LayoutConst from "@/shared/constants/LayoutConst";
@@ -7,12 +7,41 @@ import SearchBox from "@/pages/proxy/list/_components/search-box";
 import ProxyTable from "@/pages/proxy/list/_components/proxy-table";
 import Pagination from "@/shared/layout-components/pagination";
 import PathConst from "@/shared/constants/PathConst";
+import ProxyService from "@/services/proxy.service";
+import ToastUtil from "@/shared/utils/toast.util";
+import Proxy from "@/shared/types/proxy.t";
 
 const ProxyList = () => {
 
   const [totalProxies, setTotalProxies] = React.useState(100)
 
   const [currentPage, setCurrentPage] = React.useState(1);
+
+  const [proxies, setProxies] = React.useState<Proxy[]>([])
+
+  const [loading, setLoading] = React.useState(false);
+
+  useEffect(() => {
+    handleSearch();
+  }, [currentPage])
+
+  const handleSearch = () => {
+    setLoading(true);
+    ProxyService.getProxies({
+      pageNo: currentPage,
+      pageSize: 10
+    })
+      .then((data) => {
+        setProxies(data.list)
+        setTotalProxies(data.total)
+      })
+      .catch((error) => {
+        ToastUtil.error("Failed to fetch proxies")
+      })
+      .finally(() => {
+        setLoading(false);
+      })
+  }
 
   return (
     <Fragment>
@@ -34,7 +63,7 @@ const ProxyList = () => {
         </div>
 
         <div className="box-body !p-0">
-          <ProxyTable/>
+          <ProxyTable proxies={proxies}/>
         </div>
 
         <div className="box-footer border-t-0">

@@ -7,26 +7,47 @@ import LoadingButton from "@/shared/layout-components/buttons/loading-button";
 import QuickAddForm from "@/pages/proxy/create/_components/QuickAddForm";
 import CreateForm, {ProxyFomData} from "@/pages/proxy/create/_components/CreateForm";
 import PathConst from "@/shared/constants/PathConst";
+import ProxyType from "@/shared/constants/ProxyType";
+import ProxyService from "@/services/proxy.service";
+import {useRouter} from "next/router";
+import ToastUtil from "@/shared/utils/toast.util";
 
 const ProxyCreate = () => {
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
   const [data, setData] = React.useState<ProxyFomData>({
     host: "",
     port: 0,
     username: "",
     password: "",
+    type: ProxyType.HTTP,
     createdAt: new Date(),
     expiredAt: new Date()
   })
-
 
   const [loading, setLoading] = React.useState(false)
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+  const router = useRouter()
+
   const handleCreate = () => {
     setLoading(true);
+    ProxyService.create(data)
+      .then((data) => {
+        ToastUtil.success("Proxy created successfully")
+        // Redirect to proxy list
+        router.push(PathConst.PROXY.LIST)
+          .then(() => {
+          })
+      })
+      .catch((error) => {
+        ToastUtil.error("Failed to create proxy")
+      })
+      .finally(() => {
+        setLoading(false);
+      })
   }
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -46,6 +67,7 @@ const ProxyCreate = () => {
           ...data,
           ...newProxy
         })}
+        disabled={loading}
       />
 
       <FullWidthLayout>
@@ -59,6 +81,7 @@ const ProxyCreate = () => {
           <CreateForm
             data={data}
             setData={setData}
+            disabled={loading}
           />
         </div>
 

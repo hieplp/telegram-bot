@@ -1,9 +1,12 @@
 package dev.hieplp.telegram.bot.entity;
 
 import dev.hieplp.telegram.bot.common.audit.AbstractAuditEntity;
+import dev.hieplp.telegram.bot.common.enums.proxy.ProxyStatus;
 import dev.hieplp.telegram.bot.common.enums.proxy.ProxyType;
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.sql.Timestamp;
 
 @Entity
 @Getter
@@ -33,4 +36,11 @@ public class ProxyEntity extends AbstractAuditEntity {
     @Column(name = "type")
     @Enumerated(EnumType.STRING)
     private ProxyType type;
+
+    @Column(name = "status")
+    @Enumerated(EnumType.STRING)
+    private ProxyStatus status;
+
+    @Column(name = "expired_at")
+    private Timestamp expiredAt;
 }

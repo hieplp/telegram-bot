@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.service.impl;
 
+import dev.hieplp.telegram.bot.common.enums.proxy.ProxyStatus;
 import dev.hieplp.telegram.bot.common.validator.ProxyValidator;
 import dev.hieplp.telegram.bot.entity.ProxyEntity;
 import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
@@ -45,10 +46,14 @@ public class ProxyServiceImpl implements ProxyService {
 
         var entities = reqs.stream()
                 .map(req -> {
+
                     ProxyValidator.checkHost(req.host());
                     ProxyValidator.checkPort(req.port());
+
                     var entity = new ProxyEntity();
                     BeanUtils.copyProperties(req, entity);
+                    entity.setStatus(ProxyStatus.ACTIVE);
+
                     return entity;
                 })
                 .toList();

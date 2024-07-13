@@ -9,7 +9,6 @@ import ProxyType from "@/shared/constants/ProxyType";
 const ActionGroup = ({proxyId}: { proxyId: string }) => {
   return (
     <Fragment>
-
       <Link aria-label="anchor" href="/components/apps/jobs/job-details/"
             className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary  me-2">
         <i className="ri-eye-line"></i>
@@ -41,13 +40,15 @@ const ExpiredAtColumn = ({expiredAt}: { expiredAt?: Date }) => {
   const color = useMemo(() => {
     const currentDate = new Date();
 
+    const expiredAtDate = new Date(expiredAt);
+
     // Show danger color if the expired date is less than the current date
-    if (expiredAt < currentDate) {
+    if (expiredAtDate < currentDate) {
       return "text-danger bg-danger/10"
     }
 
     // Show warning color if the expired date is less than 7 days
-    const diff = Math.abs(expiredAt.getTime() - currentDate.getTime());
+    const diff = Math.abs(expiredAtDate.getTime() - currentDate.getTime());
     const diffDays = Math.ceil(diff / (1000 * 3600 * 24));
     if (diffDays <= 7) {
       return "text-warning bg-warning/10";
@@ -106,25 +107,11 @@ const TypeColumn = ({type}: { type: string }) => {
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 interface ProxyTableProps {
+  proxies: Proxy[]
 
 }
 
-export default function ProxyTable({}: ProxyTableProps) {
-
-  const proxies = [
-    {
-      proxyId: "1",
-      host: "192.169.1.1",
-      port: 8080,
-      username: "admin",
-      password: "admin",
-      type: ProxyType.HTTP,
-      status: ProxyStatus.ACTIVE,
-      createdAt: new Date(),
-      expiredAt: new Date("2022-12-12"),
-      profileCount: 10
-    }
-  ] as Proxy[];
+export default function ProxyTable({proxies}: ProxyTableProps) {
 
   return (
     <div className="table-responsive">

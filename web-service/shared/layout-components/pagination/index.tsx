@@ -73,6 +73,22 @@ export default function Pagination({
     setCurrentPage(currentPage + 1)
   }
 
+  if (totalPages === 0) {
+    return (
+      <div className="text-center ">
+        List is empty
+      </div>
+    )
+  }
+
+  if (totalPages === 1) {
+    return (
+      <div className="float-left">
+        Showing <b>1</b> to <b>{total}</b> of <b>{total}</b> entries
+      </div>
+    )
+  }
+
   return (
     <div className="flex items-center flex-wrap overflow-auto pt-3">
       <div className="">

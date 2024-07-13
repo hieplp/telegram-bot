@@ -4,4 +4,6 @@ const ProxyType = {
   SOCKS5: 'SOCKS5'
 }
 
+export const ProxyTypeArray = Object.values(ProxyType);
+
 export default ProxyType;

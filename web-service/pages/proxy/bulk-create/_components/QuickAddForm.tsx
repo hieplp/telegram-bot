@@ -1,13 +1,16 @@
 import React from "react";
 import {FullWidthLayout} from "@/shared/layout-components/layout/full-width-layout";
 import {ProxyFomData} from "@/pages/proxy/create/_components/CreateForm";
+import ProxyType from "@/shared/constants/ProxyType";
 
 interface QuickAddFormProps {
-  setProxies: (proxies: ProxyFomData[]) => void
+  setProxies: (proxies: ProxyFomData[]) => void;
+  disabled?: boolean;
 }
 
 export default function QuickAddForm({
-                                       setProxies
+                                       setProxies,
+                                       disabled
                                      }: QuickAddFormProps) {
 
   const [data, setData] = React.useState("")
@@ -29,7 +32,8 @@ export default function QuickAddForm({
         username,
         password,
         createdAt: new Date(),
-        expiredAt: new Date()
+        expiredAt: new Date(),
+        type: ProxyType.HTTP
       })
     })
 
@@ -57,6 +61,7 @@ export default function QuickAddForm({
             placeholder="host:port:username:password"
             value={format}
             onChange={(e) => setFormat(e.target.value)}
+            disabled={disabled}
           />
         </div>
 
@@ -68,6 +73,7 @@ export default function QuickAddForm({
               rows={10}
               value={data}
               onChange={(e) => onDataChange(e.target.value)}
+              disabled={disabled}
             ></textarea>
           </div>
         </div>

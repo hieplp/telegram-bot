@@ -5,12 +5,14 @@ interface UDatePickerProps {
   value?: Date;
   onChange: (date: any) => void;
   label: string;
+  disabled?: boolean;
 }
 
 export default function UDatePicker({
                                       value,
                                       onChange,
-                                      label
+                                      label,
+                                      disabled
                                     }: UDatePickerProps) {
   return (
     <div>
@@ -21,6 +23,7 @@ export default function UDatePicker({
           selected={value}
           onChange={(date) => onChange(date)}
           className="ti-form-input ltr:rounded-l-none rtl:rounded-r-none focus:z-10"
+          disabled={disabled}
         />
       </div>
     </div>
