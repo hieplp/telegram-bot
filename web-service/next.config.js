@@ -4,7 +4,7 @@ const nextConfig = {
   output: "export",
   reactStrictMode: true,
   trailingSlash: true,
-  swcMinify: true,
+  swcMinify: false,
   basePath: "",
   assetPrefix: "",
   images: {

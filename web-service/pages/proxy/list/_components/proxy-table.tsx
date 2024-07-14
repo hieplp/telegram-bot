@@ -107,16 +107,21 @@ const TypeColumn = ({type}: { type: string }) => {
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 interface ProxyTableProps {
-  proxies: Proxy[]
-
+  proxies: Proxy[],
+  currentPage: number,
 }
 
-export default function ProxyTable({proxies}: ProxyTableProps) {
-
+export default function ProxyTable({
+                                     proxies,
+                                     currentPage
+                                   }: ProxyTableProps) {
   return (
     <div className="table-responsive">
-
       <table className="table table-hover whitespace-nowrap min-w-full">
+
+        {/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */}
+        {/* Header */}
+        {/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */}
         <thead>
         <tr>
           <th scope="row" className="!ps-6">
@@ -140,8 +145,10 @@ export default function ProxyTable({proxies}: ProxyTableProps) {
         </tr>
         </thead>
 
+        {/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */}
+        {/* Body */}
+        {/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */}
         <tbody>
-
         {proxies.map((proxy, index) => (
           <tr
             className="border-t hover:bg-gray-200 dark:hover:bg-light"
@@ -156,7 +163,7 @@ export default function ProxyTable({proxies}: ProxyTableProps) {
                 defaultChecked
               />
             </td>
-            <td className="">{index + 1}</td>
+            <td className="">{index + 1 + ((currentPage - 1) * 10)}</td>
             <td className="">{proxy.host}</td>
             <td className="">{proxy.port}</td>
             <td className="">{proxy.username}</td>

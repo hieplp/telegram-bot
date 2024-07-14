@@ -34,6 +34,7 @@ public class ProxyServiceImpl implements ProxyService {
 
         var entity = new ProxyEntity();
         BeanUtils.copyProperties(req, entity);
+        entity.setStatus(ProxyStatus.ACTIVE);
         entity = proxyStore.save(entity);
         log.debug("Proxy created: {}", entity);
 
@@ -67,7 +68,7 @@ public class ProxyServiceImpl implements ProxyService {
     public CommonProxyRes update(String proxyId, UpdateProxyReq req) {
         log.info("Update proxy with id: {} and request: {}", proxyId, req);
 
-        var entity = proxyStore.get(proxyId);
+        var entity = proxyStore.findById(proxyId);
 
         var isUpdated = false;
 
@@ -96,6 +97,18 @@ public class ProxyServiceImpl implements ProxyService {
             isUpdated = true;
         }
 
+        if (!ObjectUtils.nullSafeEquals(req.status(), entity.getStatus())) {
+            log.debug("Update status: {}", req.status());
+            entity.setStatus(req.status());
+            isUpdated = true;
+        }
+
+        if (!ObjectUtils.nullSafeEquals(req.type(), entity.getType())) {
+            log.debug("Update type: {}", req.type());
+            entity.setType(req.type());
+            isUpdated = true;
+        }
+
         if (isUpdated) {
             entity = proxyStore.save(entity);
             log.debug("Proxy updated: {}", entity);
@@ -108,7 +121,7 @@ public class ProxyServiceImpl implements ProxyService {
     @Override
     public CommonProxyRes get(String proxyId) {
         log.info("Get proxy with id: {}", proxyId);
-        var entity = proxyStore.get(proxyId);
+        var entity = proxyStore.findById(proxyId);
         return new CommonProxyRes(entity);
     }
 

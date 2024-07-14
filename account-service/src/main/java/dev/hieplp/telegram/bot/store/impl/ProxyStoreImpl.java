@@ -32,7 +32,7 @@ public class ProxyStoreImpl implements ProxyStore {
     }
 
     @Override
-    public ProxyEntity get(String proxyId) {
+    public ProxyEntity findById(String proxyId) {
         log.info("Get proxy entity by id: {}", proxyId);
         return repository.findById(proxyId)
                 .orElseThrow(() -> {

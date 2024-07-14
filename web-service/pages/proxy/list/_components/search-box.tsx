@@ -5,10 +5,10 @@ import Link from "next/link";
 import PathConst from "@/shared/constants/PathConst";
 
 interface SearchBoxProps {
-
+  refresh?: () => void
 }
 
-export default function SearchBox(props: SearchBoxProps) {
+export default function SearchBox({refresh}: SearchBoxProps) {
 
   const [sort, setSort] = useState("created_at")
 
@@ -25,6 +25,15 @@ export default function SearchBox(props: SearchBoxProps) {
 
   return (
     <div className="flex flex-wrap gap-2">
+
+      <button
+        className="ti-btn ti-btn-primary-full !py-1 !px-2 !text-[0.75rem]"
+        onClick={refresh}
+      >
+
+        <i className="ri-refresh-line align-middle"></i>
+        Refresh
+      </button>
 
       <Link
         className="ti-btn ti-btn-primary-full !py-1 !px-2 !text-[0.75rem]"

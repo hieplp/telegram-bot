@@ -607,11 +607,11 @@ const Sidebar = ({local_varaiable, ThemeChanger}: any) => {
                 {MenuItems.map((levelone: any) => (
                   <Fragment key={Math.random()}>
                     <li
-                      className={`${levelone.menutitle ? 'slide__category' : ''} ${levelone.type === 'link' ? 'slide' : ''}
+                      className={`${levelone.menuTitle ? 'slide__category' : ''} ${levelone.type === 'link' ? 'slide' : ''}
                        ${levelone.type === 'sub' ? 'slide has-sub' : ''} ${levelone?.active ? 'open' : ''} ${levelone?.selected ? 'active' : ''}`}>
-                      {levelone.menutitle ?
+                      {levelone.menuTitle ?
                         <span className='category-name'>
-                          {levelone.menutitle}
+                          {levelone.menuTitle}
                         </span>
                         : ""}
                       {levelone.type === "link" ?

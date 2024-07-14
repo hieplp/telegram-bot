@@ -24,6 +24,7 @@ export default function USelect({
 
   const handleChange = (selectedOption: Option) => {
     onChange(selectedOption.value)
+    console.log(`Option selected:`, selectedOption);
   }
 
   return (

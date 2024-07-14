@@ -1,5 +1,6 @@
 import axios, {AxiosError, type AxiosRequestConfig, type AxiosResponse, type InternalAxiosRequestConfig} from 'axios'
 import SuccessCode from "@/shared/constants/SuccessCode";
+import ListResp from "@/shared/types/list-resp.t";
 
 const BASE_URL = 'http://localhost:8080'
 const WEB_URL = 'http://localhost:3000'
@@ -36,6 +37,7 @@ instance.interceptors.request.use(
   }
 )
 
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 const handleSuccess = (response: AxiosResponse): any => {
   const data = response.data
   if (SuccessCode.SUCCESS === data.code) {
@@ -53,6 +55,7 @@ const handleError = (error: AxiosError): any => {
   }
 }
 
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 interface IApiUtil {
   get<T = any>(url: string, config?: AxiosRequestConfig): Promise<T>
 
@@ -63,6 +66,7 @@ interface IApiUtil {
   delete<T = any>(url: string, config?: AxiosRequestConfig): Promise<T>
 }
 
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 const ApiUtil: IApiUtil = {
   get: async <T>(url: string, config?: AxiosRequestConfig): Promise<T> => {
     return instance
@@ -105,6 +109,7 @@ const ApiUtil: IApiUtil = {
   }
 }
 
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 const NonAuthApiUtil: IApiUtil = {
   get: async <T>(url: string, config?: AxiosRequestConfig): Promise<T> => {
     return nonAuthInstance
@@ -145,6 +150,32 @@ const NonAuthApiUtil: IApiUtil = {
       .then(handleSuccess)
       .catch(handleError)
   }
+}
+
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+export const getList = (url: string, params: any): Promise<ListResp> => {
+  return new Promise((resolve, reject) => {
+    ApiUtil.get(url, {
+      params: params
+    })
+      .then((data) => {
+        resolve(data as ListResp)
+      })
+      .catch((error) => {
+        reject(error)
+      })
+  })
+}
+export const create = (url: string, data: any): Promise<any> => {
+  return new Promise((resolve, reject) => {
+    ApiUtil.post(url, data)
+      .then((data) => {
+        resolve(data)
+      })
+      .catch((error) => {
+        reject(error)
+      })
+  })
 }
 
 export {ApiUtil, NonAuthApiUtil}

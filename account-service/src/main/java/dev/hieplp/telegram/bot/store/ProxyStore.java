@@ -11,7 +11,7 @@ public interface ProxyStore {
 
     List<ProxyEntity> saveAll(List<ProxyEntity> entities);
 
-    ProxyEntity get(String proxyId);
+    ProxyEntity findById(String proxyId);
 
     Page<ProxyEntity> get(GetProxiesReq req);
 

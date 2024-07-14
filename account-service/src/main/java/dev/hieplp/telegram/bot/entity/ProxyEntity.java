@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.sql.Timestamp;
+import java.util.List;
 
 @Entity
 @Getter
@@ -43,4 +44,7 @@ public class ProxyEntity extends AbstractAuditEntity {
 
     @Column(name = "expired_at")
     private Timestamp expiredAt;
+
+    @OneToMany(mappedBy = "proxy")
+    private List<ProfileEntity> profiles;
 }

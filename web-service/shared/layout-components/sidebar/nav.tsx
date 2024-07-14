@@ -9,12 +9,14 @@ const NestedmenuIcon = <i className="bx bx-layer side-menu__icon"></i>
 
 const ProxyIcon = <i className="bx bx-network-chart side-menu__icon"></i>
 
+const TruckIcon = <i className="bx bxs-truck side-menu__icon"></i>
+
 const badge = <span
   className="badge !bg-warning/10 !text-warning !py-[0.25rem] !px-[0.45rem] !text-[0.75em] ms-2">12</span>
 
 export const MenuItems: any = [
   {
-    menutitle: "MAIN",
+    menuTitle: "MAIN",
   },
 
   {
@@ -24,11 +26,10 @@ export const MenuItems: any = [
     ]
   },
 
-
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   {
-    menutitle: "Proxy",
+    menuTitle: "Service",
   },
-
   {
     icon: ProxyIcon,
     title: "Proxy",
@@ -41,7 +42,7 @@ export const MenuItems: any = [
         type: "link",
         active: false,
         selected: false,
-        title: "Proxy List"
+        title: "Proxies List"
       },
       {
         path: PathConst.PROXY.CREATE,
@@ -60,8 +61,34 @@ export const MenuItems: any = [
     ]
   },
 
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   {
-    menutitle: "Web app"
+    icon: TruckIcon,
+    title: "Provider",
+    type: "sub",
+    active: false,
+    selected: false,
+    children: [
+      {
+        path: PathConst.PROVIDER.LIST,
+        type: "link",
+        active: false,
+        selected: false,
+        title: "Providers List"
+      },
+      {
+        path: PathConst.PROVIDER.CREATE,
+        type: "link",
+        active: false,
+        selected: false,
+        title: "Create Provider"
+      }
+    ]
+  },
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  {
+    menuTitle: "Web app"
   },
   {
     icon: NestedmenuIcon, title: "Nested Menu", type: "sub", active: false, selected: false, children: [

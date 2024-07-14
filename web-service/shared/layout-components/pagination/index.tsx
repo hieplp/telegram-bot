@@ -81,14 +81,6 @@ export default function Pagination({
     )
   }
 
-  if (totalPages === 1) {
-    return (
-      <div className="float-left">
-        Showing <b>1</b> to <b>{total}</b> of <b>{total}</b> entries
-      </div>
-    )
-  }
-
   return (
     <div className="flex items-center flex-wrap overflow-auto pt-3">
       <div className="">
@@ -116,7 +108,7 @@ export default function Pagination({
             </PaginationItem>
 
             {/* Second */}
-            {(currentPage <= 2 || currentPage > (totalPages - 2)) && (
+            {totalPages >= 2 && (currentPage <= 2 || currentPage > (totalPages - 2)) && (
               <PaginationItem
                 isActive={isActive(2)}
                 onClick={() => setCurrentPage(2)}
