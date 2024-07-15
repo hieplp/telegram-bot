@@ -8,6 +8,10 @@ const PathConst = {
     LIST: '/provider/list',
     CREATE: '/provider/create',
   },
+  SHOP: {
+    LIST: '/shop/list',
+    CREATE: '/shop/create',
+  },
 };
 
 export default PathConst;

@@ -9,34 +9,39 @@ import LoadingButton from "@/shared/layout-components/buttons/loading-button";
 import {useRouter} from "next/router";
 import ProviderType from "@/shared/constants/ProviderType";
 import ProviderService from "@/services/provider.service";
+import ToastUtil from "@/shared/utils/toast.util";
 
 const ProviderCreate = () => {
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
   const [data, setData] = React.useState<ProviderFomData>({
     name: "",
     link: "",
-    type: ProviderType.TAP_HOA_MMO,
+    type: ProviderType.PROXY,
+    description: "",
+    providerId: ""
   });
 
   const [loading, setLoading] = React.useState(false);
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
   const router = useRouter()
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
   const handleCreate = () => {
     setLoading(true);
     ProviderService.create(data)
-      .then((data) => {
+      .then(() => {
+        ToastUtil.success("Provider created successfully");
         // Redirect to provider list
         router.push(PathConst.PROVIDER.LIST)
           .then(() => {
           })
       })
-      .catch((error) => {
-        console.log(error)
-      })
+      .catch((error) => ToastUtil.error(error))
       .finally(() => {
         setLoading(false);
       })
@@ -50,7 +55,7 @@ const ProviderCreate = () => {
       <PageHeader
         currentPage={"Create Provider"}
         activePage={"Providers"}
-        mainPage={"Create Providers"}
+        mainPage={"Create Provider"}
         activePageLink={PathConst.PROVIDER.LIST}
       />
 

@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 
 const Select = dynamic(() => import("react-select"), {ssr: false});
 
-interface Option {
+export interface Option {
   value: string;
   label: string;
 }

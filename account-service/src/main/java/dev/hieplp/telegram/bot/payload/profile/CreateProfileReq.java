@@ -5,7 +5,7 @@ import dev.hieplp.telegram.bot.common.enums.profile.ProfileType;
 
 public record CreateProfileReq(
         String phoneNumber,
-        String providerId,
+        String shopId,
         String proxyId,
         ProfileStatus status,
         ProfileType type

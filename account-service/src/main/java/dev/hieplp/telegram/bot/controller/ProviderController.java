@@ -11,6 +11,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Slf4j
 @RestController
 @RequiredArgsConstructor
@@ -46,6 +48,13 @@ public class ProviderController {
     public CommonResponse<CommonPaginationResponse<CommonProviderRes>> get(GetProvidersReq params) {
         log.debug("Get providers with request: {}", params);
         final var res = service.get(params);
+        return CommonResponse.success(res);
+    }
+
+    @GetMapping("/all")
+    public CommonResponse<List<CommonProviderRes>> getAll() {
+        log.info("Get all providers");
+        final var res = service.findAll();
         return CommonResponse.success(res);
     }
 }

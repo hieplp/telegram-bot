@@ -26,6 +26,9 @@ public class ProviderEntity extends AbstractAuditEntity {
     @Column(name = "name")
     private String name;
 
+    @Column(name = "description", columnDefinition = "TEXT")
+    private String description;
+
     @Column(name = "link", columnDefinition = "TEXT")
     private String link;
 
@@ -39,6 +42,5 @@ public class ProviderEntity extends AbstractAuditEntity {
 
     @OneToMany(mappedBy = "provider")
     @ToString.Exclude
-    private List<ProfileEntity> profiles;
-
+    private List<ShopEntity> shops;
 }

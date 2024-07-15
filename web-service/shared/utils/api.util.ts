@@ -166,6 +166,19 @@ export const getList = (url: string, params: any): Promise<ListResp> => {
       })
   })
 }
+
+export const get = (url: string): Promise<any> => {
+  return new Promise((resolve, reject) => {
+    ApiUtil.get(url)
+      .then((data) => {
+        resolve(data)
+      })
+      .catch((error) => {
+        reject(error)
+      })
+  })
+}
+
 export const create = (url: string, data: any): Promise<any> => {
   return new Promise((resolve, reject) => {
     ApiUtil.post(url, data)

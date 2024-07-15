@@ -6,6 +6,8 @@ import dev.hieplp.telegram.bot.payload.provider.CreateProviderReq;
 import dev.hieplp.telegram.bot.payload.provider.GetProvidersReq;
 import dev.hieplp.telegram.bot.payload.provider.UpdateProviderReq;
 
+import java.util.List;
+
 public interface ProviderService {
     CommonProviderRes create(CreateProviderReq req);
 
@@ -14,4 +16,6 @@ public interface ProviderService {
     CommonProviderRes get(String providerId);
 
     CommonPaginationResponse<CommonProviderRes> get(GetProvidersReq req);
+
+    List<CommonProviderRes> findAll();
 }

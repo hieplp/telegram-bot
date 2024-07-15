@@ -1,5 +1,5 @@
 const ProviderType = {
-  TAP_HOA_MMO: 'TAP_HOA_MMO',
-  ZING_PROXY: 'ZING_PROXY',
+  PROXY: 'PROXY',
+  ALL: 'ALL',
 }
 export default ProviderType

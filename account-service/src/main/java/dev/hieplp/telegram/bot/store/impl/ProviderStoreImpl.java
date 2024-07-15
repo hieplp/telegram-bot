@@ -10,6 +10,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 
 @Slf4j
 @Component
@@ -37,5 +39,11 @@ public class ProviderStoreImpl implements ProviderStore {
     public Page<ProviderEntity> get(GetProvidersReq req) {
         log.info("Get providers with request: {}", req);
         return repository.findAll(req.toPageable());
+    }
+
+    @Override
+    public List<ProviderEntity> findAll() {
+        log.info("Find all providers");
+        return repository.findAll();
     }
 }

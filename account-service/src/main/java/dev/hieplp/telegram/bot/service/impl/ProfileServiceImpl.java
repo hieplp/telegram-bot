@@ -9,8 +9,8 @@ import dev.hieplp.telegram.bot.payload.profile.GetProfilesReq;
 import dev.hieplp.telegram.bot.payload.profile.UpdateProfileReq;
 import dev.hieplp.telegram.bot.service.ProfileService;
 import dev.hieplp.telegram.bot.store.ProfileStore;
-import dev.hieplp.telegram.bot.store.ProviderStore;
 import dev.hieplp.telegram.bot.store.ProxyStore;
+import dev.hieplp.telegram.bot.store.ShopStore;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
@@ -23,7 +23,7 @@ public class ProfileServiceImpl implements ProfileService {
 
     private final ProfileStore profileStore;
     private final ProxyStore proxyStore;
-    private final ProviderStore providerStore;
+    private final ShopStore shopStore;
 
     @Override
     public CommonProfileRes create(CreateProfileReq req) {
@@ -35,15 +35,15 @@ public class ProfileServiceImpl implements ProfileService {
             throw new DuplicateException("Phone number is already in use");
         }
 
-        // Find provider by providerId
-        final var provider = providerStore.findById(req.providerId());
+        // Find shop by shopId
+        final var shop = shopStore.findById(req.shopId());
 
         // Find proxy by proxyId
         final var proxy = proxyStore.findById(req.proxyId());
 
         var entity = new ProfileEntity();
         BeanUtils.copyProperties(req, entity);
-        entity.setProvider(provider);
+        entity.setShop(shop);
         entity.setProxy(proxy);
         entity.setStatus(req.status());
         entity = profileStore.save(entity);

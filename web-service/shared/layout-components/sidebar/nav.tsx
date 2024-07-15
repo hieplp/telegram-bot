@@ -11,6 +11,8 @@ const ProxyIcon = <i className="bx bx-network-chart side-menu__icon"></i>
 
 const TruckIcon = <i className="bx bxs-truck side-menu__icon"></i>
 
+const StoreIcon = <i className="bx bx-store-alt side-menu__icon"></i>
+
 const badge = <span
   className="badge !bg-warning/10 !text-warning !py-[0.25rem] !px-[0.45rem] !text-[0.75em] ms-2">12</span>
 
@@ -82,6 +84,31 @@ export const MenuItems: any = [
         active: false,
         selected: false,
         title: "Create Provider"
+      }
+    ]
+  },
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  {
+    icon: StoreIcon,
+    title: "Shop",
+    type: "sub",
+    active: false,
+    selected: false,
+    children: [
+      {
+        path: PathConst.SHOP.LIST,
+        type: "link",
+        active: false,
+        selected: false,
+        title: "Shops List"
+      },
+      {
+        path: PathConst.SHOP.CREATE,
+        type: "link",
+        active: false,
+        selected: false,
+        title: "Create Shop"
       }
     ]
   },

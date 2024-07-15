@@ -1,6 +1,7 @@
 import ListResp from "@/shared/types/list-resp.t";
-import {create, getList} from "@/shared/utils/api.util";
+import {create, get, getList} from "@/shared/utils/api.util";
 import {ProviderFomData} from "@/pages/provider/create/_components/CreateForm";
+import Provider from "@/shared/types/provider.t";
 
 const ProviderService = {
   create: async (data: ProviderFomData) => {
@@ -13,6 +14,10 @@ const ProviderService = {
   }): Promise<ListResp> => {
     params.pageNo = params.pageNo - 1;
     return getList("/providers", params);
+  },
+
+  getAllProviders: async (): Promise<Provider[]> => {
+    return get("/providers/all");
   }
 }
 

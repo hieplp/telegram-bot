@@ -29,8 +29,8 @@ public class ProfileEntity {
     private ProfileType type;
 
     @ManyToOne
-    @JoinColumn(name = "provider_id")
-    private ProviderEntity provider;
+    @JoinColumn(name = "shop_id")
+    private ShopEntity shop;
 
     @ManyToOne
     @JoinColumn(name = "proxy_id")

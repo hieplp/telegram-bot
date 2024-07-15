@@ -6,6 +6,8 @@ export interface ProviderFomData {
   name: string;
   link: string;
   type: string;
+  description: string;
+  providerId: string;
 }
 
 interface CreateFormProps {
@@ -58,7 +60,19 @@ export default function CreateForm({
       </div>
 
       <div className="col-span-12">
-        <label htmlFor="linkk" className="form-label">Link</label>
+        <label htmlFor="description" className="form-label">Description</label>
+        <textarea
+          name="description"
+          className="form-control"
+          rows={5}
+          value={data.description}
+          onChange={(e) => updateData("description", e.target.value)}
+          disabled={disabled}
+        ></textarea>
+      </div>
+
+      <div className="col-span-12">
+        <label htmlFor="link" className="form-label">Link</label>
         <textarea
           name="link"
           className="form-control"
