@@ -6,6 +6,8 @@ import dev.hieplp.telegram.bot.payload.shop.CreateShopReq;
 import dev.hieplp.telegram.bot.payload.shop.GetShopsReq;
 import dev.hieplp.telegram.bot.payload.shop.UpdateShopReq;
 
+import java.util.List;
+
 public interface ShopService {
     CommonShopRes create(CreateShopReq req);
 
@@ -14,4 +16,6 @@ public interface ShopService {
     CommonShopRes get(String shopId);
 
     CommonPaginationResponse<CommonShopRes> getList(GetShopsReq req);
+
+    List<CommonShopRes> findAll();
 }

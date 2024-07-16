@@ -45,6 +45,10 @@ public class ProxyEntity extends AbstractAuditEntity {
     @Column(name = "expired_at")
     private Timestamp expiredAt;
 
+    @ManyToOne
+    @JoinColumn(name = "shop_id")
+    private ShopEntity shop;
+
     @OneToMany(mappedBy = "proxy")
     private List<ProfileEntity> profiles;
 }

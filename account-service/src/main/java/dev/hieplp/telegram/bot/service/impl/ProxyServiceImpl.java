@@ -3,6 +3,7 @@ package dev.hieplp.telegram.bot.service.impl;
 import dev.hieplp.telegram.bot.common.enums.proxy.ProxyStatus;
 import dev.hieplp.telegram.bot.common.validator.ProxyValidator;
 import dev.hieplp.telegram.bot.entity.ProxyEntity;
+import dev.hieplp.telegram.bot.entity.ShopEntity;
 import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
 import dev.hieplp.telegram.bot.payload.proxy.CommonProxyRes;
 import dev.hieplp.telegram.bot.payload.proxy.CreateProxyReq;
@@ -10,6 +11,7 @@ import dev.hieplp.telegram.bot.payload.proxy.GetProxiesReq;
 import dev.hieplp.telegram.bot.payload.proxy.UpdateProxyReq;
 import dev.hieplp.telegram.bot.service.ProxyService;
 import dev.hieplp.telegram.bot.store.ProxyStore;
+import dev.hieplp.telegram.bot.store.ShopStore;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
@@ -17,6 +19,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
 import java.util.List;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -24,6 +28,7 @@ import java.util.List;
 public class ProxyServiceImpl implements ProxyService {
 
     private final ProxyStore proxyStore;
+    private final ShopStore shopStore;
 
     @Override
     public CommonProxyRes create(CreateProxyReq req) {
@@ -35,6 +40,10 @@ public class ProxyServiceImpl implements ProxyService {
         var entity = new ProxyEntity();
         BeanUtils.copyProperties(req, entity);
         entity.setStatus(ProxyStatus.ACTIVE);
+
+        final var shop = shopStore.findById(req.shopId());
+        entity.setShop(shop);
+
         entity = proxyStore.save(entity);
         log.debug("Proxy created: {}", entity);
 
@@ -45,6 +54,13 @@ public class ProxyServiceImpl implements ProxyService {
     public List<CommonProxyRes> create(List<CreateProxyReq> reqs) {
         log.info("Create proxies with request: {}", reqs);
 
+        // Get all shop ids
+        var shopIds = reqs.stream()
+                .map(CreateProxyReq::shopId)
+                .toList();
+        var shopMap = shopStore.findAllById(shopIds).stream()
+                .collect(Collectors.toMap(ShopEntity::getShopId, Function.identity()));
+
         var entities = reqs.stream()
                 .map(req -> {
 
@@ -54,6 +70,10 @@ public class ProxyServiceImpl implements ProxyService {
                     var entity = new ProxyEntity();
                     BeanUtils.copyProperties(req, entity);
                     entity.setStatus(ProxyStatus.ACTIVE);
+
+                    if (shopMap.containsKey(req.shopId())) {
+                        entity.setShop(shopMap.get(req.shopId()));
+                    }
 
                     return entity;
                 })
@@ -109,10 +129,16 @@ public class ProxyServiceImpl implements ProxyService {
             isUpdated = true;
         }
 
+        if (!ObjectUtils.nullSafeEquals(req.shopId(), entity.getShop().getShopId())) {
+            log.debug("Update shopId: {}", req.shopId());
+            final var shop = shopStore.findById(req.shopId());
+            entity.setShop(shop);
+            isUpdated = true;
+        }
+
         if (isUpdated) {
             entity = proxyStore.save(entity);
             log.debug("Proxy updated: {}", entity);
-            return new CommonProxyRes(entity);
         }
 
         return new CommonProxyRes(entity);

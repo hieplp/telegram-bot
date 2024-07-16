@@ -16,6 +16,8 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
+import java.util.List;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -29,7 +31,7 @@ public class ShopServiceImpl implements ShopService {
         log.info("Create shop with request: {}", req);
 
         // Create shop entity
-        final var entity = new ShopEntity();
+        var entity = new ShopEntity();
         BeanUtils.copyProperties(req, entity);
         entity.setStatus(ShopStatus.ACTIVE);
 
@@ -38,7 +40,8 @@ public class ShopServiceImpl implements ShopService {
         entity.setProvider(provider);
 
         // Save shop entity
-        shopStore.save(entity);
+        entity = shopStore.save(entity);
+        log.debug("Shop created: {}", entity);
 
         return new CommonShopRes(entity);
     }
@@ -79,6 +82,7 @@ public class ShopServiceImpl implements ShopService {
 
         if (isUpdated) {
             shopStore.save(entity);
+            log.debug("Shop updated: {}", entity);
         }
 
         return new CommonShopRes(entity);
@@ -96,5 +100,12 @@ public class ShopServiceImpl implements ShopService {
         log.info("Get list of shops with request: {}", req);
         final var page = shopStore.getList(req);
         return new CommonPaginationResponse<>(page, CommonShopRes.from(page.getContent()));
+    }
+
+    @Override
+    public List<CommonShopRes> findAll() {
+        log.info("Find all shops");
+        final var entities = shopStore.findAll();
+        return CommonShopRes.from(entities);
     }
 }

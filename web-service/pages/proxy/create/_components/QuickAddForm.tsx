@@ -25,7 +25,7 @@ export default function QuickAddForm({
       host,
       port: Number(port),
       username,
-      password
+      password,
     })
   }
   return (

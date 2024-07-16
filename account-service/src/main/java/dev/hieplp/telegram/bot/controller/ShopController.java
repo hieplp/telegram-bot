@@ -11,6 +11,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Slf4j
 @RestController
 @RequiredArgsConstructor
@@ -46,6 +48,13 @@ public class ShopController {
     public CommonResponse<CommonPaginationResponse<CommonShopRes>> getList(GetShopsReq req) {
         log.debug("Get list of shops with request: {}", req);
         final var res = service.getList(req);
+        return CommonResponse.success(res);
+    }
+
+    @GetMapping("/all")
+    public CommonResponse<List<CommonShopRes>> findAll() {
+        log.debug("Get all shops");
+        final var res = service.findAll();
         return CommonResponse.success(res);
     }
 }

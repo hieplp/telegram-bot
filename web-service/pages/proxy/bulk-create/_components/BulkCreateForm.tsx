@@ -1,14 +1,17 @@
 import Accordion from "@/shared/layout-components/accordions/accordion";
 import CreateForm, {ProxyFomData} from "@/pages/proxy/create/_components/CreateForm";
+import {Option} from "@/shared/layout-components/input/u-select";
 
 interface BulkCreateFormProps {
   proxies: ProxyFomData[];
   disabled?: boolean;
+  shopOptions: Option[];
 }
 
 export default function BulkCreateForm({
                                          proxies,
-                                         disabled
+                                         disabled,
+                                         shopOptions
                                        }: BulkCreateFormProps) {
   return (
     <div className="hs-accordion-group">
@@ -22,6 +25,7 @@ export default function BulkCreateForm({
             setData={() => {
             }}
             disabled={disabled}
+            shopOptions={shopOptions}
           />
         </Accordion>
       ))}

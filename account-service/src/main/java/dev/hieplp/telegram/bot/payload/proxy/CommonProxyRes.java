@@ -3,6 +3,7 @@ package dev.hieplp.telegram.bot.payload.proxy;
 import dev.hieplp.telegram.bot.common.enums.proxy.ProxyStatus;
 import dev.hieplp.telegram.bot.common.enums.proxy.ProxyType;
 import dev.hieplp.telegram.bot.entity.ProxyEntity;
+import dev.hieplp.telegram.bot.payload.shop.CommonShopRes;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -10,6 +11,7 @@ import org.springframework.beans.BeanUtils;
 
 import java.sql.Timestamp;
 import java.util.List;
+import java.util.Objects;
 
 @Data
 @NoArgsConstructor
@@ -25,9 +27,11 @@ public class CommonProxyRes {
     private Timestamp expiredAt;
     private Timestamp createdAt;
     private int profileCount;
+    private CommonShopRes shop;
 
     public CommonProxyRes(ProxyEntity entity) {
         BeanUtils.copyProperties(entity, this);
+        this.shop = Objects.nonNull(entity.getShop()) ? new CommonShopRes(entity.getShop()) : null;
     }
 
     public static List<CommonProxyRes> from(List<ProxyEntity> entities) {

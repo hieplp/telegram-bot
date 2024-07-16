@@ -2,7 +2,7 @@ import LayoutConst from "@/shared/constants/LayoutConst";
 import Seo from "@/shared/layout-components/seo/seo";
 import PageHeader from "@/shared/layout-components/page-header/pageHeader";
 import PathConst from "@/shared/constants/PathConst";
-import React, {Fragment} from "react";
+import React, {Fragment, useEffect} from "react";
 import {FullWidthLayout} from "@/shared/layout-components/layout/full-width-layout";
 import QuickAddForm from "@/pages/proxy/bulk-create/_components/QuickAddForm";
 import LoadingButton from "@/shared/layout-components/buttons/loading-button";
@@ -11,6 +11,8 @@ import BulkCreateForm from "@/pages/proxy/bulk-create/_components/BulkCreateForm
 import ProxyService from "@/services/proxy.service";
 import {useRouter} from "next/router";
 import {toast} from "react-toastify";
+import {Option} from "@/shared/layout-components/input/u-select";
+import ShopService from "@/services/shop.service";
 
 const BulkCreate = () => {
 
@@ -20,9 +22,20 @@ const BulkCreate = () => {
 
   const [loading, setLoading] = React.useState(false)
 
+  const [shopOptions, setShopOptions] = React.useState<Option[]>([])
+
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
   const router = useRouter()
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  useEffect(() => {
+    ShopService.getAllShops()
+      .then((data) => {
+        setShopOptions(ShopService.toOptions(data))
+      })
+  }, [])
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -57,6 +70,7 @@ const BulkCreate = () => {
       <QuickAddForm
         setProxies={setProxies}
         disabled={loading}
+        shopOptions={shopOptions}
       />
 
       <FullWidthLayout>
@@ -70,6 +84,7 @@ const BulkCreate = () => {
           <BulkCreateForm
             proxies={proxies}
             disabled={loading}
+            shopOptions={shopOptions}
           />
         </div>
 

@@ -9,6 +9,7 @@ public record UpdateProxyReq(
         String username,
         String password,
         ProxyType type,
-        ProxyStatus status
+        ProxyStatus status,
+        String shopId
 ) {
 }

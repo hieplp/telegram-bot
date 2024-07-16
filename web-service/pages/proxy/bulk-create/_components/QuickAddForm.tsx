@@ -2,20 +2,25 @@ import React from "react";
 import {FullWidthLayout} from "@/shared/layout-components/layout/full-width-layout";
 import {ProxyFomData} from "@/pages/proxy/create/_components/CreateForm";
 import ProxyType from "@/shared/constants/ProxyType";
+import USelect, {Option} from "@/shared/layout-components/input/u-select";
 
 interface QuickAddFormProps {
   setProxies: (proxies: ProxyFomData[]) => void;
   disabled?: boolean;
+  shopOptions: Option[];
 }
 
 export default function QuickAddForm({
                                        setProxies,
-                                       disabled
+                                       disabled,
+                                       shopOptions
                                      }: QuickAddFormProps) {
 
   const [data, setData] = React.useState("")
 
   const [format, setFormat] = React.useState("host:port:username:password")
+
+  const [shopId, setShopId] = React.useState("")
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -33,7 +38,8 @@ export default function QuickAddForm({
         password,
         createdAt: new Date(),
         expiredAt: new Date(),
-        type: ProxyType.HTTP
+        type: ProxyType.HTTP,
+        shopId: shopId
       })
     })
 
@@ -49,23 +55,32 @@ export default function QuickAddForm({
       </div>
 
       <div className="box-body">
-
-        <div className="md:col-span-6 col-span-12">
-          <label htmlFor="quickAddFormat" className="form-label">
-            Format
-          </label>
-          <input
-            name="quickAddFormat"
-            type="text"
-            className="form-control"
-            placeholder="host:port:username:password"
-            value={format}
-            onChange={(e) => setFormat(e.target.value)}
-            disabled={disabled}
-          />
-        </div>
-
         <div className="grid grid-cols-12 sm:gap-3 mb-4">
+
+          <div className="col-span-12">
+            <USelect
+              label="Shop"
+              options={shopOptions}
+              onChange={(value) => setShopId(value)}
+              disabled={disabled}
+            />
+          </div>
+
+          <div className="col-span-12">
+            <label htmlFor="quickAddFormat" className="form-label">
+              Format
+            </label>
+            <input
+              name="quickAddFormat"
+              type="text"
+              className="form-control"
+              placeholder="host:port:username:password"
+              value={format}
+              onChange={(e) => setFormat(e.target.value)}
+              disabled={disabled}
+            />
+          </div>
+
           <div className="col-span-12">
             <label htmlFor="text-area" className="form-label">Proxies</label>
             <textarea
@@ -76,6 +91,8 @@ export default function QuickAddForm({
               disabled={disabled}
             ></textarea>
           </div>
+
+
         </div>
       </div>
     </FullWidthLayout>

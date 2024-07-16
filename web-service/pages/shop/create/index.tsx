@@ -1,5 +1,5 @@
 import LayoutConst from "@/shared/constants/LayoutConst";
-import React, {Fragment, useMemo} from "react";
+import React, {Fragment, useEffect} from "react";
 import Seo from "@/shared/layout-components/seo/seo";
 import PageHeader from "@/shared/layout-components/page-header/pageHeader";
 import PathConst from "@/shared/constants/PathConst";
@@ -24,25 +24,19 @@ const ShopCreate = () => {
 
   const [loading, setLoading] = React.useState(false);
 
+  const [providersOptions, setProvidersOptions] = React.useState<Option[]>([]);
+
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
   const router = useRouter()
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-  const providersOptions = useMemo(() => {
-    const options = [] as Option[];
+  useEffect(() => {
     ProviderService.getAllProviders()
       .then((data) => {
-        data.forEach((provider) => {
-          options.push({
-            value: provider.providerId,
-            label: provider.name
-          });
-        })
+        setProvidersOptions(ProviderService.toOptions(data))
       })
-      .catch((error) => ToastUtil.error(error));
-    return options;
   }, [])
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

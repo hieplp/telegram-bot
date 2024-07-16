@@ -37,6 +37,10 @@ public class ShopEntity extends AbstractAuditEntity {
     @ToString.Exclude
     private List<ProfileEntity> profiles;
 
+    @OneToMany(mappedBy = "shop")
+    @ToString.Exclude
+    private List<ProxyEntity> proxies;
+
     @ManyToOne
     @JoinColumn(name = "provider_id")
     private ProviderEntity provider;

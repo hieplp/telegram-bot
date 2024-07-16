@@ -1,3 +1,5 @@
+import Shop from "@/shared/types/shop.t";
+
 export default interface Proxy {
   proxyId: string,
   host: string,
@@ -9,5 +11,6 @@ export default interface Proxy {
   createdAt: Date,
   updatedAt?: Date,
   expiredAt?: Date,
-  profileCount: number
+  profileCount: number,
+  shop?: Shop
 }

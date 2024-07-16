@@ -1,7 +1,7 @@
 import React, {useMemo} from "react";
 import PasswordInput from "@/shared/layout-components/input/password-input";
 import UDatePicker from "@/shared/layout-components/input/u-date-picker";
-import USelect from "@/shared/layout-components/input/u-select";
+import USelect, {Option} from "@/shared/layout-components/input/u-select";
 import ProxyType from "@/shared/constants/ProxyType";
 
 
@@ -13,18 +13,21 @@ export interface ProxyFomData {
   type?: string
   createdAt?: Date
   expiredAt?: Date
+  shopId?: string
 }
 
 interface CreateFormProps {
   data: ProxyFomData,
   setData: (form: any) => void,
   disabled?: boolean,
+  shopOptions: Option[]
 }
 
 export default function CreateForm({
                                      data,
                                      setData,
-                                     disabled
+                                     disabled,
+                                     shopOptions
                                    }: CreateFormProps) {
 
   const updateData = (key: string, value: any) => {
@@ -117,6 +120,15 @@ export default function CreateForm({
           label="Type"
           options={typeOptions}
           onChange={(value) => updateData("type", value)}
+          disabled={disabled}
+        />
+      </div>
+
+      <div className="md:col-span-6 col-span-12">
+        <USelect
+          label="Shop"
+          options={shopOptions}
+          onChange={(value) => updateData("shopId", value)}
           disabled={disabled}
         />
       </div>

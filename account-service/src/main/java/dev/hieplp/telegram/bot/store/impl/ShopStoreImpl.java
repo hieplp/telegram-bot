@@ -10,6 +10,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -37,5 +39,17 @@ public class ShopStoreImpl implements ShopStore {
     public Page<ShopEntity> getList(GetShopsReq req) {
         log.info("Get list of shop entities with request: {}", req);
         return repository.findAll(req.toPageable());
+    }
+
+    @Override
+    public List<ShopEntity> findAll() {
+        log.info("Get all shop entities");
+        return repository.findAll();
+    }
+
+    @Override
+    public List<ShopEntity> findAllById(List<String> ids) {
+        log.info("Get all shop entities by ids: {}", ids);
+        return repository.findAllById(ids);
     }
 }

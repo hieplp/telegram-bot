@@ -4,6 +4,7 @@ import Proxy from "@/shared/types/proxy.t";
 import ProxyStatus from "@/shared/constants/ProxyStatus";
 import DateUtil from "@/shared/utils/date.util";
 import ProxyType from "@/shared/constants/ProxyType";
+import Shop from "@/shared/types/shop.t";
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 const ActionGroup = ({proxyId}: { proxyId: string }) => {
@@ -106,6 +107,24 @@ const TypeColumn = ({type}: { type: string }) => {
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+interface ShopColumnProps {
+  shop?: Shop
+}
+
+const ShopColumn = ({shop}: ShopColumnProps) => {
+  if (!shop) {
+    return <span className="text-danger">No Shop</span>
+  }
+  return (
+    <Link aria-label="anchor" href="#!" className="text-primary">
+      {shop.name}
+    </Link>
+  )
+}
+
+
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 interface ProxyTableProps {
   proxies: Proxy[],
   currentPage: number,
@@ -135,9 +154,9 @@ export default function ProxyTable({
           <th scope="col" className="text-center">#</th>
           <th scope="col" className="text-center">Host</th>
           <th scope="col" className="text-center">Port</th>
-          <th scope="col" className="text-center">Username</th>
           <th scope="col" className="text-center">Type</th>
           <th scope="col" className="text-center">Status</th>
+          <th scope="col" className="text-center">Shop</th>
           <th scope="col" className="text-center">Created Date</th>
           <th scope="col" className="text-center">Expires on</th>
           <th scope="col" className="text-center">Profiles</th>
@@ -166,12 +185,14 @@ export default function ProxyTable({
             <td className="">{index + 1 + ((currentPage - 1) * 10)}</td>
             <td className="">{proxy.host}</td>
             <td className="">{proxy.port}</td>
-            <td className="">{proxy.username}</td>
             <td className="">
               <TypeColumn type={proxy.type}/>
             </td>
             <td className="">
               <StatusColumn status={proxy.status}/>
+            </td>
+            <td>
+              <ShopColumn shop={proxy.shop}/>
             </td>
             <td className="">{DateUtil.toFormattedString(proxy.createdAt)}</td>
             <td className="">

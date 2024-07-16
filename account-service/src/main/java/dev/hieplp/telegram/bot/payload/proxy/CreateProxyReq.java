@@ -10,7 +10,8 @@ public record CreateProxyReq(
         String username,
         String password,
         ProxyType type,
-        Timestamp expiredAt
+        Timestamp expiredAt,
+        String shopId
 ) {
 
 }

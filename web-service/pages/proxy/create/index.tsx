@@ -1,5 +1,5 @@
 import Seo from "@/shared/layout-components/seo/seo";
-import React, {Fragment} from "react";
+import React, {Fragment, useEffect} from "react";
 import PageHeader from "@/shared/layout-components/page-header/pageHeader";
 import LayoutConst from "@/shared/constants/LayoutConst";
 import {FullWidthLayout} from "@/shared/layout-components/layout/full-width-layout";
@@ -11,6 +11,8 @@ import ProxyType from "@/shared/constants/ProxyType";
 import ProxyService from "@/services/proxy.service";
 import {useRouter} from "next/router";
 import ToastUtil from "@/shared/utils/toast.util";
+import ShopService from "@/services/shop.service";
+import {Option} from "@/shared/layout-components/input/u-select";
 
 const ProxyCreate = () => {
 
@@ -23,14 +25,26 @@ const ProxyCreate = () => {
     password: "",
     type: ProxyType.HTTP,
     createdAt: new Date(),
-    expiredAt: new Date()
+    expiredAt: new Date(),
+    shopId: ""
   })
+
+  const [shopOptions, setShopOptions] = React.useState<Option[]>([])
 
   const [loading, setLoading] = React.useState(false)
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
   const router = useRouter()
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  useEffect(() => {
+    ShopService.getAllShops()
+      .then((data) => {
+        setShopOptions(ShopService.toOptions(data))
+      })
+  }, [])
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -84,6 +98,7 @@ const ProxyCreate = () => {
             data={data}
             setData={setData}
             disabled={loading}
+            shopOptions={shopOptions}
           />
         </div>
 
