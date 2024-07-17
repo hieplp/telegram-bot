@@ -15,7 +15,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "proxy")
+@Table(name = "tb_proxy")
 public class ProxyEntity extends AbstractAuditEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
