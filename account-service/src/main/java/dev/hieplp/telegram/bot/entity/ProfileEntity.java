@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.entity;
 
+import dev.hieplp.telegram.bot.common.audit.AbstractAuditEntity;
 import dev.hieplp.telegram.bot.common.enums.profile.ProfileStatus;
 import dev.hieplp.telegram.bot.common.enums.profile.ProfileType;
 import jakarta.persistence.*;
@@ -11,8 +12,8 @@ import lombok.*;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "profile")
-public class ProfileEntity {
+@Table(name = "tb_profile")
+public class ProfileEntity extends AbstractAuditEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -35,5 +36,9 @@ public class ProfileEntity {
     @ManyToOne
     @JoinColumn(name = "proxy_id")
     private ProxyEntity proxy;
+
+    @ManyToOne
+    @JoinColumn(name = "group_id")
+    private GroupEntity group;
 
 }

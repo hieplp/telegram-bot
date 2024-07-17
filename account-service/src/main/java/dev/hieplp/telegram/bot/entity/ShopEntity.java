@@ -13,7 +13,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "shop")
+@Table(name = "tb_shop")
 public class ShopEntity extends AbstractAuditEntity {
 
     @Id

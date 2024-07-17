@@ -14,7 +14,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "provider")
+@Table(name = "tb_provider")
 @ToString(callSuper = true)
 public class ProviderEntity extends AbstractAuditEntity {
 

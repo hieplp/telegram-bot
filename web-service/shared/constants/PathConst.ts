@@ -12,6 +12,16 @@ const PathConst = {
     LIST: '/shop/list',
     CREATE: '/shop/create',
   },
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  PROFILE: {
+    LIST: '/profile/list',
+    CREATE: '/profile/create',
+    BULK_CREATE: '/profile/bulk-create',
+  },
+  PROFILE_GROUP: {
+    LIST: '/profile-group/list',
+    CREATE: '/profile-group/create',
+  },
 };
 
 export default PathConst;

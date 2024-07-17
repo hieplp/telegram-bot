@@ -13,6 +13,10 @@ const TruckIcon = <i className="bx bxs-truck side-menu__icon"></i>
 
 const StoreIcon = <i className="bx bx-store-alt side-menu__icon"></i>
 
+const GroupIcon = <i className="bx bx-group side-menu__icon"></i>
+
+const UserIcon = <i className="bx bx-user side-menu__icon"></i>
+
 const badge = <span
   className="badge !bg-warning/10 !text-warning !py-[0.25rem] !px-[0.45rem] !text-[0.75em] ms-2">12</span>
 
@@ -22,9 +26,57 @@ export const MenuItems: any = [
   },
 
   {
-    icon: DashboardIcon, badgetxt: badge, title: 'Dashboards', type: "sub", active: false, children: [
-      {path: "/components/dashboards/crm", type: "link", active: false, selected: false, title: "CRM"},
+    icon: DashboardIcon, badgetxt: badge, title: 'Dashboards', type: "sub", active: false, children: []
+  },
 
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  {
+    menuTitle: "Profile",
+  },
+  {
+    icon: UserIcon,
+    title: "Profile",
+    type: "sub",
+    active: false,
+    selected: false,
+    children: [
+      {
+        path: PathConst.PROFILE.LIST,
+        type: "link",
+        active: false,
+        selected: false,
+        title: "Profiles List"
+      },
+      {
+        path: PathConst.PROFILE.CREATE,
+        type: "link",
+        active: false,
+        selected: false,
+        title: "Create Profile"
+      }
+    ]
+  },
+  {
+    icon: GroupIcon,
+    title: "Group",
+    type: "sub",
+    active: false,
+    selected: false,
+    children: [
+      {
+        path: PathConst.PROFILE_GROUP.LIST,
+        type: "link",
+        active: false,
+        selected: false,
+        title: "Groups List"
+      },
+      {
+        path: PathConst.PROFILE_GROUP.CREATE,
+        type: "link",
+        active: false,
+        selected: false,
+        title: "Create Proxy"
+      }
     ]
   },
 
