@@ -2,7 +2,7 @@ import LayoutConst from "@/shared/constants/LayoutConst";
 import Seo from "@/shared/layout-components/seo/seo";
 import PageHeader from "@/shared/layout-components/page-header/pageHeader";
 import PathConst from "@/shared/constants/PathConst";
-import React, {Fragment} from "react";
+import React, {Fragment, useState} from "react";
 import {FullWidthLayout} from "@/shared/layout-components/layout/full-width-layout";
 import CreateForm, {ProviderFomData} from "@/pages/provider/create/_components/CreateForm";
 import LoadingButton from "@/shared/layout-components/buttons/loading-button";
@@ -15,7 +15,7 @@ const ProviderCreate = () => {
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-  const [data, setData] = React.useState<ProviderFomData>({
+  const [data, setData] = useState<ProviderFomData>({
     name: "",
     link: "",
     type: ProviderType.PROXY,
@@ -23,7 +23,7 @@ const ProviderCreate = () => {
     providerId: ""
   });
 
-  const [loading, setLoading] = React.useState(false);
+  const [loading, setLoading] = useState(false);
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

@@ -75,7 +75,7 @@ export const MenuItems: any = [
         type: "link",
         active: false,
         selected: false,
-        title: "Create Proxy"
+        title: "Create Group"
       }
     ]
   },
