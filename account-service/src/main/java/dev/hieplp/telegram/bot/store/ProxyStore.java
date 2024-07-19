@@ -16,4 +16,6 @@ public interface ProxyStore {
     Page<ProxyEntity> get(GetProxiesReq req);
 
     List<ProxyEntity> findAllByHostAndPortAndType(List<String> proxies);
+
+    List<ProxyEntity> findAll();
 }

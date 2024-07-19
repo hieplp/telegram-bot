@@ -3,12 +3,17 @@ package dev.hieplp.telegram.bot.payload.profile;
 import dev.hieplp.telegram.bot.common.enums.profile.ProfileStatus;
 import dev.hieplp.telegram.bot.common.enums.profile.ProfileType;
 import dev.hieplp.telegram.bot.entity.ProfileEntity;
+import dev.hieplp.telegram.bot.payload.group.CommonGroupRes;
 import dev.hieplp.telegram.bot.payload.proxy.CommonProxyRes;
 import dev.hieplp.telegram.bot.payload.shop.CommonShopRes;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.beans.BeanUtils;
+
+import java.sql.Timestamp;
+import java.util.List;
+import java.util.Objects;
 
 @Data
 @NoArgsConstructor
@@ -20,10 +25,17 @@ public class CommonProfileRes {
     private ProfileType type;
     private CommonProxyRes proxy;
     private CommonShopRes shop;
+    private CommonGroupRes group;
+    private Timestamp createdAt;
 
     public CommonProfileRes(ProfileEntity entity) {
         BeanUtils.copyProperties(entity, this);
-        this.proxy = new CommonProxyRes(entity.getProxy());
-        this.shop = new CommonShopRes(entity.getShop());
+        this.proxy = Objects.nonNull(entity.getProxy()) ? new CommonProxyRes(entity.getProxy()) : null;
+        this.shop = Objects.nonNull(entity.getShop()) ? new CommonShopRes(entity.getShop()) : null;
+        this.group = Objects.nonNull(entity.getGroup()) ? new CommonGroupRes(entity.getGroup()) : null;
+    }
+
+    public static List<CommonProfileRes> from(List<ProfileEntity> entities) {
+        return entities.stream().map(CommonProfileRes::new).toList();
     }
 }

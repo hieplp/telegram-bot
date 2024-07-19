@@ -35,9 +35,7 @@ const ShopList = () => {
         setShops(data.list)
         setTotalShops(data.total)
       })
-      .catch((error) => {
-        ToastUtil.error("Failed to fetch shops")
-      })
+      .catch((error) => ToastUtil.error(error))
       .finally(() => {
         setLoading(false);
       })
@@ -93,7 +91,6 @@ const ShopList = () => {
           />
         </div>
       </FullWidthLayout>
-
     </Fragment>
   )
 }

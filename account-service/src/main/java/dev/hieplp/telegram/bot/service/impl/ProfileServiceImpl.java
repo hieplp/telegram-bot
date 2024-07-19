@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.service.impl;
 
+import dev.hieplp.telegram.bot.common.enums.profile.ProfileStatus;
 import dev.hieplp.telegram.bot.common.exception.DuplicateException;
 import dev.hieplp.telegram.bot.entity.ProfileEntity;
 import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
@@ -8,6 +9,7 @@ import dev.hieplp.telegram.bot.payload.profile.CreateProfileReq;
 import dev.hieplp.telegram.bot.payload.profile.GetProfilesReq;
 import dev.hieplp.telegram.bot.payload.profile.UpdateProfileReq;
 import dev.hieplp.telegram.bot.service.ProfileService;
+import dev.hieplp.telegram.bot.store.GroupStore;
 import dev.hieplp.telegram.bot.store.ProfileStore;
 import dev.hieplp.telegram.bot.store.ProxyStore;
 import dev.hieplp.telegram.bot.store.ShopStore;
@@ -15,6 +17,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
+
+import java.util.List;
 
 @Slf4j
 @Service
@@ -22,6 +27,7 @@ import org.springframework.stereotype.Service;
 public class ProfileServiceImpl implements ProfileService {
 
     private final ProfileStore profileStore;
+    private final GroupStore groupStore;
     private final ProxyStore proxyStore;
     private final ShopStore shopStore;
 
@@ -35,34 +41,103 @@ public class ProfileServiceImpl implements ProfileService {
             throw new DuplicateException("Phone number is already in use");
         }
 
-        // Find shop by shopId
-        final var shop = shopStore.findById(req.shopId());
-
-        // Find proxy by proxyId
-        final var proxy = proxyStore.findById(req.proxyId());
-
         var entity = new ProfileEntity();
         BeanUtils.copyProperties(req, entity);
-        entity.setShop(shop);
-        entity.setProxy(proxy);
-        entity.setStatus(req.status());
+
+        if (!ObjectUtils.isEmpty(req.groupId())) {
+            final var group = groupStore.findById(req.groupId());
+            entity.setGroup(group);
+        }
+
+        if (!ObjectUtils.isEmpty(req.shopId())) {
+            final var shop = shopStore.findById(req.shopId());
+            entity.setShop(shop);
+        }
+
+        if (!ObjectUtils.isEmpty(req.proxyId())) {
+            final var proxy = proxyStore.findById(req.proxyId());
+            entity.setProxy(proxy);
+        }
+
+        entity.setStatus(ProfileStatus.ACTIVE);
         entity = profileStore.save(entity);
+        log.debug("Profile created: {}", entity);
 
         return new CommonProfileRes(entity);
     }
 
     @Override
     public CommonProfileRes update(String profileId, UpdateProfileReq req) {
-        return null;
+        log.info("Update profile: {}", req);
+
+        var profile = profileStore.findById(profileId);
+
+        var isUpdated = false;
+
+        if (!ObjectUtils.nullSafeEquals(req.phoneNumber(), profile.getPhoneNumber())) {
+            profile.setPhoneNumber(req.phoneNumber());
+            isUpdated = true;
+        }
+
+        if (!ObjectUtils.nullSafeEquals(req.description(), profile.getDescription())) {
+            profile.setDescription(req.description());
+            isUpdated = true;
+        }
+
+        if (!ObjectUtils.nullSafeEquals(req.proxyId(), profile.getProxy().getProxyId())) {
+            final var proxy = proxyStore.findById(req.proxyId());
+            profile.setProxy(proxy);
+            isUpdated = true;
+        }
+
+        if (!ObjectUtils.nullSafeEquals(req.groupId(), profile.getGroup().getGroupId())) {
+            final var group = groupStore.findById(req.groupId());
+            profile.setGroup(group);
+            isUpdated = true;
+        }
+
+        if (!ObjectUtils.nullSafeEquals(req.shopId(), profile.getShop().getShopId())) {
+            final var shop = shopStore.findById(req.shopId());
+            profile.setShop(shop);
+            isUpdated = true;
+        }
+
+        if (!ObjectUtils.nullSafeEquals(req.status(), profile.getStatus())) {
+            profile.setStatus(req.status());
+            isUpdated = true;
+        }
+
+        if (!ObjectUtils.nullSafeEquals(req.type(), profile.getType())) {
+            profile.setType(req.type());
+            isUpdated = true;
+        }
+
+        if (isUpdated) {
+            profile = profileStore.save(profile);
+            log.debug("Profile updated: {}", profile);
+        }
+
+        return new CommonProfileRes(profile);
     }
 
     @Override
     public CommonProfileRes get(String profileId) {
-        return null;
+        log.info("Get profile: {}", profileId);
+        final var entity = profileStore.findById(profileId);
+        return new CommonProfileRes(entity);
     }
 
     @Override
-    public CommonPaginationResponse<CommonProfileRes> get(GetProfilesReq req) {
-        return null;
+    public CommonPaginationResponse<CommonProfileRes> findAll(GetProfilesReq req) {
+        log.info("Get profiles: {}", req);
+        final var page = profileStore.findAll(req);
+        return new CommonPaginationResponse<>(page, CommonProfileRes.from(page.getContent()));
+    }
+
+    @Override
+    public List<CommonProfileRes> findAll() {
+        log.info("Find all profiles");
+        final var entities = profileStore.findAll();
+        return CommonProfileRes.from(entities);
     }
 }

@@ -20,4 +20,6 @@ public interface ProxyService {
     CommonPaginationResponse<CommonProxyRes> getList(GetProxiesReq req);
 
     List<CommonProxyRes> exists(List<CommonProxyRes> proxies);
+
+    List<CommonProxyRes> getAll();
 }

@@ -2,11 +2,15 @@ package dev.hieplp.telegram.bot.store.impl;
 
 import dev.hieplp.telegram.bot.common.exception.NotFoundException;
 import dev.hieplp.telegram.bot.entity.ProfileEntity;
+import dev.hieplp.telegram.bot.payload.profile.GetProfilesReq;
 import dev.hieplp.telegram.bot.repository.ProfileRepository;
 import dev.hieplp.telegram.bot.store.ProfileStore;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
+
+import java.util.List;
 
 @Slf4j
 @Component
@@ -34,5 +38,17 @@ public class ProfileStoreImpl implements ProfileStore {
     public boolean existsByPhoneNumber(String phoneNumber) {
         log.info("Check exists by phone number: {}", phoneNumber);
         return repository.existsByPhoneNumber(phoneNumber);
+    }
+
+    @Override
+    public Page<ProfileEntity> findAll(GetProfilesReq req) {
+        log.info("Find all with request: {}", req);
+        return repository.findAll(req.toPageable());
+    }
+
+    @Override
+    public List<ProfileEntity> findAll() {
+        log.info("Find all");
+        return repository.findAll();
     }
 }

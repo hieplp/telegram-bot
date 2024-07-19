@@ -1,0 +1,42 @@
+import {create, get, getList} from "@/shared/utils/api.util";
+import {ProfileFormData} from "@/pages/profile/create/CreateForm";
+import ListResp from "@/shared/types/list-resp.t";
+import Profile from "@/shared/types/profile.t";
+import {Option} from "@/shared/layout-components/input/u-select";
+
+const ProfileService = {
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  create: async (data: ProfileFormData) => {
+    return create("/profiles", data);
+  },
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  bulkCreate: async (data: ProfileFormData[]) => {
+    return create("/profiles/bulk", data);
+  },
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  getProfiles: async (params: {
+    pageNo: number,
+    pageSize: number
+  }): Promise<ListResp> => {
+    params.pageNo = params.pageNo - 1;
+    return getList("/profiles", params);
+  },
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  getAllProfiles: async (): Promise<Profile[]> => {
+    return get("/profiles/all");
+  },
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  toOptions: (data: Profile[]): Option[] => {
+    return data.map((item) => ({
+      value: item.groupId,
+      label: item.phoneNumber
+    }))
+  }
+
+}
+
+export default ProfileService;

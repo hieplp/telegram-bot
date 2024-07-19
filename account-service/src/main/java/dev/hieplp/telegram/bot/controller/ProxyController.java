@@ -65,4 +65,10 @@ public class ProxyController {
         return CommonResponse.success(res);
     }
 
+    @GetMapping("/all")
+    public CommonResponse<List<CommonProxyRes>> getAll() {
+        log.debug("Get all proxies");
+        final var res = service.getAll();
+        return CommonResponse.success(res);
+    }
 }

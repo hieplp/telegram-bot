@@ -6,6 +6,8 @@ import dev.hieplp.telegram.bot.payload.profile.CreateProfileReq;
 import dev.hieplp.telegram.bot.payload.profile.GetProfilesReq;
 import dev.hieplp.telegram.bot.payload.profile.UpdateProfileReq;
 
+import java.util.List;
+
 public interface ProfileService {
     CommonProfileRes create(CreateProfileReq req);
 
@@ -13,5 +15,7 @@ public interface ProfileService {
 
     CommonProfileRes get(String profileId);
 
-    CommonPaginationResponse<CommonProfileRes> get(GetProfilesReq req);
+    CommonPaginationResponse<CommonProfileRes> findAll(GetProfilesReq req);
+
+    List<CommonProfileRes> findAll();
 }

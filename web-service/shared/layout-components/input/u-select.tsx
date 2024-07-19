@@ -13,13 +13,15 @@ interface USelectProps {
   options: Option[];
   onChange: (value: string) => void;
   disabled?: boolean;
+  defaultValue?: Option;
 }
 
 export default function USelect({
                                   label,
                                   options,
                                   onChange,
-                                  disabled
+                                  disabled,
+                                  defaultValue
                                 }: USelectProps) {
 
   const handleChange = (selectedOption: Option) => {
@@ -38,7 +40,7 @@ export default function USelect({
         menuPlacement='auto'
         onChange={(selectedOption: any) => handleChange(selectedOption)}
         className=""
-        defaultValue={[options[0]]}
+        defaultValue={defaultValue}
         isDisabled={disabled}
       />
     </div>

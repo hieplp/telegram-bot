@@ -168,4 +168,11 @@ public class ProxyServiceImpl implements ProxyService {
         log.debug("Found proxies: {}", foundProxies);
         return CommonProxyRes.from(foundProxies);
     }
+
+    @Override
+    public List<CommonProxyRes> getAll() {
+        log.info("Get all proxies");
+        final var entities = proxyStore.findAll();
+        return CommonProxyRes.from(entities);
+    }
 }

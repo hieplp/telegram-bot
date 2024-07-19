@@ -11,6 +11,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Slf4j
 @RestController
 @RequiredArgsConstructor
@@ -50,9 +52,9 @@ public class GroupController {
     }
 
     @GetMapping("/all")
-    public CommonResponse<CommonPaginationResponse<CommonGroupRes>> getAll() {
+    public CommonResponse<List<CommonGroupRes>> getAll() {
         log.info("Get all groups");
-        final var res = groupService.getList(new GetGroupsReq());
+        final var res = groupService.findAll();
         return CommonResponse.success(res);
     }
 

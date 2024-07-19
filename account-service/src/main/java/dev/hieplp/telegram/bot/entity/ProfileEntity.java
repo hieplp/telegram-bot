@@ -23,6 +23,9 @@ public class ProfileEntity extends AbstractAuditEntity {
     @Column(name = "phone_number")
     private String phoneNumber;
 
+    @Column(name = "description", columnDefinition = "TEXT")
+    private String description;
+
     @Column(name = "status")
     private ProfileStatus status;
 

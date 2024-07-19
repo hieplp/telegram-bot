@@ -5,8 +5,10 @@ import dev.hieplp.telegram.bot.common.enums.profile.ProfileType;
 
 public record UpdateProfileReq(
         String phoneNumber,
-        String providerId,
+        String description,
         String proxyId,
+        String shopId,
+        String groupId,
         ProfileStatus status,
         ProfileType type
 ) {
