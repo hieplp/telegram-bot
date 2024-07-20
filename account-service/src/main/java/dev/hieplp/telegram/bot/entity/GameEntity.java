@@ -1,0 +1,47 @@
+package dev.hieplp.telegram.bot.entity;
+
+import dev.hieplp.telegram.bot.common.audit.AbstractAuditEntity;
+import dev.hieplp.telegram.bot.common.enums.game.GameStatus;
+import dev.hieplp.telegram.bot.common.enums.game.GameType;
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "tb_game")
+@ToString(callSuper = true)
+public class GameEntity extends AbstractAuditEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "game_id")
+    private String gameId;
+
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "description", columnDefinition = "TEXT")
+    private String description;
+
+    @Column(name = "ref_link", columnDefinition = "TEXT")
+    private String refLink;
+
+    @Column(name = "status")
+    @Enumerated(EnumType.STRING)
+    private GameStatus status;
+
+    @Column(name = "type")
+    @Enumerated(EnumType.STRING)
+    private GameType type;
+
+    @Column(name = "duration_in_secs")
+    private Long durationInSecs;
+
+    @Column(name = "additional_info", columnDefinition = "TEXT")
+    private String additionalInfo;
+
+}

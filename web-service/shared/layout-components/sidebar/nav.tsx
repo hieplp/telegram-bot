@@ -17,6 +17,8 @@ const GroupIcon = <i className="bx bx-group side-menu__icon"></i>
 
 const UserIcon = <i className="bx bx-user side-menu__icon"></i>
 
+const GameIcon = <i className="bx bx-game side-menu__icon"></i>
+
 const badge = <span
   className="badge !bg-warning/10 !text-warning !py-[0.25rem] !px-[0.45rem] !text-[0.75em] ms-2">12</span>
 
@@ -83,6 +85,34 @@ export const MenuItems: any = [
         active: false,
         selected: false,
         title: "Create Group"
+      }
+    ]
+  },
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  {
+    menuTitle: "Game",
+  },
+  {
+    icon: GameIcon,
+    title: "Game",
+    type: "sub",
+    active: false,
+    selected: false,
+    children: [
+      {
+        path: PathConst.GAME.LIST,
+        type: "link",
+        active: false,
+        selected: false,
+        title: "Games List"
+      },
+      {
+        path: PathConst.GAME.CREATE,
+        type: "link",
+        active: false,
+        selected: false,
+        title: "Create Game"
       }
     ]
   },

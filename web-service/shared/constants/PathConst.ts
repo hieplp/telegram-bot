@@ -22,6 +22,10 @@ const PathConst = {
     LIST: '/profile-group/list',
     CREATE: '/profile-group/create',
   },
+  GAME: {
+    LIST: '/game/list',
+    CREATE: '/game/create',
+  },
 };
 
 export default PathConst;

@@ -1,0 +1,15 @@
+package dev.hieplp.telegram.bot.payload.game;
+
+import dev.hieplp.telegram.bot.common.enums.game.GameType;
+
+import java.util.Map;
+
+public record CreateGameReq(
+        String name,
+        String description,
+        String refLink,
+        GameType type,
+        Long durationInSecs,
+        Map<String, Object> additionalInfo
+) {
+}

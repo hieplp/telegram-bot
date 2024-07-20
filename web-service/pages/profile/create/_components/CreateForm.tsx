@@ -32,8 +32,6 @@ export default function CreateForm({
                                      typeOptions,
                                      locationOptions
                                    }: CreateFormProps) {
-
-
   const updateData = (key: string, value: any) => {
     setData({
       ...data,

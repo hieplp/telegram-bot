@@ -17,7 +17,7 @@ export default function Accordion({
   const id = Math.random().toString(36).substring(7);
   return (
     <div
-      className={`hs-accordion accordion-item overflow-hidden ${isLast ? "" : "border-b border-gray-200 dark:border-gray-700"}`}
+      className={`hs-accordion accordion-item overflow-hidden ${isLast ? "" : ""}`}
     >
       <button
         className="hs-accordion-toggle accordion-button hs-accordion-active:text-primary hs-accordion-active:pb-3 group py-0 inline-flex items-center gap-x-3 w-full font-semibold text-start text-gray-800 transition hover:text-gray-500 dark:hs-accordion-active:text-primary dark:text-gray-200 dark:hover:text-white/80"

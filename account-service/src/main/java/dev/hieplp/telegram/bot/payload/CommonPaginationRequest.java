@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 
 @Data
 public class CommonPaginationRequest {
+
     private Integer pageNo;
     private Integer pageSize;
 
