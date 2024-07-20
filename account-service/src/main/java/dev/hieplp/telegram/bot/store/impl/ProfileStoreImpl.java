@@ -7,6 +7,7 @@ import dev.hieplp.telegram.bot.repository.ProfileRepository;
 import dev.hieplp.telegram.bot.store.ProfileStore;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springdoc.core.parsers.ReturnTypeParser;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
@@ -18,6 +19,7 @@ import java.util.List;
 public class ProfileStoreImpl implements ProfileStore {
 
     private final ProfileRepository repository;
+    private final ReturnTypeParser genericReturnTypeParser;
 
     @Override
     public ProfileEntity save(ProfileEntity entity) {
@@ -50,5 +52,11 @@ public class ProfileStoreImpl implements ProfileStore {
     public List<ProfileEntity> findAll() {
         log.info("Find all");
         return repository.findAll();
+    }
+
+    @Override
+    public List<ProfileEntity> saveAll(List<ProfileEntity> entities) {
+        log.info("Save all entities: {}", entities);
+        return repository.saveAll(entities);
     }
 }

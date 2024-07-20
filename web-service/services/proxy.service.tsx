@@ -35,7 +35,7 @@ const ProxyService = {
   toOptions: (data: Proxy[]): Option[] => {
     return data.map((item) => ({
       value: item.proxyId,
-      label: `${item.host}:${item.port}`
+      label: `${item.host}:${item.port} (${item.location})`
     }))
   }
 

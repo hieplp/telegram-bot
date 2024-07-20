@@ -46,4 +46,10 @@ public class GroupStoreImpl implements GroupStore {
         log.info("Get all group entities");
         return repository.findAll();
     }
+
+    @Override
+    public List<GroupEntity> findAllById(List<String> ids) {
+        log.info("Get all group entities by ids: {}", ids);
+        return repository.findAllById(ids);
+    }
 }

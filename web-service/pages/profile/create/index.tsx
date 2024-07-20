@@ -2,10 +2,10 @@ import LayoutConst from "@/shared/constants/LayoutConst";
 import Seo from "@/shared/layout-components/seo/seo";
 import PageHeader from "@/shared/layout-components/page-header/pageHeader";
 import PathConst from "@/shared/constants/PathConst";
-import React, {Fragment, useEffect, useState} from "react";
+import React, {Fragment, useEffect, useMemo, useState} from "react";
 import {FullWidthLayout} from "@/shared/layout-components/layout/full-width-layout";
 import LoadingButton from "@/shared/layout-components/buttons/loading-button";
-import CreateForm, {ProfileFormData} from "@/pages/profile/create/CreateForm";
+import CreateForm, {ProfileFormData} from "@/pages/profile/create/_components/CreateForm";
 import ProfileType from "@/shared/constants/ProfileType";
 import {useRouter} from "next/router";
 import {Option} from "@/shared/layout-components/input/u-select";
@@ -14,6 +14,7 @@ import GroupService from "@/services/group.service";
 import ProxyService from "@/services/proxy.service";
 import ProfileService from "@/services/profile.service";
 import ToastUtil from "@/shared/utils/toast.util";
+import ProfileLocation from "@/shared/constants/ProfileLocation";
 
 const ProfileCreate = () => {
 
@@ -42,6 +43,15 @@ const ProfileCreate = () => {
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+  const typeOptions = useMemo(() => {
+    return Object.values(ProfileType).map((value) => ({value: value, label: value}))
+  }, [])
+
+  const locationOptions = useMemo(() => {
+    return Object.values(ProfileLocation).map((value) => ({value: value, label: value}))
+  }, [])
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
   useEffect(() => {
     // Fetch all proxies
@@ -52,7 +62,6 @@ const ProfileCreate = () => {
 
     // Fetch all groups
     GroupService.getAllGroups().then((data) => setGroupOptions(GroupService.toOptions(data)));
-
   }, [])
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -96,6 +105,9 @@ const ProfileCreate = () => {
             proxyOptions={proxyOptions}
             shopOptions={shopOptions}
             groupOptions={groupOptions}
+            typeOptions={typeOptions}
+            locationOptions={locationOptions}
+            disabled={loading}
           />
         </div>
 

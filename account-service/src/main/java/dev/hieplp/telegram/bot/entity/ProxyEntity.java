@@ -1,6 +1,7 @@
 package dev.hieplp.telegram.bot.entity;
 
 import dev.hieplp.telegram.bot.common.audit.AbstractAuditEntity;
+import dev.hieplp.telegram.bot.common.enums.proxy.ProxyLocation;
 import dev.hieplp.telegram.bot.common.enums.proxy.ProxyStatus;
 import dev.hieplp.telegram.bot.common.enums.proxy.ProxyType;
 import jakarta.persistence.*;
@@ -44,6 +45,10 @@ public class ProxyEntity extends AbstractAuditEntity {
 
     @Column(name = "expired_at")
     private Timestamp expiredAt;
+
+    @Column(name = "location")
+    @Enumerated(EnumType.STRING)
+    private ProxyLocation location;
 
     @ManyToOne
     @JoinColumn(name = "shop_id")

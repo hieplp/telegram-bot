@@ -12,5 +12,6 @@ export default interface Proxy {
   updatedAt?: Date,
   expiredAt?: Date,
   profileCount: number,
-  shop?: Shop
+  shop?: Shop,
+  location: string,
 }

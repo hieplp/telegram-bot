@@ -136,6 +136,18 @@ public class ProxyServiceImpl implements ProxyService {
             isUpdated = true;
         }
 
+        if (!ObjectUtils.nullSafeEquals(req.expiredAt(), entity.getExpiredAt())) {
+            log.debug("Update expiredAt: {}", req.expiredAt());
+            entity.setExpiredAt(req.expiredAt());
+            isUpdated = true;
+        }
+
+        if (!ObjectUtils.nullSafeEquals(req.location(), entity.getLocation())) {
+            log.debug("Update location: {}", req.location());
+            entity.setLocation(req.location());
+            isUpdated = true;
+        }
+
         if (isUpdated) {
             entity = proxyStore.save(entity);
             log.debug("Proxy updated: {}", entity);

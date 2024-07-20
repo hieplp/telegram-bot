@@ -2,7 +2,7 @@ import LayoutConst from "@/shared/constants/LayoutConst";
 import Seo from "@/shared/layout-components/seo/seo";
 import PageHeader from "@/shared/layout-components/page-header/pageHeader";
 import PathConst from "@/shared/constants/PathConst";
-import React, {Fragment, useEffect} from "react";
+import React, {Fragment, useEffect, useMemo} from "react";
 import {FullWidthLayout} from "@/shared/layout-components/layout/full-width-layout";
 import QuickAddForm from "@/pages/proxy/bulk-create/_components/QuickAddForm";
 import LoadingButton from "@/shared/layout-components/buttons/loading-button";
@@ -13,6 +13,8 @@ import {useRouter} from "next/router";
 import {toast} from "react-toastify";
 import {Option} from "@/shared/layout-components/input/u-select";
 import ShopService from "@/services/shop.service";
+import ProxyType from "@/shared/constants/ProxyType";
+import ProxyLocation from "@/shared/constants/ProxyLocation";
 
 const BulkCreate = () => {
 
@@ -35,6 +37,16 @@ const BulkCreate = () => {
       .then((data) => {
         setShopOptions(ShopService.toOptions(data))
       })
+  }, [])
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  const typeOptions = useMemo(() => {
+    return Object.values(ProxyType).map((value) => ({value: value, label: value}))
+  }, [])
+
+  const locationOptions = useMemo(() => {
+    return Object.values(ProxyLocation).map((value) => ({value: value, label: value}))
   }, [])
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -71,6 +83,8 @@ const BulkCreate = () => {
         setProxies={setProxies}
         disabled={loading}
         shopOptions={shopOptions}
+        typeOptions={typeOptions}
+        locationOptions={locationOptions}
       />
 
       <FullWidthLayout>
@@ -85,6 +99,8 @@ const BulkCreate = () => {
             proxies={proxies}
             disabled={loading}
             shopOptions={shopOptions}
+            typeOptions={typeOptions}
+            locationOptions={locationOptions}
           />
         </div>
 

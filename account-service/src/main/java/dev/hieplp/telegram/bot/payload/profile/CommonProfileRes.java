@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.payload.profile;
 
+import dev.hieplp.telegram.bot.common.enums.profile.ProfileLocation;
 import dev.hieplp.telegram.bot.common.enums.profile.ProfileStatus;
 import dev.hieplp.telegram.bot.common.enums.profile.ProfileType;
 import dev.hieplp.telegram.bot.entity.ProfileEntity;
@@ -27,6 +28,7 @@ public class CommonProfileRes {
     private CommonShopRes shop;
     private CommonGroupRes group;
     private Timestamp createdAt;
+    private ProfileLocation location;
 
     public CommonProfileRes(ProfileEntity entity) {
         BeanUtils.copyProperties(entity, this);

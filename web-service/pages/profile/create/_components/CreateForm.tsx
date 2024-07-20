@@ -1,13 +1,13 @@
-import React, {useMemo} from "react";
-import ProfileType from "@/shared/constants/ProfileType";
-import USelect from "@/shared/layout-components/input/u-select";
+import React from "react";
+import USelect, {Option} from "@/shared/layout-components/input/u-select";
 
 export interface ProfileFormData {
   phoneNumber: string,
   description?: string,
-  proxyId: string,
-  groupId: string,
-  shopId: string,
+  proxyId?: string,
+  groupId?: string,
+  shopId?: string,
+  location?: string,
   type: string,
 }
 
@@ -15,9 +15,11 @@ interface CreateFormProps {
   data: ProfileFormData,
   setData: (form: any) => void,
   disabled?: boolean,
-  proxyOptions: any,
-  groupOptions: any,
-  shopOptions: any,
+  proxyOptions: Option[],
+  groupOptions: Option[],
+  shopOptions: Option[],
+  typeOptions: Option[],
+  locationOptions: Option[]
 }
 
 export default function CreateForm({
@@ -26,12 +28,11 @@ export default function CreateForm({
                                      disabled,
                                      proxyOptions,
                                      groupOptions,
-                                     shopOptions
+                                     shopOptions,
+                                     typeOptions,
+                                     locationOptions
                                    }: CreateFormProps) {
 
-  const typeOptions = useMemo(() => {
-    return Object.values(ProfileType).map((value) => ({value: value, label: value}))
-  }, [])
 
   const updateData = (key: string, value: any) => {
     setData({
@@ -43,7 +44,7 @@ export default function CreateForm({
   return (
     <div className="grid grid-cols-12 sm:gap-3 mb-4">
 
-      <div className="md:col-span-6 col-span-12">
+      <div className="col-span-12">
         <label htmlFor="name" className="form-label">
           Phone Number
         </label>
@@ -71,6 +72,7 @@ export default function CreateForm({
       <div className="md:col-span-6 col-span-12">
         <USelect
           label="Group"
+          value={data.groupId}
           options={groupOptions}
           onChange={(value) => updateData("groupId", value)}
           disabled={disabled}
@@ -80,6 +82,7 @@ export default function CreateForm({
       <div className="md:col-span-6 col-span-12">
         <USelect
           label="Proxy"
+          value={data.proxyId}
           options={proxyOptions}
           onChange={(value) => updateData("proxyId", value)}
           disabled={disabled}
@@ -89,8 +92,19 @@ export default function CreateForm({
       <div className="md:col-span-6 col-span-12">
         <USelect
           label="Shop"
+          value={data.shopId}
           options={shopOptions}
           onChange={(value) => updateData("shopId", value)}
+          disabled={disabled}
+        />
+      </div>
+
+      <div className="md:col-span-6 col-span-12">
+        <USelect
+          label="Location"
+          value={data.location}
+          options={locationOptions}
+          onChange={(value) => updateData("location", value)}
           disabled={disabled}
         />
       </div>

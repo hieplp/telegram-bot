@@ -4,11 +4,11 @@ import PageHeader from "@/shared/layout-components/page-header/pageHeader";
 import PathConst from "@/shared/constants/PathConst";
 import React, {Fragment, useEffect, useState} from "react";
 import {FullWidthLayout} from "@/shared/layout-components/layout/full-width-layout";
-import SearchBox from "@/pages/profile/list/_components/search-box";
+import SearchBox from "@/pages/profile/list/_components/SearchBox";
 import Profile from "@/shared/types/profile.t";
 import ToastUtil from "@/shared/utils/toast.util";
 import ProfileService from "@/services/profile.service";
-import ProfileTable from "@/pages/profile/list/_components/profile-table";
+import ProfileTable from "@/pages/profile/list/_components/ProfileTable";
 import Pagination from "@/shared/layout-components/pagination";
 
 const ProfileList = () => {

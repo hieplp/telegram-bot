@@ -59,4 +59,10 @@ public class ProxyStoreImpl implements ProxyStore {
         log.info("Find all proxies");
         return repository.findAll();
     }
+
+    @Override
+    public List<ProxyEntity> findAllById(List<String> ids) {
+        log.info("Find all proxies by ids: {}", ids);
+        return repository.findAllById(ids);
+    }
 }

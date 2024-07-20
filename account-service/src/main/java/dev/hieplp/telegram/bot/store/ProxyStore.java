@@ -18,4 +18,6 @@ public interface ProxyStore {
     List<ProxyEntity> findAllByHostAndPortAndType(List<String> proxies);
 
     List<ProxyEntity> findAll();
+
+    List<ProxyEntity> findAllById(List<String> ids);
 }

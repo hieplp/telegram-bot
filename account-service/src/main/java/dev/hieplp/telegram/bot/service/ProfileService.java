@@ -11,6 +11,8 @@ import java.util.List;
 public interface ProfileService {
     CommonProfileRes create(CreateProfileReq req);
 
+    List<CommonProfileRes> create(List<CreateProfileReq> reqs);
+
     CommonProfileRes update(String profileId, UpdateProfileReq req);
 
     CommonProfileRes get(String profileId);

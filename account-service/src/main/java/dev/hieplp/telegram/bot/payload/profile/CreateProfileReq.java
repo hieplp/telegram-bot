@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.payload.profile;
 
+import dev.hieplp.telegram.bot.common.enums.profile.ProfileLocation;
 import dev.hieplp.telegram.bot.common.enums.profile.ProfileType;
 
 public record CreateProfileReq(
@@ -7,6 +8,7 @@ public record CreateProfileReq(
         String groupId,
         String shopId,
         String proxyId,
-        ProfileType type
+        ProfileType type,
+        ProfileLocation location
 ) {
 }

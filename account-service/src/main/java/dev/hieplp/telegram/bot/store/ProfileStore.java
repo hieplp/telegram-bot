@@ -16,4 +16,6 @@ public interface ProfileStore {
     Page<ProfileEntity> findAll(GetProfilesReq req);
 
     List<ProfileEntity> findAll();
+
+    List<ProfileEntity> saveAll(List<ProfileEntity> entities);
 }

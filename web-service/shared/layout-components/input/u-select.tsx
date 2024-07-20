@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useMemo} from "react";
 import dynamic from "next/dynamic";
 
 const Select = dynamic(() => import("react-select"), {ssr: false});
@@ -9,6 +9,7 @@ export interface Option {
 }
 
 interface USelectProps {
+  value?: string;
   label?: string;
   options: Option[];
   onChange: (value: string) => void;
@@ -17,6 +18,7 @@ interface USelectProps {
 }
 
 export default function USelect({
+                                  value,
                                   label,
                                   options,
                                   onChange,
@@ -26,8 +28,11 @@ export default function USelect({
 
   const handleChange = (selectedOption: Option) => {
     onChange(selectedOption.value)
-    console.log(`Option selected:`, selectedOption);
   }
+
+  const defaultOption = useMemo(() => {
+    return options?.find(option => option.value === value)
+  }, [options, value])
 
   return (
     <div>
@@ -40,7 +45,7 @@ export default function USelect({
         menuPlacement='auto'
         onChange={(selectedOption: any) => handleChange(selectedOption)}
         className=""
-        defaultValue={defaultValue}
+        defaultValue={defaultOption ?? defaultValue}
         isDisabled={disabled}
       />
     </div>

@@ -1,28 +1,58 @@
-import React, {Fragment} from "react";
+import React, {Fragment, useMemo} from "react";
 import DateUtil from "@/shared/utils/date.util";
 import Link from "next/link";
 import Profile from "@/shared/types/profile.t";
 import Proxy from "@/shared/types/proxy.t";
 import Shop from "@/shared/types/shop.t";
 import Group from "@/shared/types/group.t";
+import ProfileStatus from "@/shared/constants/ProfileStatus";
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-const ActionGroup = ({profileId}: { profileId: string }) => {
+const ActionGroup = ({profileId}: { profileId?: string }) => {
   return (
     <Fragment>
-      <Link aria-label="anchor" href="/components/apps/jobs/job-details/"
-            className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary  me-2">
+      <Link
+        aria-label="anchor"
+        href="/components/apps/jobs/job-details/"
+        className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary me-2"
+      >
         <i className="ri-eye-line"></i>
       </Link>
-      <Link aria-label="anchor" href="#!"
-            className="ti-btn ti-btn-icon ti-btn-sm ti-btn-info  me-2">
+      <Link
+        aria-label="anchor"
+        href="#!"
+        className="ti-btn ti-btn-icon ti-btn-sm ti-btn-info me-2"
+      >
         <i className="ri-edit-line"></i>
       </Link>
-      <Link aria-label="anchor" href="#!"
-            className="ti-btn ti-btn-icon ti-btn-sm ti-btn-danger">
+      <Link
+        aria-label="anchor"
+        href="#!"
+        className="ti-btn ti-btn-icon ti-btn-sm ti-btn-danger"
+      >
         <i className="ri-delete-bin-line"></i>
       </Link>
     </Fragment>
+  )
+}
+
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+const StatusColumn = ({status}: { status?: string }) => {
+  const color = useMemo(() => {
+    if (status === ProfileStatus.ACTIVE) {
+      return "text-success bg-success/10"
+    } else if (status === ProfileStatus.INACTIVE) {
+      return "text-danger bg-danger/10"
+    } else {
+      return "text-warning bg-warning/10"
+    }
+  }, [status])
+
+  return (
+    <span className={"badge text-md py-1 " + color}>
+      {status}
+    </span>
   )
 }
 
@@ -143,7 +173,9 @@ export default function ProfileTable({
             <td className="text-center">
               <ShopCell shop={profile.shop}/>
             </td>
-            <td className="text-center">{profile.status}</td>
+            <td className="text-center">
+              <StatusColumn status={profile.status}/>
+            </td>
             <td className="text-center">{DateUtil.toFormattedString(profile.createdAt)}</td>
             <td className="text-center">
               <ActionGroup profileId={profile.profileId}/>

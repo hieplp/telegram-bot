@@ -53,6 +53,13 @@ export const MenuItems: any = [
         active: false,
         selected: false,
         title: "Create Profile"
+      },
+      {
+        path: PathConst.PROFILE.BULK_CREATE,
+        type: "link",
+        active: false,
+        selected: false,
+        title: "Create Bulk Profiles"
       }
     ]
   },

@@ -1,6 +1,7 @@
 package dev.hieplp.telegram.bot.entity;
 
 import dev.hieplp.telegram.bot.common.audit.AbstractAuditEntity;
+import dev.hieplp.telegram.bot.common.enums.profile.ProfileLocation;
 import dev.hieplp.telegram.bot.common.enums.profile.ProfileStatus;
 import dev.hieplp.telegram.bot.common.enums.profile.ProfileType;
 import jakarta.persistence.*;
@@ -31,6 +32,10 @@ public class ProfileEntity extends AbstractAuditEntity {
 
     @Column(name = "type")
     private ProfileType type;
+
+    @Column(name = "location")
+    @Enumerated(EnumType.STRING)
+    private ProfileLocation location;
 
     @ManyToOne
     @JoinColumn(name = "shop_id")

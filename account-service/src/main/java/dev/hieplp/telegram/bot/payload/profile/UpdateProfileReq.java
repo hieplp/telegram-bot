@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.payload.profile;
 
+import dev.hieplp.telegram.bot.common.enums.profile.ProfileLocation;
 import dev.hieplp.telegram.bot.common.enums.profile.ProfileStatus;
 import dev.hieplp.telegram.bot.common.enums.profile.ProfileType;
 
@@ -10,6 +11,7 @@ public record UpdateProfileReq(
         String shopId,
         String groupId,
         ProfileStatus status,
-        ProfileType type
+        ProfileType type,
+        ProfileLocation location
 ) {
 }

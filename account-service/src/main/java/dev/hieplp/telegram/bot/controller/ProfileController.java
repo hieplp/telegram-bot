@@ -29,6 +29,13 @@ public class ProfileController {
         return CommonResponse.success(res);
     }
 
+    @PostMapping("/bulk")
+    public CommonResponse<List<CommonProfileRes>> create(@RequestBody List<CreateProfileReq> reqs) {
+        log.debug("Create profiles: {}", reqs);
+        final var res = service.create(reqs);
+        return CommonResponse.success(res);
+    }
+
     @PutMapping("/{profileId}")
     public CommonResponse<CommonProfileRes> update(@PathVariable String profileId, @RequestBody UpdateProfileReq req) {
         log.debug("Update profile: {}", req);

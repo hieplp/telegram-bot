@@ -1,33 +1,37 @@
-import React, {useMemo} from "react";
+import React from "react";
 import PasswordInput from "@/shared/layout-components/input/password-input";
 import UDatePicker from "@/shared/layout-components/input/u-date-picker";
 import USelect, {Option} from "@/shared/layout-components/input/u-select";
-import ProxyType from "@/shared/constants/ProxyType";
 
 
 export interface ProxyFomData {
-  host: string
-  port: number
-  username: string
-  password: string
-  type?: string
-  createdAt?: Date
-  expiredAt?: Date
-  shopId?: string
+  host: string;
+  port: number;
+  username: string;
+  password: string;
+  type?: string;
+  createdAt?: Date;
+  expiredAt?: Date;
+  shopId?: string;
+  location?: string;
 }
 
 interface CreateFormProps {
   data: ProxyFomData,
   setData: (form: any) => void,
   disabled?: boolean,
-  shopOptions: Option[]
+  shopOptions: Option[],
+  typeOptions: Option[],
+  locationOptions: Option[]
 }
 
 export default function CreateForm({
                                      data,
                                      setData,
                                      disabled,
-                                     shopOptions
+                                     shopOptions,
+                                     typeOptions,
+                                     locationOptions
                                    }: CreateFormProps) {
 
   const updateData = (key: string, value: any) => {
@@ -37,9 +41,13 @@ export default function CreateForm({
     })
   }
 
-  const typeOptions = useMemo(() => {
-    return Object.values(ProxyType).map((value) => ({value: value, label: value}))
-  }, [])
+  // const typeOptions = useMemo(() => {
+  //   return Object.values(ProxyType).map((value) => ({value: value, label: value}))
+  // }, [])
+  //
+  // const locationOptions = useMemo(() => {
+  //   return Object.values(ProxyLocation).map((value) => ({value: value, label: value}))
+  // }, [])
 
   return (
     <div className="grid grid-cols-12 sm:gap-3 mb-4">
@@ -121,6 +129,7 @@ export default function CreateForm({
           options={typeOptions}
           onChange={(value) => updateData("type", value)}
           disabled={disabled}
+          value={data.type}
         />
       </div>
 
@@ -130,6 +139,18 @@ export default function CreateForm({
           options={shopOptions}
           onChange={(value) => updateData("shopId", value)}
           disabled={disabled}
+          value={data.shopId}
+        />
+      </div>
+
+      <div className="md:col-span-6 col-span-12">
+        <USelect
+          label="Location"
+          options={locationOptions}
+          onChange={(value) => updateData("location", value)}
+          disabled={disabled}
+          value={data.location}
+          defaultValue={locationOptions[0]}
         />
       </div>
 

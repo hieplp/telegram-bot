@@ -6,12 +6,16 @@ interface BulkCreateFormProps {
   proxies: ProxyFomData[];
   disabled?: boolean;
   shopOptions: Option[];
+  locationOptions: Option[];
+  typeOptions: Option[];
 }
 
 export default function BulkCreateForm({
                                          proxies,
                                          disabled,
-                                         shopOptions
+                                         shopOptions,
+                                         typeOptions,
+                                         locationOptions
                                        }: BulkCreateFormProps) {
   return (
     <div className="hs-accordion-group">
@@ -26,6 +30,8 @@ export default function BulkCreateForm({
             }}
             disabled={disabled}
             shopOptions={shopOptions}
+            typeOptions={typeOptions}
+            locationOptions={locationOptions}
           />
         </Accordion>
       ))}

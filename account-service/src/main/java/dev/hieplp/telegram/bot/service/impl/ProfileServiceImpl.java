@@ -2,7 +2,10 @@ package dev.hieplp.telegram.bot.service.impl;
 
 import dev.hieplp.telegram.bot.common.enums.profile.ProfileStatus;
 import dev.hieplp.telegram.bot.common.exception.DuplicateException;
+import dev.hieplp.telegram.bot.entity.GroupEntity;
 import dev.hieplp.telegram.bot.entity.ProfileEntity;
+import dev.hieplp.telegram.bot.entity.ProxyEntity;
+import dev.hieplp.telegram.bot.entity.ShopEntity;
 import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
 import dev.hieplp.telegram.bot.payload.profile.CommonProfileRes;
 import dev.hieplp.telegram.bot.payload.profile.CreateProfileReq;
@@ -20,6 +23,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
 import java.util.List;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -35,11 +40,7 @@ public class ProfileServiceImpl implements ProfileService {
     public CommonProfileRes create(CreateProfileReq req) {
         log.info("Create profile: {}", req);
 
-        // Check if phone number is already in use
-        if (profileStore.existsByPhoneNumber(req.phoneNumber())) {
-            log.warn("Phone number {} is already in use", req.phoneNumber());
-            throw new DuplicateException("Phone number is already in use");
-        }
+        validatePhoneNumber(req.phoneNumber());
 
         var entity = new ProfileEntity();
         BeanUtils.copyProperties(req, entity);
@@ -64,6 +65,60 @@ public class ProfileServiceImpl implements ProfileService {
         log.debug("Profile created: {}", entity);
 
         return new CommonProfileRes(entity);
+    }
+
+    @Override
+    public List<CommonProfileRes> create(List<CreateProfileReq> reqs) {
+        log.info("Create profiles: {}", reqs);
+
+        // Get all groups
+        var groupIds = reqs.stream()
+                .map(CreateProfileReq::groupId)
+                .toList();
+        var groupMap = groupStore.findAllById(groupIds).stream()
+                .collect(Collectors.toMap(GroupEntity::getGroupId, Function.identity()));
+
+        // Get all shops
+        var shopIds = reqs.stream()
+                .map(CreateProfileReq::shopId)
+                .toList();
+        var shopMap = shopStore.findAllById(shopIds).stream()
+                .collect(Collectors.toMap(ShopEntity::getShopId, Function.identity()));
+
+        // Get all proxies
+        var proxyIds = reqs.stream()
+                .map(CreateProfileReq::proxyId)
+                .toList();
+        var proxyMap = proxyStore.findAllById(proxyIds).stream()
+                .collect(Collectors.toMap(ProxyEntity::getProxyId, Function.identity()));
+
+        var entities = reqs.stream()
+                .map(req -> {
+                    validatePhoneNumber(req.phoneNumber());
+
+                    var entity = new ProfileEntity();
+                    BeanUtils.copyProperties(req, entity);
+
+                    if (groupMap.containsKey(req.groupId())) {
+                        entity.setGroup(groupMap.get(req.groupId()));
+                    }
+
+                    if (shopMap.containsKey(req.shopId())) {
+                        entity.setShop(shopMap.get(req.shopId()));
+                    }
+
+                    if (proxyMap.containsKey(req.proxyId())) {
+                        entity.setProxy(proxyMap.get(req.proxyId()));
+                    }
+
+                    entity.setStatus(ProfileStatus.ACTIVE);
+                    return entity;
+                })
+                .toList();
+        entities = profileStore.saveAll(entities);
+        log.debug("Profiles created: {}", entities);
+
+        return CommonProfileRes.from(entities);
     }
 
     @Override
@@ -112,6 +167,11 @@ public class ProfileServiceImpl implements ProfileService {
             isUpdated = true;
         }
 
+        if (!ObjectUtils.nullSafeEquals(req.location(), profile.getLocation())) {
+            profile.setLocation(req.location());
+            isUpdated = true;
+        }
+
         if (isUpdated) {
             profile = profileStore.save(profile);
             log.debug("Profile updated: {}", profile);
@@ -139,5 +199,12 @@ public class ProfileServiceImpl implements ProfileService {
         log.info("Find all profiles");
         final var entities = profileStore.findAll();
         return CommonProfileRes.from(entities);
+    }
+
+    private void validatePhoneNumber(String phoneNumber) {
+        if (profileStore.existsByPhoneNumber(phoneNumber)) {
+            log.warn("Phone number {} is already in use", phoneNumber);
+            throw new DuplicateException("Phone number is already in use");
+        }
     }
 }

@@ -36,6 +36,13 @@ export default function SearchBox({refresh}: SearchBoxProps) {
 
       <Link
         className="ti-btn ti-btn-primary-full !py-1 !px-2 !text-[0.75rem]"
+        href={PathConst.PROFILE.BULK_CREATE}
+      >
+        <AddIcon/> Bulk Create
+      </Link>
+
+      <Link
+        className="ti-btn ti-btn-primary-full !py-1 !px-2 !text-[0.75rem]"
         href={PathConst.PROFILE.CREATE}
       >
         <AddIcon/> Create

@@ -1,5 +1,5 @@
 import {create, get, getList} from "@/shared/utils/api.util";
-import {ProfileFormData} from "@/pages/profile/create/CreateForm";
+import {ProfileFormData} from "@/pages/profile/create/_components/CreateForm";
 import ListResp from "@/shared/types/list-resp.t";
 import Profile from "@/shared/types/profile.t";
 import {Option} from "@/shared/layout-components/input/u-select";

@@ -1,5 +1,5 @@
 import Seo from "@/shared/layout-components/seo/seo";
-import React, {Fragment, useEffect} from "react";
+import React, {Fragment, useEffect, useMemo} from "react";
 import PageHeader from "@/shared/layout-components/page-header/pageHeader";
 import LayoutConst from "@/shared/constants/LayoutConst";
 import {FullWidthLayout} from "@/shared/layout-components/layout/full-width-layout";
@@ -13,6 +13,7 @@ import {useRouter} from "next/router";
 import ToastUtil from "@/shared/utils/toast.util";
 import ShopService from "@/services/shop.service";
 import {Option} from "@/shared/layout-components/input/u-select";
+import ProxyLocation from "@/shared/constants/ProxyLocation";
 
 const ProxyCreate = () => {
 
@@ -39,11 +40,18 @@ const ProxyCreate = () => {
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+  const typeOptions = useMemo(() => {
+    return Object.values(ProxyType).map((value) => ({value: value, label: value}))
+  }, [])
+
+  const locationOptions = useMemo(() => {
+    return Object.values(ProxyLocation).map((value) => ({value: value, label: value}))
+  }, [])
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
   useEffect(() => {
-    ShopService.getAllShops()
-      .then((data) => {
-        setShopOptions(ShopService.toOptions(data))
-      })
+    ShopService.getAllShops().then((data) => setShopOptions(ShopService.toOptions(data)))
   }, [])
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -58,12 +66,8 @@ const ProxyCreate = () => {
           .then(() => {
           })
       })
-      .catch((error) => {
-        ToastUtil.error("Failed to create proxy")
-      })
-      .finally(() => {
-        setLoading(false);
-      })
+      .catch((error) => ToastUtil.error(error))
+      .finally(() => setLoading(false))
   }
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -99,6 +103,8 @@ const ProxyCreate = () => {
             setData={setData}
             disabled={loading}
             shopOptions={shopOptions}
+            typeOptions={typeOptions}
+            locationOptions={locationOptions}
           />
         </div>
 

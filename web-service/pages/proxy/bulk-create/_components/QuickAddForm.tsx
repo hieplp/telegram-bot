@@ -3,16 +3,21 @@ import {FullWidthLayout} from "@/shared/layout-components/layout/full-width-layo
 import {ProxyFomData} from "@/pages/proxy/create/_components/CreateForm";
 import ProxyType from "@/shared/constants/ProxyType";
 import USelect, {Option} from "@/shared/layout-components/input/u-select";
+import ProxyLocation from "@/shared/constants/ProxyLocation";
 
 interface QuickAddFormProps {
   setProxies: (proxies: ProxyFomData[]) => void;
   disabled?: boolean;
+  typeOptions: Option[];
   shopOptions: Option[];
+  locationOptions: Option[];
 }
 
 export default function QuickAddForm({
                                        setProxies,
                                        disabled,
+                                       typeOptions,
+                                       locationOptions,
                                        shopOptions
                                      }: QuickAddFormProps) {
 
@@ -21,6 +26,10 @@ export default function QuickAddForm({
   const [format, setFormat] = React.useState("host:port:username:password")
 
   const [shopId, setShopId] = React.useState("")
+
+  const [location, setLocation] = React.useState(ProxyLocation.US)
+
+  const [type, setType] = React.useState(ProxyType.HTTP)
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -32,14 +41,15 @@ export default function QuickAddForm({
     value.split("\n").forEach((line) => {
       const [host, port, username, password] = line.split(":")
       proxies.push({
-        host,
+        host: host,
         port: Number(port),
-        username,
-        password,
+        username: username,
+        password: password,
         createdAt: new Date(),
         expiredAt: new Date(),
-        type: ProxyType.HTTP,
-        shopId: shopId
+        type: type ?? ProxyType.HTTP,
+        shopId: shopId,
+        location: location
       })
     })
 
@@ -57,7 +67,17 @@ export default function QuickAddForm({
       <div className="box-body">
         <div className="grid grid-cols-12 sm:gap-3 mb-4">
 
-          <div className="col-span-12">
+          <div className="md:col-span-6 col-span-12">
+            <USelect
+              label="Type"
+              options={typeOptions}
+              onChange={(value) => setType(value)}
+              disabled={disabled}
+              value={type}
+            />
+          </div>
+
+          <div className="md:col-span-6 col-span-12">
             <USelect
               label="Shop"
               options={shopOptions}
@@ -66,7 +86,17 @@ export default function QuickAddForm({
             />
           </div>
 
-          <div className="col-span-12">
+          <div className="md:col-span-6 col-span-12">
+            <USelect
+              label="Location"
+              options={locationOptions}
+              onChange={(value) => setLocation(value)}
+              disabled={disabled}
+              value={location}
+            />
+          </div>
+
+          <div className="md:col-span-6 col-span-12">
             <label htmlFor="quickAddFormat" className="form-label">
               Format
             </label>
@@ -91,7 +121,6 @@ export default function QuickAddForm({
               disabled={disabled}
             ></textarea>
           </div>
-
 
         </div>
       </div>

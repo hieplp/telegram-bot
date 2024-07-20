@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.payload.proxy;
 
+import dev.hieplp.telegram.bot.common.enums.proxy.ProxyLocation;
 import dev.hieplp.telegram.bot.common.enums.proxy.ProxyStatus;
 import dev.hieplp.telegram.bot.common.enums.proxy.ProxyType;
 import dev.hieplp.telegram.bot.entity.ProxyEntity;
@@ -26,6 +27,7 @@ public class CommonProxyRes {
     private ProxyType type;
     private Timestamp expiredAt;
     private Timestamp createdAt;
+    private ProxyLocation location;
     private int profileCount;
     private CommonShopRes shop;
 

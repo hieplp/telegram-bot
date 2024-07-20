@@ -14,4 +14,6 @@ public interface GroupStore {
     Page<GroupEntity> get(GetGroupsReq req);
 
     List<GroupEntity> findAll();
+
+    List<GroupEntity> findAllById(List<String> id);
 }
