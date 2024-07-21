@@ -11,6 +11,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Component
@@ -23,6 +26,12 @@ public class GameStoreImpl implements GameStore {
     public GameEntity save(GameEntity entity) {
         log.info("Save game entity: {}", entity);
         return repository.save(entity);
+    }
+
+    @Override
+    public List<GameEntity> saveAll(List<GameEntity> entities) {
+        log.info("Save all game entities: {}", entities);
+        return repository.saveAll(entities);
     }
 
     @Override
@@ -45,5 +54,17 @@ public class GameStoreImpl implements GameStore {
     public List<GameEntity> findAll() {
         log.info("Find all games");
         return repository.findAll();
+    }
+
+    @Override
+    public Map<String, GameEntity> getGameMap(List<String> gameIds) {
+        log.info("Get game map by ids: {}", gameIds);
+        final var games = repository.findAllById(gameIds);
+        return games.stream().collect(
+                Collectors.toMap(
+                        GameEntity::getGameId,
+                        Function.identity()
+                )
+        );
     }
 }

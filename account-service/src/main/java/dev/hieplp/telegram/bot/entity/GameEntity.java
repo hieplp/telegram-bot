@@ -6,6 +6,8 @@ import dev.hieplp.telegram.bot.common.enums.game.GameType;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -43,5 +45,9 @@ public class GameEntity extends AbstractAuditEntity {
 
     @Column(name = "additional_info", columnDefinition = "TEXT")
     private String additionalInfo;
+
+    @OneToMany(mappedBy = "game")
+    @ToString.Exclude
+    private List<GameProfileEntity> profiles;
 
 }

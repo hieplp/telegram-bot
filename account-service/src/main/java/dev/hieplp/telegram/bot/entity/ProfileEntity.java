@@ -7,6 +7,8 @@ import dev.hieplp.telegram.bot.common.enums.profile.ProfileType;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -48,5 +50,9 @@ public class ProfileEntity extends AbstractAuditEntity {
     @ManyToOne
     @JoinColumn(name = "group_id")
     private GroupEntity group;
+
+    @OneToMany(mappedBy = "profile")
+    @ToString.Exclude
+    private List<GameProfileEntity> games;
 
 }

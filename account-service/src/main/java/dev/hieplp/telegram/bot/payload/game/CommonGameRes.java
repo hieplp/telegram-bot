@@ -15,6 +15,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class CommonGameRes {
+
     private String gameId;
     private String name;
     private String description;

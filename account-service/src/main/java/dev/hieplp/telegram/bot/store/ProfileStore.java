@@ -5,6 +5,7 @@ import dev.hieplp.telegram.bot.payload.profile.GetProfilesReq;
 import org.springframework.data.domain.Page;
 
 import java.util.List;
+import java.util.Map;
 
 public interface ProfileStore {
     ProfileEntity save(ProfileEntity entity);
@@ -18,4 +19,6 @@ public interface ProfileStore {
     List<ProfileEntity> findAll();
 
     List<ProfileEntity> saveAll(List<ProfileEntity> entities);
+
+    Map<String, ProfileEntity> getProfileMap(List<String> profileIds);
 }
