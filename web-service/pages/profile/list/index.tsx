@@ -36,9 +36,7 @@ const ProfileList = () => {
         setTotalProfiles(data.total)
       })
       .catch((error) => ToastUtil.error(error))
-      .finally(() => {
-        setLoading(false);
-      })
+      .finally(() => setLoading(false))
   }
 
   return (

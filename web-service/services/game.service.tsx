@@ -14,6 +14,7 @@ const GameService = {
     pageNo: number,
     pageSize: number
   }): Promise<ListResp> => {
+    params.pageNo = params.pageNo - 1;
     return getList("/games", params);
   },
 

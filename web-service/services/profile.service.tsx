@@ -32,7 +32,7 @@ const ProfileService = {
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   toOptions: (data: Profile[]): Option[] => {
     return data.map((item) => ({
-      value: item.groupId,
+      value: item.profileId ?? "",
       label: item.phoneNumber
     }))
   }
