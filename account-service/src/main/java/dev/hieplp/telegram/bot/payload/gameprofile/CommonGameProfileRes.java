@@ -1,6 +1,11 @@
 package dev.hieplp.telegram.bot.payload.gameprofile;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import dev.hieplp.telegram.bot.entity.GameEntity;
 import dev.hieplp.telegram.bot.entity.GameProfileEntity;
+import dev.hieplp.telegram.bot.entity.ProfileEntity;
+import dev.hieplp.telegram.bot.payload.game.CommonGameRes;
+import dev.hieplp.telegram.bot.payload.profile.CommonProfileRes;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -13,16 +18,30 @@ import java.util.List;
 @AllArgsConstructor
 public class CommonGameProfileRes {
 
-    private String gameId;
-    private String profileId;
+    private CommonGameRes game;
+    private CommonProfileRes profile;
     private String queryId;
 
     public CommonGameProfileRes(GameProfileEntity entity) {
         BeanUtils.copyProperties(entity, this);
     }
 
+    public CommonGameProfileRes(GameEntity gameEntity, ProfileEntity profileEntity) {
+        this.game = new CommonGameRes(gameEntity);
+        this.profile = new CommonProfileRes(profileEntity);
+    }
+
+    public CommonGameProfileRes(ProfileEntity profileEntity) {
+        this.profile = new CommonProfileRes(profileEntity);
+    }
+
     public static List<CommonGameProfileRes> from(List<GameProfileEntity> entities) {
         return entities.stream().map(CommonGameProfileRes::new).toList();
+    }
+
+    @JsonIgnore
+    public String getProfileId() {
+        return profile.getProfileId();
     }
 
 }

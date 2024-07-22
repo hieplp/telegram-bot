@@ -1,7 +1,9 @@
 package dev.hieplp.telegram.bot.service.impl;
 
 import dev.hieplp.telegram.bot.entity.GameProfileEntity;
+import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
 import dev.hieplp.telegram.bot.payload.gameprofile.CommonGameProfileRes;
+import dev.hieplp.telegram.bot.payload.gameprofile.GetGameProfilesReq;
 import dev.hieplp.telegram.bot.payload.gameprofile.SaveGameProfileReq;
 import dev.hieplp.telegram.bot.service.GameProfileService;
 import dev.hieplp.telegram.bot.store.GameProfileStore;
@@ -13,6 +15,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -24,11 +28,11 @@ public class GameProfileServiceImpl implements GameProfileService {
     private final GameProfileStore gameProfileStore;
 
     @Override
-    public CommonGameProfileRes save(SaveGameProfileReq req) {
-        log.info("Save game profile request: {}", req);
+    public CommonGameProfileRes save(String gameId, SaveGameProfileReq req) {
+        log.info("Save profile for game: {} with request: {}", gameId, req);
 
         final var profile = profileStore.findById(req.profileId());
-        final var game = gameStore.findById(req.gameId());
+        final var game = gameStore.findById(gameId);
 
         var entity = new GameProfileEntity();
         entity.setGame(game);
@@ -42,26 +46,27 @@ public class GameProfileServiceImpl implements GameProfileService {
     }
 
     @Override
-    public List<CommonGameProfileRes> saveAll(List<SaveGameProfileReq> reqs) {
-        log.info("Save all game profile request: {}", reqs);
+    public List<CommonGameProfileRes> saveAll(String gameId, List<SaveGameProfileReq> reqs) {
+        log.info("Save all profiles for game: {} with request: {}", gameId, reqs);
 
-        final var gameIds = new ArrayList<String>();
-        final var profileIds = new ArrayList<String>();
-        reqs.forEach(req -> {
-            gameIds.add(req.gameId());
-            profileIds.add(req.profileId());
-        });
-        final var gameMap = gameStore.getGameMap(gameIds);
+        //
+        final var profileIds = reqs.stream()
+                .map(SaveGameProfileReq::profileId)
+                .toList();
         final var profileMap = profileStore.getProfileMap(profileIds);
 
+        //
+        final var gameEntity = gameStore.findById(gameId);
+
+        //
         final var entities = new ArrayList<GameProfileEntity>();
         reqs.forEach(req -> {
-            final var game = gameMap.get(req.gameId());
             final var profile = profileMap.get(req.profileId());
-            final var entity = new GameProfileEntity();
-            entity.setGame(game);
-            entity.setProfile(profile);
-            entity.setQueryId(req.queryId());
+            final var entity = GameProfileEntity.builder()
+                    .queryId(req.queryId())
+                    .game(gameEntity)
+                    .profile(profile)
+                    .build();
             entities.add(entity);
         });
 
@@ -69,5 +74,35 @@ public class GameProfileServiceImpl implements GameProfileService {
         log.debug("Saved game profile entities: {}", savedEntities);
 
         return CommonGameProfileRes.from(savedEntities);
+    }
+
+    @Override
+    public CommonPaginationResponse<CommonGameProfileRes> findAll(String gameId, GetGameProfilesReq req) {
+        log.info("Find all profiles for game: {} with request: {}", gameId, req);
+
+        //
+        final var gameEntity = gameStore.findById(gameId);
+
+        //
+        final var profilePage = profileStore.findAll(req);
+        final var profileMap = profilePage.getContent().stream()
+                .map(profileEntity -> new CommonGameProfileRes(gameEntity, profileEntity))
+                .collect(Collectors.toMap(
+                        CommonGameProfileRes::getProfileId,
+                        Function.identity()
+                ));
+
+        //
+        final var gameProfileEntities = gameProfileStore.findAll(gameId, profileMap.keySet());
+        gameProfileEntities.forEach(entity -> {
+            final var profileId = entity.getProfile().getProfileId();
+            if (!profileMap.containsKey(profileId)) {
+                return;
+            }
+            final var profile = profileMap.get(profileId);
+            profile.setQueryId(entity.getQueryId());
+        });
+
+        return new CommonPaginationResponse<>(profilePage, new ArrayList<>(profileMap.values()));
     }
 }

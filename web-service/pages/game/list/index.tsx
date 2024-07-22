@@ -13,7 +13,6 @@ import SearchBox from "@/pages/game/list/_components/SearchBox";
 
 const GameList = () => {
 
-
   const [games, setGames] = useState<Game[]>([])
 
   const [totalGames, setTotalGames] = useState(0)
@@ -76,7 +75,6 @@ const GameList = () => {
             pageSize={10}
           />
         </div>
-
 
       </FullWidthLayout>
 

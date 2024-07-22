@@ -1,12 +1,16 @@
 package dev.hieplp.telegram.bot.service;
 
+import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
 import dev.hieplp.telegram.bot.payload.gameprofile.CommonGameProfileRes;
+import dev.hieplp.telegram.bot.payload.gameprofile.GetGameProfilesReq;
 import dev.hieplp.telegram.bot.payload.gameprofile.SaveGameProfileReq;
 
 import java.util.List;
 
 public interface GameProfileService {
-    CommonGameProfileRes save(SaveGameProfileReq req);
+    CommonGameProfileRes save(String gameId, SaveGameProfileReq req);
 
-    List<CommonGameProfileRes> saveAll(List<SaveGameProfileReq> reqs);
+    List<CommonGameProfileRes> saveAll(String gameId, List<SaveGameProfileReq> reqs);
+
+    CommonPaginationResponse<CommonGameProfileRes> findAll(String gameId, GetGameProfilesReq req);
 }

@@ -3,10 +3,10 @@
   font-family: "remixicon";
   src: url("../public/assets/iconfonts/RemixIcons/fonts/remixicon.eot");
   src: url("../public/assets/iconfonts/RemixIcons/fonts/remixicon.eot") format("embedded-opentype"),
-    url("../public/assets/iconfonts/RemixIcons/fonts/remixicon.woff2") format("woff2"),
-    url("../public/assets/iconfonts/RemixIcons/fonts/remixicon.woff") format("woff"),
-    url("../public/assets/iconfonts/RemixIcons/fonts/remixicon.ttf") format("truetype"),
-    url("../public/assets/iconfonts/RemixIcons/fonts/remixicon.svg") format("svg");
+  url("../public/assets/iconfonts/RemixIcons/fonts/remixicon.woff2") format("woff2"),
+  url("../public/assets/iconfonts/RemixIcons/fonts/remixicon.woff") format("woff"),
+  url("../public/assets/iconfonts/RemixIcons/fonts/remixicon.ttf") format("truetype"),
+  url("../public/assets/iconfonts/RemixIcons/fonts/remixicon.svg") format("svg");
   /* iOS 4.1- */
   font-display: swap;
 }
@@ -18,10 +18,10 @@
   font-style: normal;
   src: url('../public/assets/iconfonts/boxicons/fonts/boxicons.eot');
   src: url('../public/assets/iconfonts/boxicons/fonts/boxicons.eot') format('embedded-opentype'),
-    url('../public/assets/iconfonts/boxicons/fonts/boxicons.woff2') format('woff2'),
-    url('../public/assets/iconfonts/boxicons/fonts/boxicons.woff') format('woff'),
-    url('../public/assets/iconfonts/boxicons/fonts/boxicons.ttf') format('truetype'),
-    url('../public/assets/iconfonts/boxicons/fonts/boxicons.svg') format('svg');
+  url('../public/assets/iconfonts/boxicons/fonts/boxicons.woff2') format('woff2'),
+  url('../public/assets/iconfonts/boxicons/fonts/boxicons.woff') format('woff'),
+  url('../public/assets/iconfonts/boxicons/fonts/boxicons.ttf') format('truetype'),
+  url('../public/assets/iconfonts/boxicons/fonts/boxicons.svg') format('svg');
 }
 
 //tabler-icons
@@ -31,17 +31,17 @@
   font-weight: 400;
   src: url("../public/assets/iconfonts/tabler-icons/iconfont/fonts/tabler-icons.eot");
   src: url("../public/assets/iconfonts/tabler-icons/iconfont/fonts/tabler-icons.eot?#iefix") format("embedded-opentype"),
-    url("../public/assets/iconfonts/tabler-icons/iconfont/fonts/tabler-icons.woff2") format("woff2"),
-    url("../public/assets/iconfonts/tabler-icons/iconfont/fonts/tabler-icons.woff") format("woff"),
-    url("../public/assets/iconfonts/tabler-icons/iconfont/fonts/tabler-icons.ttf") format("truetype"),
-    url("../public/assets/iconfonts/tabler-icons/iconfont/fonts/tabler-icons.svg") format("svg");
+  url("../public/assets/iconfonts/tabler-icons/iconfont/fonts/tabler-icons.woff2") format("woff2"),
+  url("../public/assets/iconfonts/tabler-icons/iconfont/fonts/tabler-icons.woff") format("woff"),
+  url("../public/assets/iconfonts/tabler-icons/iconfont/fonts/tabler-icons.ttf") format("truetype"),
+  url("../public/assets/iconfonts/tabler-icons/iconfont/fonts/tabler-icons.svg") format("svg");
 }
 
 //bootstrap-Icons
 @font-face {
   font-family: "bootstrap-icons";
   src: url("../public/assets/iconfonts/bootstrap-icons/icons/font/fonts/bootstrap-icons.woff2?08efbba7c53d8c5413793eecb19b20bb") format("woff2"),
-    url("../public/assets/iconfonts/bootstrap-icons/icons/font/fonts/bootstrap-icons.woff?08efbba7c53d8c5413793eecb19b20bb") format("woff");
+  url("../public/assets/iconfonts/bootstrap-icons/icons/font/fonts/bootstrap-icons.woff?08efbba7c53d8c5413793eecb19b20bb") format("woff");
 }
 
 //feather-icons
@@ -49,8 +49,8 @@
   font-family: "feather";
   src: url("../public/assets/iconfonts/feather/fonts/feather/feather-webfont.eot?t=1501841394106");
   src: url("../public/assets/iconfonts/feather/fonts/feather/feather-webfont.eot?t=1501841394106") format("embedded-opentype"),
-    url("../public/assets/iconfonts/feather/fonts/feather/feather-webfont.ttf") format("truetype"),
-    url("../public/assets/iconfonts/feather/fonts/feather/feather-webfont.svg") format("svg");
+  url("../public/assets/iconfonts/feather/fonts/feather/feather-webfont.ttf") format("truetype"),
+  url("../public/assets/iconfonts/feather/fonts/feather/feather-webfont.svg") format("svg");
 }
 
 @import "../public/assets/iconfonts/RemixIcons/fonts/remixicon.css";

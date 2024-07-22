@@ -13,9 +13,7 @@ export function AdditionalInformationForm({
 
   const handleUpdateData = (index: number, key: string, value: string) => {
     const newData = [...data];
-    console.log(newData)
     newData[index] = {key, value};
-    console.log(newData)
     setData(newData);
   }
 

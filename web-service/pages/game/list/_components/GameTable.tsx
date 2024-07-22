@@ -9,27 +9,36 @@ import GameType from "@/shared/constants/GameType";
 const ActionGroup = ({gameId}: { gameId?: string }) => {
   return (
     <Fragment>
+      {/*<Link*/}
+      {/*  aria-label="anchor"*/}
+      {/*  href="/components/apps/jobs/job-details/"*/}
+      {/*  className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary me-2"*/}
+      {/*>*/}
+      {/*  <i className="ri-eye-line"></i>*/}
+      {/*</Link>*/}
+
       <Link
         aria-label="anchor"
-        href="/components/apps/jobs/job-details/"
+        href={`/game/${gameId}/profile`}
         className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary me-2"
       >
-        <i className="ri-eye-line"></i>
+        <i className="ri-user-line"></i>
       </Link>
-      <Link
-        aria-label="anchor"
-        href="#!"
-        className="ti-btn ti-btn-icon ti-btn-sm ti-btn-info me-2"
-      >
-        <i className="ri-edit-line"></i>
-      </Link>
-      <Link
-        aria-label="anchor"
-        href="#!"
-        className="ti-btn ti-btn-icon ti-btn-sm ti-btn-danger"
-      >
-        <i className="ri-delete-bin-line"></i>
-      </Link>
+
+      {/*<Link*/}
+      {/*  aria-label="anchor"*/}
+      {/*  href="#!"*/}
+      {/*  className="ti-btn ti-btn-icon ti-btn-sm ti-btn-info me-2"*/}
+      {/*>*/}
+      {/*  <i className="ri-edit-line"></i>*/}
+      {/*</Link>*/}
+      {/*<Link*/}
+      {/*  aria-label="anchor"*/}
+      {/*  href="#!"*/}
+      {/*  className="ti-btn ti-btn-icon ti-btn-sm ti-btn-danger"*/}
+      {/*>*/}
+      {/*  <i className="ri-delete-bin-line"></i>*/}
+      {/*</Link>*/}
     </Fragment>
   )
 }

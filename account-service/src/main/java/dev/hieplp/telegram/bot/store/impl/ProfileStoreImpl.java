@@ -1,6 +1,7 @@
 package dev.hieplp.telegram.bot.store.impl;
 
 import dev.hieplp.telegram.bot.common.exception.NotFoundException;
+import dev.hieplp.telegram.bot.common.utils.SpecUtils;
 import dev.hieplp.telegram.bot.entity.ProfileEntity;
 import dev.hieplp.telegram.bot.payload.profile.GetProfilesReq;
 import dev.hieplp.telegram.bot.repository.ProfileRepository;
@@ -8,10 +9,13 @@ import dev.hieplp.telegram.bot.store.ProfileStore;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
 
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -46,7 +50,14 @@ public class ProfileStoreImpl implements ProfileStore {
     @Override
     public Page<ProfileEntity> findAll(GetProfilesReq req) {
         log.info("Find all with request: {}", req);
-        return repository.findAll(req.toPageable());
+
+        final var where = new LinkedList<Specification<ProfileEntity>>();
+
+        if (Objects.nonNull(req.getPhoneNumber())) {
+            where.add(SpecUtils.like("phoneNumber", req.getPhoneNumber()));
+        }
+
+        return repository.findAll(SpecUtils.where(where), req.toPageable());
     }
 
     @Override
