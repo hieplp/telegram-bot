@@ -34,6 +34,7 @@ public class CommonProxyRes {
     public CommonProxyRes(ProxyEntity entity) {
         BeanUtils.copyProperties(entity, this);
         this.shop = Objects.nonNull(entity.getShop()) ? new CommonShopRes(entity.getShop()) : null;
+        this.profileCount = entity.getProfiles().size();
     }
 
     public static List<CommonProxyRes> from(List<ProxyEntity> entities) {

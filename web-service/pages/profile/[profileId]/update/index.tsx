@@ -31,8 +31,6 @@ const ProfileUpdate = () => {
 
   const [loading, setLoading] = useState(false);
 
-  const [firstRender, setFirstRender] = useState(false);
-
   const [profileLoaded, setProfileLoaded] = useState(false);
 
   const [proxyOptions, setProxyOptions] = useState<Option[]>([]);
@@ -60,25 +58,22 @@ const ProfileUpdate = () => {
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
   useEffect(() => {
-    Promise.all([
-      // Fetch all proxies
-      ProxyService.getAllProxies().then((data) => setProxyOptions(ProxyService.toOptions(data))),
+    // Fetch all proxies
+    ProxyService.getAllProxies().then((data) => setProxyOptions(ProxyService.toOptions(data)));
 
-      // Fetch all shops
-      ShopService.getAllShops().then((data) => setShopOptions(ShopService.toOptions(data))),
+    // Fetch all shops
+    ShopService.getAllShops().then((data) => setShopOptions(ShopService.toOptions(data)));
 
-      // Fetch all groups
-      GroupService.getAllGroups().then((data) => setGroupOptions(GroupService.toOptions(data)))
-    ]).then(() => setFirstRender(true))
+    // Fetch all groups
+    GroupService.getAllGroups().then((data) => setGroupOptions(GroupService.toOptions(data)));
   }, [])
 
   useEffect(() => {
-    if (!profileId || !firstRender) {
+    if (!profileId) {
       return;
     }
     handleGetProfile();
-    console.log("ddd", groupOptions)
-  }, [firstRender, profileId]);
+  }, [profileId]);
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -129,7 +124,7 @@ const ProfileUpdate = () => {
 
 
         <div className="box-body">
-          {firstRender && profileLoaded && (
+          {profileLoaded && (
             <CreateForm
               data={data}
               setData={setData}

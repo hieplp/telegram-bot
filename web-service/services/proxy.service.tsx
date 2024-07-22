@@ -1,5 +1,5 @@
 import {ProxyFomData} from "@/pages/proxy/create/_components/CreateForm";
-import {create, get, getList} from "@/shared/utils/api.util";
+import {create, get, getList, update} from "@/shared/utils/api.util";
 import ListResp from "@/shared/types/list-resp.t";
 import Proxy from "@/shared/types/proxy.t";
 import {Option} from "@/shared/layout-components/input/u-select";
@@ -14,6 +14,16 @@ const ProxyService = {
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   bulkCreate: async (data: ProxyFomData[]) => {
     return create("/proxies/bulk", data);
+  },
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  update: async (proxyId: string, data: ProxyFomData) => {
+    return update(`/proxies/${proxyId}`, data);
+  },
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  getProxy: async (proxyId: string): Promise<Proxy> => {
+    return get(`/proxies/${proxyId}`);
   },
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -35,7 +45,7 @@ const ProxyService = {
   toOptions: (data: Proxy[]): Option[] => {
     return data.map((item) => ({
       value: item.proxyId,
-      label: `${item.host}:${item.port} (${item.location})`
+      label: `${item.host}:${item.port} (${item.location} : ${item.profileCount})`
     }))
   }
 

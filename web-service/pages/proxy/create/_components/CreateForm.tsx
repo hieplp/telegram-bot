@@ -14,6 +14,7 @@ export interface ProxyFomData {
   expiredAt?: Date;
   shopId?: string;
   location?: string;
+  status?: string;
 }
 
 interface CreateFormProps {

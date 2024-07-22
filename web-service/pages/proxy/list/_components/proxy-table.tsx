@@ -14,10 +14,15 @@ const ActionGroup = ({proxyId}: { proxyId: string }) => {
             className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary  me-2">
         <i className="ri-eye-line"></i>
       </Link>
-      <Link aria-label="anchor" href="#!"
-            className="ti-btn ti-btn-icon ti-btn-sm ti-btn-info  me-2">
+
+      <Link
+        aria-label="anchor"
+        href={`/proxy/${proxyId}/update`}
+        className="ti-btn ti-btn-icon ti-btn-sm ti-btn-info me-2"
+      >
         <i className="ri-edit-line"></i>
       </Link>
+
       <Link aria-label="anchor" href="#!"
             className="ti-btn ti-btn-icon ti-btn-sm ti-btn-danger">
         <i className="ri-delete-bin-line"></i>
