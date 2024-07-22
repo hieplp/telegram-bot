@@ -1,4 +1,4 @@
-import {create, get, getList} from "@/shared/utils/api.util";
+import {create, get, getList, update} from "@/shared/utils/api.util";
 import {ProfileFormData} from "@/pages/profile/create/_components/CreateForm";
 import ListResp from "@/shared/types/list-resp.t";
 import Profile from "@/shared/types/profile.t";
@@ -13,6 +13,16 @@ const ProfileService = {
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   bulkCreate: async (data: ProfileFormData[]) => {
     return create("/profiles/bulk", data);
+  },
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  update: async (profileId: string, data: ProfileFormData) => {
+    return update(`/profiles/${profileId}`, data);
+  },
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  getProfile: async (profileId: string): Promise<Profile> => {
+    return get(`/profiles/${profileId}`);
   },
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

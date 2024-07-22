@@ -22,6 +22,7 @@ import java.util.Objects;
 public class CommonProfileRes {
     private String profileId;
     private String phoneNumber;
+    private String description;
     private ProfileStatus status;
     private ProfileType type;
     private CommonProxyRes proxy;

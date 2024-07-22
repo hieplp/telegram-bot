@@ -20,7 +20,7 @@ const ActionGroup = ({profileId}: { profileId?: string }) => {
       </Link>
       <Link
         aria-label="anchor"
-        href="#!"
+        href={`/profile/${profileId}/update`}
         className="ti-btn ti-btn-icon ti-btn-sm ti-btn-info me-2"
       >
         <i className="ri-edit-line"></i>

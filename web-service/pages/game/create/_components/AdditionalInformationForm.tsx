@@ -36,7 +36,7 @@ export function AdditionalInformationForm({
 
         <button
           aria-label="button"
-          className="ti-btn ti-btn-primary !rounded-s-none !mb-0"
+          className="ti-btn ti-btn-primary !mb-0"
           type="button"
           onClick={handleAddData}
         >

@@ -50,37 +50,37 @@ public class GameServiceImpl implements GameService {
 
         var isUpdated = false;
 
-        if (ObjectUtils.nullSafeEquals(req.name(), entity.getName())) {
+        if (!ObjectUtils.nullSafeEquals(req.name(), entity.getName())) {
             entity.setName(req.name());
             isUpdated = true;
         }
 
-        if (ObjectUtils.nullSafeEquals(req.description(), entity.getDescription())) {
+        if (!ObjectUtils.nullSafeEquals(req.description(), entity.getDescription())) {
             entity.setDescription(req.description());
             isUpdated = true;
         }
 
-        if (ObjectUtils.nullSafeEquals(req.refLink(), entity.getRefLink())) {
+        if (!ObjectUtils.nullSafeEquals(req.refLink(), entity.getRefLink())) {
             entity.setRefLink(req.refLink());
             isUpdated = true;
         }
 
-        if (ObjectUtils.nullSafeEquals(req.type(), entity.getType())) {
+        if (!ObjectUtils.nullSafeEquals(req.type(), entity.getType())) {
             entity.setType(req.type());
             isUpdated = true;
         }
 
-        if (ObjectUtils.nullSafeEquals(req.status(), entity.getStatus())) {
+        if (!ObjectUtils.nullSafeEquals(req.status(), entity.getStatus())) {
             entity.setStatus(req.status());
             isUpdated = true;
         }
 
-        if (ObjectUtils.nullSafeEquals(req.durationInSecs(), entity.getDurationInSecs())) {
+        if (!ObjectUtils.nullSafeEquals(req.durationInSecs(), entity.getDurationInSecs())) {
             entity.setDurationInSecs(req.durationInSecs());
             isUpdated = true;
         }
 
-        if (ObjectUtils.nullSafeEquals(req.additionalInfo(), entity.getAdditionalInfo())) {
+        if (!ObjectUtils.nullSafeEquals(req.additionalInfo(), entity.getAdditionalInfo())) {
             entity.setAdditionalInfo(JsonUtils.toJson(req.additionalInfo()));
             isUpdated = true;
         }

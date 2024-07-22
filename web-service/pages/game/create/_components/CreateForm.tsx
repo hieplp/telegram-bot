@@ -7,7 +7,8 @@ export interface GameFormData {
   type: string;
   refLink: string;
   durationInSecs: number;
-  additionalInfo?: object
+  additionalInfo?: object;
+  status?: string;
 }
 
 interface CreateFormProps {

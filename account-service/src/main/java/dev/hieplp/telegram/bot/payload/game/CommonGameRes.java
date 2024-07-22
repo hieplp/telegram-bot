@@ -2,6 +2,7 @@ package dev.hieplp.telegram.bot.payload.game;
 
 import dev.hieplp.telegram.bot.common.enums.game.GameStatus;
 import dev.hieplp.telegram.bot.common.enums.game.GameType;
+import dev.hieplp.telegram.bot.common.utils.JsonUtils;
 import dev.hieplp.telegram.bot.entity.GameEntity;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -10,6 +11,8 @@ import org.springframework.beans.BeanUtils;
 
 import java.sql.Timestamp;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 @Data
 @AllArgsConstructor
@@ -23,11 +26,14 @@ public class CommonGameRes {
     private GameType type;
     private GameStatus status;
     private Long durationInSecs;
-    private String additionalInfo;
+    private Map<String, Object> additionalInfo;
     private Timestamp createdAt;
 
     public CommonGameRes(GameEntity entity) {
         BeanUtils.copyProperties(entity, this);
+        if (Objects.nonNull(entity.getAdditionalInfo())) {
+            this.additionalInfo = JsonUtils.toMap(entity.getAdditionalInfo());
+        }
     }
 
     public static List<CommonGameRes> from(List<GameEntity> entities) {

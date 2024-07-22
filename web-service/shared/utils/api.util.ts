@@ -191,4 +191,16 @@ export const create = (url: string, data: any): Promise<any> => {
   })
 }
 
+export const update = (url: string, data: any): Promise<any> => {
+  return new Promise((resolve, reject) => {
+    ApiUtil.put(url, data)
+      .then((data) => {
+        resolve(data)
+      })
+      .catch((error) => {
+        reject(error)
+      })
+  })
+}
+
 export {ApiUtil, NonAuthApiUtil}

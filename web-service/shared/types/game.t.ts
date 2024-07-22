@@ -8,5 +8,5 @@ export default interface Game {
   durationInSecs: number;
   createdAt: Date;
   updatedAt: Date;
-  additionalData: any;
+  additionalInfo: any;
 }

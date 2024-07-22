@@ -9,6 +9,7 @@ export interface ProfileFormData {
   shopId?: string,
   location?: string,
   type: string,
+  status?: string
 }
 
 interface CreateFormProps {
@@ -61,6 +62,7 @@ export default function CreateForm({
         <USelect
           label="Type"
           options={typeOptions}
+          value={data.type}
           defaultValue={typeOptions[0]}
           onChange={(value) => updateData("type", value)}
           disabled={disabled}

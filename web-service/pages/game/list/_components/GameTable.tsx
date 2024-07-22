@@ -25,13 +25,14 @@ const ActionGroup = ({gameId}: { gameId?: string }) => {
         <i className="ri-user-line"></i>
       </Link>
 
-      {/*<Link*/}
-      {/*  aria-label="anchor"*/}
-      {/*  href="#!"*/}
-      {/*  className="ti-btn ti-btn-icon ti-btn-sm ti-btn-info me-2"*/}
-      {/*>*/}
-      {/*  <i className="ri-edit-line"></i>*/}
-      {/*</Link>*/}
+      <Link
+        aria-label="anchor"
+        href={`/game/${gameId}/update`}
+        className="ti-btn ti-btn-icon ti-btn-sm ti-btn-info me-2"
+      >
+        <i className="ri-edit-line"></i>
+      </Link>
+
       {/*<Link*/}
       {/*  aria-label="anchor"*/}
       {/*  href="#!"*/}
