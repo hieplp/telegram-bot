@@ -13,11 +13,11 @@ const ActionGroup = ({shopId}: { shopId: string }) => {
         <i className="ri-eye-line"></i>
       </Link>
 
-        <Link
-          aria-label="anchor"
-          href={`/shop/${shopId}/update`}
-          className="ti-btn ti-btn-icon ti-btn-sm ti-btn-info me-2"
-        >
+      <Link
+        aria-label="anchor"
+        href={`/shop/${shopId}/update`}
+        className="ti-btn ti-btn-icon ti-btn-sm ti-btn-info me-2"
+      >
         <i className="ri-edit-line"></i>
       </Link>
 

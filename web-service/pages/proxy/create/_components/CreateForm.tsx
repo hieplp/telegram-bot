@@ -42,14 +42,6 @@ export default function CreateForm({
     })
   }
 
-  // const typeOptions = useMemo(() => {
-  //   return Object.values(ProxyType).map((value) => ({value: value, label: value}))
-  // }, [])
-  //
-  // const locationOptions = useMemo(() => {
-  //   return Object.values(ProxyLocation).map((value) => ({value: value, label: value}))
-  // }, [])
-
   return (
     <div className="grid grid-cols-12 sm:gap-3 mb-4">
       <div className="md:col-span-6 col-span-12">

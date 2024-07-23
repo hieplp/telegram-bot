@@ -7,5 +7,6 @@ import lombok.EqualsAndHashCode;
 @Data
 @EqualsAndHashCode(callSuper = true)
 public class GetProfilesReq extends CommonPaginationRequest {
-    String phoneNumber;
+    private String phoneNumber;
+    private String proxyId;
 }

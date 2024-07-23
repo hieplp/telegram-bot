@@ -58,7 +58,7 @@ public class SpecUtils {
             return null;
         }
 
-        Specification<T> where = Specification.where(list.remove(0));
+        Specification<T> where = Specification.where(list.removeFirst());
         for (Specification<T> spec : list) {
             where = where.and(spec);
         }

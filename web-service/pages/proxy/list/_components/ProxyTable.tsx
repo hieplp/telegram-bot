@@ -5,13 +5,17 @@ import ProxyStatus from "@/shared/constants/ProxyStatus";
 import DateUtil from "@/shared/utils/date.util";
 import ProxyType from "@/shared/constants/ProxyType";
 import Shop from "@/shared/types/shop.t";
+import {ExpiredAtColumn} from "@/pages/proxy/create/_components/ExpiredAtColumn";
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 const ActionGroup = ({proxyId}: { proxyId: string }) => {
   return (
     <Fragment>
-      <Link aria-label="anchor" href="/components/apps/jobs/job-details/"
-            className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary  me-2">
+      <Link
+        aria-label="anchor"
+        href={`/proxy/${proxyId}`}
+        className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary me-2"
+      >
         <i className="ri-eye-line"></i>
       </Link>
 
@@ -28,46 +32,6 @@ const ActionGroup = ({proxyId}: { proxyId: string }) => {
         <i className="ri-delete-bin-line"></i>
       </Link>
     </Fragment>
-  )
-}
-
-// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-const ExpiredAtColumn = ({expiredAt}: { expiredAt?: Date }) => {
-
-  if (!expiredAt) {
-    return (
-      <p className="text-center text-danger">
-        Not set
-      </p>
-    )
-  }
-
-  const color = useMemo(() => {
-    const currentDate = new Date();
-
-    const expiredAtDate = new Date(expiredAt);
-
-    // Show danger color if the expired date is less than the current date
-    if (expiredAtDate < currentDate) {
-      return "text-danger bg-danger/10"
-    }
-
-    // Show warning color if the expired date is less than 7 days
-    const diff = Math.abs(expiredAtDate.getTime() - currentDate.getTime());
-    const diffDays = Math.ceil(diff / (1000 * 3600 * 24));
-    if (diffDays <= 7) {
-      return "text-warning bg-warning/10";
-    }
-
-    return "text-success"
-  }, [expiredAt])
-
-  return (
-    <span className={"badge text-md py-1 " + color}>
-      <i className="bi bi-clock me-1"></i>
-      {DateUtil.toFormattedString(expiredAt)}
-    </span>
   )
 }
 
@@ -126,7 +90,6 @@ const ShopColumn = ({shop}: ShopColumnProps) => {
     </Link>
   )
 }
-
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -201,7 +164,10 @@ export default function ProxyTable({
             </td>
             <td className="">{DateUtil.toFormattedString(proxy.createdAt)}</td>
             <td className="">
-              <ExpiredAtColumn expiredAt={proxy.expiredAt}/>
+              <ExpiredAtColumn
+                isBadge={true}
+                expiredAt={proxy.expiredAt}
+              />
             </td>
             <td className="">{proxy.profileCount}</td>
             <td>

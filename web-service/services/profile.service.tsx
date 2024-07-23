@@ -4,6 +4,12 @@ import ListResp from "@/shared/types/list-resp.t";
 import Profile from "@/shared/types/profile.t";
 import {Option} from "@/shared/layout-components/input/u-select";
 
+export type GetProfilesParams = {
+  pageNo: number,
+  pageSize: number,
+  proxyId?: string
+}
+
 const ProfileService = {
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   create: async (data: ProfileFormData) => {
@@ -26,10 +32,7 @@ const ProfileService = {
   },
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  getProfiles: async (params: {
-    pageNo: number,
-    pageSize: number
-  }): Promise<ListResp> => {
+  getProfiles: async (params: GetProfilesParams): Promise<ListResp> => {
     params.pageNo = params.pageNo - 1;
     return getList("/profiles", params);
   },

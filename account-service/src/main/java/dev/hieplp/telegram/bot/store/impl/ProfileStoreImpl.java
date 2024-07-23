@@ -57,6 +57,10 @@ public class ProfileStoreImpl implements ProfileStore {
             where.add(SpecUtils.like("phoneNumber", req.getPhoneNumber()));
         }
 
+        if (Objects.nonNull(req.getProxyId())) {
+            where.add(SpecUtils.joinEqual("proxy", "proxyId", req.getProxyId()));
+        }
+
         return repository.findAll(SpecUtils.where(where), req.toPageable());
     }
 

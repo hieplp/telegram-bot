@@ -1,16 +1,16 @@
-import React, {Fragment, useMemo} from "react";
+import React, {Fragment} from "react";
 import DateUtil from "@/shared/utils/date.util";
 import Link from "next/link";
 import Profile from "@/shared/types/profile.t";
-import Proxy from "@/shared/types/proxy.t";
-import Shop from "@/shared/types/shop.t";
-import Group from "@/shared/types/group.t";
-import ProfileStatus from "@/shared/constants/ProfileStatus";
+import GroupCell from "@/shared/layout-components/cell/GroupCell";
+import ShopCell from "@/shared/layout-components/cell/ShopCell";
+import ProfileStatusCell from "@/shared/layout-components/cell/ProfileStatusCell";
+import ProxyCell from "@/shared/layout-components/cell/ProxyCell";
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 const ActionGroup = ({profileId}: { profileId?: string }) => {
   return (
-    <Fragment>
+    <>
       <Link
         aria-label="anchor"
         href="/components/apps/jobs/job-details/"
@@ -32,78 +32,10 @@ const ActionGroup = ({profileId}: { profileId?: string }) => {
       >
         <i className="ri-delete-bin-line"></i>
       </Link>
-    </Fragment>
+    </>
   )
 }
 
-// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-const StatusColumn = ({status}: { status?: string }) => {
-  const color = useMemo(() => {
-    if (status === ProfileStatus.ACTIVE) {
-      return "text-success bg-success/10"
-    } else if (status === ProfileStatus.INACTIVE) {
-      return "text-danger bg-danger/10"
-    } else {
-      return "text-warning bg-warning/10"
-    }
-  }, [status])
-
-  return (
-    <span className={"badge text-md py-1 " + color}>
-      {status}
-    </span>
-  )
-}
-
-// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-interface ProxyCellProps {
-  proxy?: Proxy
-}
-
-const ProxyCell = ({proxy}: ProxyCellProps) => {
-  if (!proxy) {
-    return <span className="text-danger">No Proxy</span>
-  }
-  return (
-    <Link aria-label="anchor" href="#!" className="text-primary">
-      {proxy.host}:{proxy.port}
-    </Link>
-  )
-}
-
-// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-interface ShopCellProps {
-  shop?: Shop
-}
-
-const ShopCell = ({shop}: ShopCellProps) => {
-  if (!shop) {
-    return <span className="text-danger">No Shop</span>
-  }
-  return (
-    <Link aria-label="anchor" href="#!" className="text-primary">
-      {shop.name}
-    </Link>
-  )
-}
-
-// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-interface GroupCellProps {
-  group?: Group,
-}
-
-const GroupCell = ({group}: GroupCellProps) => {
-  if (!group) {
-    return <span className="text-danger">No Group</span>
-  }
-  return (
-    <Link aria-label="anchor" href="#!" className="text-primary">
-      {group.name}
-    </Link>
-  )
-}
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -174,7 +106,7 @@ export default function ProfileTable({
               <ShopCell shop={profile.shop}/>
             </td>
             <td className="text-center">
-              <StatusColumn status={profile.status}/>
+              <ProfileStatusCell status={profile.status}/>
             </td>
             <td className="text-center">{DateUtil.toFormattedString(profile.createdAt)}</td>
             <td className="text-center">
