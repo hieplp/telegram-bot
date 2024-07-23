@@ -1,5 +1,6 @@
 const PathConst = {
   PROXY: {
+    STATISTIC: '/proxy/statistic',
     LIST: '/proxy/list',
     CREATE: '/proxy/create',
     BULK_CREATE: '/proxy/bulk-create',

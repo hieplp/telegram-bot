@@ -129,6 +129,13 @@ export const MenuItems: any = [
     selected: false,
     children: [
       {
+        path: PathConst.PROXY.STATISTIC,
+        type: "link",
+        active: false,
+        selected: false,
+        title: "Statistic"
+      },
+      {
         path: PathConst.PROXY.LIST,
         type: "link",
         active: false,
