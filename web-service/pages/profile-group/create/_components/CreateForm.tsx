@@ -6,6 +6,7 @@ export interface GroupFormData {
   name: string,
   description: string,
   type: string,
+  status?: string,
 }
 
 interface CreateFormProps {
@@ -52,6 +53,7 @@ export default function CreateForm({
         <USelect
           label="Type"
           options={typeOptions}
+          value={data.type}
           onChange={(value) => updateData("type", value)}
           disabled={disabled}
         />

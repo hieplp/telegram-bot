@@ -19,4 +19,5 @@ public interface GameStore {
     List<GameEntity> findAll();
 
     Map<String, GameEntity> getGameMap(List<String> gameIds);
+
 }

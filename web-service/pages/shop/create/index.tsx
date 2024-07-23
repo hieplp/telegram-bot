@@ -58,7 +58,7 @@ const ShopCreate = () => {
 
   return (
     <Fragment>
-      <Seo title={"Create Provider"}/>
+      <Seo title={"Create Shop"}/>
       <PageHeader
         currentPage={"Create Shop"}
         activePage={"Shops"}

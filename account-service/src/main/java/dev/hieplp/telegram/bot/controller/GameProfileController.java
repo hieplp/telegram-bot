@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @RestController
@@ -42,6 +43,13 @@ public class GameProfileController {
                                                                                   GetGameProfilesReq req) {
         log.info("Find all profiles for game: {} with request: {}", gameId, req);
         final var res = service.findAll(gameId, req);
+        return CommonResponse.success(res);
+    }
+
+    @GetMapping("/config")
+    public CommonResponse<Map<String, Object>> getAllProfilesConfig(@PathVariable String gameId) {
+        log.info("Get all profiles config for game: {}", gameId);
+        final var res = service.getAllProfilesConfig(gameId);
         return CommonResponse.success(res);
     }
 

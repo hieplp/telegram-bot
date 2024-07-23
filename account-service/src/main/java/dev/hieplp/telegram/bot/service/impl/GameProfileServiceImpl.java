@@ -1,9 +1,11 @@
 package dev.hieplp.telegram.bot.service.impl;
 
+import dev.hieplp.telegram.bot.common.utils.JsonUtils;
 import dev.hieplp.telegram.bot.entity.GameProfileEntity;
 import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
 import dev.hieplp.telegram.bot.payload.gameprofile.CommonGameProfileRes;
 import dev.hieplp.telegram.bot.payload.gameprofile.GetGameProfilesReq;
+import dev.hieplp.telegram.bot.payload.gameprofile.MiniGameProfileRes;
 import dev.hieplp.telegram.bot.payload.gameprofile.SaveGameProfileReq;
 import dev.hieplp.telegram.bot.service.GameProfileService;
 import dev.hieplp.telegram.bot.store.GameProfileStore;
@@ -14,7 +16,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -104,5 +108,27 @@ public class GameProfileServiceImpl implements GameProfileService {
         });
 
         return new CommonPaginationResponse<>(profilePage, new ArrayList<>(profileMap.values()));
+    }
+
+    @Override
+    public Map<String, Object> getAllProfilesConfig(String gameId) {
+        log.info("Get all profiles config for game: {}", gameId);
+
+        var obj = new HashMap<String, Object>();
+
+        final var game = gameStore.findById(gameId);
+        obj.put("durationInSecs", game.getDurationInSecs());
+        obj.putAll(JsonUtils.toMap(game.getAdditionalInfo()));
+
+        final var profileEntities = gameProfileStore.findAllByGame(game);
+        var profiles = profileEntities.stream()
+                .map(p -> MiniGameProfileRes.builder()
+                        .profileId(p.getProfile().getPhoneNumber())
+                        .queryId(p.getQueryId())
+                        .build())
+                .toList();
+        obj.put("profiles", profiles);
+
+        return obj;
     }
 }

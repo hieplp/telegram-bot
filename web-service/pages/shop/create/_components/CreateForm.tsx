@@ -5,6 +5,8 @@ export interface ShopFomData {
   name: string;
   link: string;
   description: string;
+  status?: string;
+  providerId?: string;
 }
 
 interface CreateFormProps {
@@ -49,6 +51,7 @@ export default function CreateForm({
         <USelect
           label="Provider"
           options={providersOptions}
+          value={data.providerId}
           onChange={(value) => updateData("providerId", value)}
           disabled={disabled}
         />

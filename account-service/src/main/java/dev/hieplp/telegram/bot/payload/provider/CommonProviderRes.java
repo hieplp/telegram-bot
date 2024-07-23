@@ -18,6 +18,7 @@ public class CommonProviderRes {
     private String providerId;
     private String name;
     private String link;
+    private String description;
     private ProviderType type;
     private ProviderStatus status;
     private Timestamp createdAt;

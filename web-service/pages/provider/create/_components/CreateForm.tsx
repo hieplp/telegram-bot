@@ -8,6 +8,7 @@ export interface ProviderFomData {
   type: string;
   description: string;
   providerId: string;
+  status?: string;
 }
 
 interface CreateFormProps {
@@ -54,6 +55,7 @@ export default function CreateForm({
         <USelect
           label="Type"
           options={typeOptions}
+          value={data.type}
           onChange={(value) => updateData("type", value)}
           disabled={disabled}
         />

@@ -8,8 +8,8 @@ import PageHeader from "@/shared/layout-components/page-header/pageHeader";
 import PathConst from "@/shared/constants/PathConst";
 import {FullWidthLayout} from "@/shared/layout-components/layout/full-width-layout";
 import Pagination from "@/shared/layout-components/pagination";
-import GroupTable from "@/pages/profile-group/list/_components/group-table";
-import SearchBox from "@/pages/profile-group/list/_components/search-box";
+import GroupTable from "@/pages/profile-group/list/_components/GroupTable";
+import SearchBox from "@/pages/profile-group/list/_components/SearchBox";
 
 const GroupList = () => {
 

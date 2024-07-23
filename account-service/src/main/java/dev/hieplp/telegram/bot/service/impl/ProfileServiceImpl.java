@@ -2,6 +2,7 @@ package dev.hieplp.telegram.bot.service.impl;
 
 import dev.hieplp.telegram.bot.common.enums.profile.ProfileStatus;
 import dev.hieplp.telegram.bot.common.exception.DuplicateException;
+import dev.hieplp.telegram.bot.common.utils.ObjUtils;
 import dev.hieplp.telegram.bot.entity.GroupEntity;
 import dev.hieplp.telegram.bot.entity.ProfileEntity;
 import dev.hieplp.telegram.bot.entity.ProxyEntity;
@@ -139,19 +140,19 @@ public class ProfileServiceImpl implements ProfileService {
             isUpdated = true;
         }
 
-        if (!ObjectUtils.nullSafeEquals(req.proxyId(), profile.getProxy().getProxyId())) {
+        if (ObjUtils.isProxyChanged(req.proxyId(), profile.getProxy())) {
             final var proxy = proxyStore.findById(req.proxyId());
             profile.setProxy(proxy);
             isUpdated = true;
         }
 
-        if (!ObjectUtils.nullSafeEquals(req.groupId(), profile.getGroup().getGroupId())) {
+        if (ObjUtils.isGroupChanged(req.groupId(), profile.getGroup())) {
             final var group = groupStore.findById(req.groupId());
             profile.setGroup(group);
             isUpdated = true;
         }
 
-        if (!ObjectUtils.nullSafeEquals(req.shopId(), profile.getShop().getShopId())) {
+        if (ObjUtils.isShopChanged(req.shopId(), profile.getShop())) {
             final var shop = shopStore.findById(req.shopId());
             profile.setShop(shop);
             isUpdated = true;

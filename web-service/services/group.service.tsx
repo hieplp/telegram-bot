@@ -1,16 +1,22 @@
 import {GroupFormData} from "@/pages/profile-group/create/_components/CreateForm";
-import {create, get, getList} from "@/shared/utils/api.util";
+import {create, get, getList, update} from "@/shared/utils/api.util";
 import ListResp from "@/shared/types/list-resp.t";
 import Group from "@/shared/types/group.t";
 import {Option} from "@/shared/layout-components/input/u-select";
 
 const GroupService = {
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   create: async (data: GroupFormData) => {
     return create("/groups", data);
   },
 
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  update: async (groupId: string, data: GroupFormData) => {
+    return update(`/groups/${groupId}`, data);
+  },
+
+  getGroup: async (groupId: string): Promise<Group> => {
+    return get(`/groups/${groupId}`);
+  },
+
   getGroups: async (params: {
     pageNo: number,
     pageSize: number
@@ -19,12 +25,10 @@ const GroupService = {
     return getList("/groups", params);
   },
 
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   getAllGroups: async (): Promise<Group[]> => {
     return get("/groups/all");
   },
 
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   toOptions: (groups: Group[]): Option[] => {
     const options = [] as Option[];
     groups.forEach((group) => {

@@ -1,6 +1,7 @@
 package dev.hieplp.telegram.bot.store.impl;
 
 import dev.hieplp.telegram.bot.common.utils.SpecUtils;
+import dev.hieplp.telegram.bot.entity.GameEntity;
 import dev.hieplp.telegram.bot.entity.GameProfileEntity;
 import dev.hieplp.telegram.bot.repository.GameProfileRepository;
 import dev.hieplp.telegram.bot.store.GameProfileStore;
@@ -37,5 +38,11 @@ public class GameProfileStoreImpl implements GameProfileStore {
         final var where = Specification.<GameProfileEntity>where(SpecUtils.joinEqual("game", "gameId", gameId))
                 .and(SpecUtils.joinIn("profile", "profileId", profileIds));
         return repository.findAll(where);
+    }
+
+    @Override
+    public List<GameProfileEntity> findAllByGame(GameEntity game) {
+        log.info("Get all game profile entities by game: {}", game);
+        return repository.findAllByGame(game);
     }
 }
