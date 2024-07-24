@@ -1,106 +1,88 @@
-import React, {Component} from "react";
+import React, {useMemo} from "react";
 import {ApexOptions} from "apexcharts";
 import dynamic from "next/dynamic";
+import {ProxyStatisticRes} from "@/services/proxy.service";
 
 const ReactApexChart = dynamic(() => import("react-apexcharts"), {ssr: false});
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-interface spark3 {
-  options?: ApexOptions,
-  width?: number;
-  height?: string | number,
-  series?: ApexOptions['series'],
-  label?: XAxisAnnotations
-  color?: string | string[] | (string & string[]) | undefined
-  endingShape?: string
-  enabled?: boolean;
+interface ProxyCircleChartProps {
+  statistic: ProxyStatisticRes
 }
 
-class ProxyChartData extends Component<{}, spark3> {
-  constructor(props: {} | Readonly<{}>) {
-    super(props);
+export default function ProxyCircleChart({
+                                           statistic
+                                         }: ProxyCircleChartProps) {
 
-    this.state = {
-      series: [32, 27, 25, 16],
-      options: {
+  const options: ApexOptions = {
+    chart: {
+      events: {
+        mounted: (chart: any) => {
+          chart.windowResizeHandler();
+        }
+      },
+      type: 'donut'
+    },
+    dataLabels: {
+      enabled: false,
+    },
+    labels: ['Active', 'Inactive', 'Expired', 'Soon Expired'],
 
-        // labels: ["My First Datset"],
-        chart: {
-          events: {
-            mounted: (chart) => {
-              chart.windowResizeHandler();
-            }
-          },
-          type: 'donut'
-        },
-        dataLabels: {
-          enabled: false,
-        },
-
-        legend: {
-          show: true,
-          position: 'bottom',
-        },
-        stroke: {
-          show: true,
-          curve: 'smooth',
-          lineCap: 'round',
-          colors: ["#fff"],
-          width: 0,
-          dashArray: 0,
-        },
-        plotOptions: {
-
-          pie: {
-            expandOnClick: false,
-            donut: {
-              size: '82%',
-              labels: {
-                show: true,
-                total: {
-                  showAlways: true,
-                  show: true,
-                },
-                name: {
-                  show: true,
-                  fontSize: '20px',
-                  color: '#495057',
-                  offsetY: -4
-                },
-                value: {
-                  show: true,
-                  fontSize: '18px',
-                  color: undefined,
-                  offsetY: 8,
-                  formatter: function (val) {
-                    return val + "%";
-                  }
-                },
-
+    legend: {
+      show: true,
+      position: 'bottom',
+    },
+    stroke: {
+      show: true,
+      curve: 'smooth',
+      lineCap: 'round',
+      colors: ["#fff"],
+      width: 0,
+      dashArray: 0,
+    },
+    plotOptions: {
+      pie: {
+        expandOnClick: false,
+        donut: {
+          size: '82%',
+          labels: {
+            show: true,
+            total: {
+              showAlways: true,
+              show: true,
+            },
+            name: {
+              show: true,
+              fontSize: '20px',
+              color: '#495057',
+              offsetY: -4
+            },
+            value: {
+              show: true,
+              fontSize: '18px',
+              color: undefined,
+              offsetY: 8,
+              formatter: function (val: any) {
+                return val + "%";
               }
-            }
+            },
           }
-        },
-        colors: ["rgb(132, 90, 223)", "rgb(35, 183, 229)", "rgb(245, 184, 73)", "rgb(38, 191, 148)",],
+        }
       }
-
-    };
+    },
+    colors: [
+      "rgb(38, 191, 148)",
+      "rgb(138,136,136)",
+      "rgb(236,4,41)",
+      "rgb(245, 184, 73)",
+    ],
   }
 
-  render() {
-    return (
-      <ReactApexChart options={this.state.options} series={this.state.series} type="donut" height={250}/>
-    );
-  }
-}
+  const series = useMemo(() => {
+    return [statistic.active, statistic.inactive, statistic.expired, statistic.soonExpired]
+  }, [statistic]);
 
-// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-export default function ProxyCircleChart() {
   return (
     <div className="box">
 
@@ -111,7 +93,13 @@ export default function ProxyCircleChart() {
       </div>
 
       <div className="box-body overflow-hidden">
-        <ProxyChartData/>
+        <ReactApexChart
+          options={options}
+          series={series}
+          type="donut"
+          height={250}
+        />
+        {/*<ProxyChartData/>*/}
       </div>
     </div>
   )

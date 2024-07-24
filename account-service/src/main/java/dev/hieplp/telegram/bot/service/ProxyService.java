@@ -1,10 +1,7 @@
 package dev.hieplp.telegram.bot.service;
 
 import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
-import dev.hieplp.telegram.bot.payload.proxy.CommonProxyRes;
-import dev.hieplp.telegram.bot.payload.proxy.CreateProxyReq;
-import dev.hieplp.telegram.bot.payload.proxy.GetProxiesReq;
-import dev.hieplp.telegram.bot.payload.proxy.UpdateProxyReq;
+import dev.hieplp.telegram.bot.payload.proxy.*;
 
 import java.util.List;
 
@@ -15,11 +12,13 @@ public interface ProxyService {
 
     CommonProxyRes update(String proxyId, UpdateProxyReq req);
 
-    CommonProxyRes get(String proxyId);
+    CommonProxyRes findById(String proxyId);
 
-    CommonPaginationResponse<CommonProxyRes> getList(GetProxiesReq req);
+    CommonPaginationResponse<CommonProxyRes> findAll(GetProxiesReq req);
 
     List<CommonProxyRes> exists(List<CommonProxyRes> proxies);
 
-    List<CommonProxyRes> getAll();
+    List<CommonProxyRes> findAll();
+
+    ProxyStatisticRes getStatistic();
 }

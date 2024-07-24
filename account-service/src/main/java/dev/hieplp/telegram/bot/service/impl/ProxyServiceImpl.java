@@ -5,10 +5,7 @@ import dev.hieplp.telegram.bot.common.validator.ProxyValidator;
 import dev.hieplp.telegram.bot.entity.ProxyEntity;
 import dev.hieplp.telegram.bot.entity.ShopEntity;
 import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
-import dev.hieplp.telegram.bot.payload.proxy.CommonProxyRes;
-import dev.hieplp.telegram.bot.payload.proxy.CreateProxyReq;
-import dev.hieplp.telegram.bot.payload.proxy.GetProxiesReq;
-import dev.hieplp.telegram.bot.payload.proxy.UpdateProxyReq;
+import dev.hieplp.telegram.bot.payload.proxy.*;
 import dev.hieplp.telegram.bot.service.ProxyService;
 import dev.hieplp.telegram.bot.store.ProxyStore;
 import dev.hieplp.telegram.bot.store.ShopStore;
@@ -18,7 +15,10 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
+import java.sql.Timestamp;
+import java.time.Duration;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -157,14 +157,14 @@ public class ProxyServiceImpl implements ProxyService {
     }
 
     @Override
-    public CommonProxyRes get(String proxyId) {
+    public CommonProxyRes findById(String proxyId) {
         log.info("Get proxy with id: {}", proxyId);
         var entity = proxyStore.findById(proxyId);
         return new CommonProxyRes(entity);
     }
 
     @Override
-    public CommonPaginationResponse<CommonProxyRes> getList(GetProxiesReq req) {
+    public CommonPaginationResponse<CommonProxyRes> findAll(GetProxiesReq req) {
         log.info("Get proxies with request: {}", req);
         var page = proxyStore.get(req);
         return new CommonPaginationResponse<>(page, CommonProxyRes.from(page.getContent()));
@@ -182,9 +182,58 @@ public class ProxyServiceImpl implements ProxyService {
     }
 
     @Override
-    public List<CommonProxyRes> getAll() {
+    public List<CommonProxyRes> findAll() {
         log.info("Get all proxies");
         final var entities = proxyStore.findAll();
         return CommonProxyRes.from(entities);
+    }
+
+    @Override
+    public ProxyStatisticRes getStatistic() {
+        log.info("Get proxy statistic");
+
+        final var proxies = proxyStore.findAll();
+
+        var total = proxies.size();
+        var active = 0;
+        var inactive = 0;
+        var expired = 0;
+        var soonExpired = 0;
+
+        var now = new Timestamp(System.currentTimeMillis());
+        var currentLocalDateTime = now.toLocalDateTime();
+
+        for (var proxy : proxies) {
+            if (ProxyStatus.INACTIVE.equals(proxy.getStatus())) {
+                inactive++;
+                continue;
+            }
+
+            if (ProxyStatus.ACTIVE.equals(proxy.getStatus())) {
+                active++;
+            }
+
+            if (Objects.isNull(proxy.getExpiredAt())) {
+                log.debug("Proxy {} has no expiredAt", proxy.getProxyId());
+                continue;
+            }
+
+            if (proxy.getExpiredAt().before(now)) {
+                expired++;
+                continue;
+            }
+
+            if (Duration.between(currentLocalDateTime, proxy.getExpiredAt().toLocalDateTime()).toDays() < 7) {
+                soonExpired++;
+            }
+        }
+
+        return ProxyStatisticRes.builder()
+                .total(total)
+                .active(active)
+                .inactive(inactive)
+                .expired(expired)
+                .soonExpired(soonExpired)
+                .build();
     }
 }

@@ -2,10 +2,7 @@ package dev.hieplp.telegram.bot.controller;
 
 import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
 import dev.hieplp.telegram.bot.payload.CommonResponse;
-import dev.hieplp.telegram.bot.payload.proxy.CommonProxyRes;
-import dev.hieplp.telegram.bot.payload.proxy.CreateProxyReq;
-import dev.hieplp.telegram.bot.payload.proxy.GetProxiesReq;
-import dev.hieplp.telegram.bot.payload.proxy.UpdateProxyReq;
+import dev.hieplp.telegram.bot.payload.proxy.*;
 import dev.hieplp.telegram.bot.service.ProxyService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -45,16 +42,16 @@ public class ProxyController {
     }
 
     @GetMapping("/{proxyId}")
-    public CommonResponse<CommonProxyRes> get(@PathVariable String proxyId) {
+    public CommonResponse<CommonProxyRes> findById(@PathVariable String proxyId) {
         log.debug("Get proxy with id: {}", proxyId);
-        final var res = service.get(proxyId);
+        final var res = service.findById(proxyId);
         return CommonResponse.success(res);
     }
 
     @GetMapping
-    public CommonResponse<CommonPaginationResponse<CommonProxyRes>> getList(GetProxiesReq params) {
+    public CommonResponse<CommonPaginationResponse<CommonProxyRes>> findAll(GetProxiesReq params) {
         log.debug("Get proxies with params: {}", params);
-        final var res = service.getList(params);
+        final var res = service.findAll(params);
         return CommonResponse.success(res);
     }
 
@@ -66,9 +63,16 @@ public class ProxyController {
     }
 
     @GetMapping("/all")
-    public CommonResponse<List<CommonProxyRes>> getAll() {
+    public CommonResponse<List<CommonProxyRes>> findAll() {
         log.debug("Get all proxies");
-        final var res = service.getAll();
+        final var res = service.findAll();
+        return CommonResponse.success(res);
+    }
+
+    @GetMapping("/statistic")
+    public CommonResponse<ProxyStatisticRes> getStatistic() {
+        log.debug("Get proxy statistic");
+        final var res = service.getStatistic();
         return CommonResponse.success(res);
     }
 }

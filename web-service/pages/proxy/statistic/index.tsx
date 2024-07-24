@@ -2,22 +2,36 @@ import LayoutConst from "@/shared/constants/LayoutConst";
 import Seo from "@/shared/layout-components/seo/seo";
 import PageHeader from "@/shared/layout-components/page-header/pageHeader";
 import PathConst from "@/shared/constants/PathConst";
-import React, {Fragment} from "react";
+import React, {Fragment, useEffect, useState} from "react";
 import StatisticWidget from "@/pages/proxy/statistic/_components/StatisticWidget";
 import ProxyCircleChart from "@/pages/proxy/statistic/_components/ProxyCircleChart";
 import ProxyColumnChart from "@/pages/proxy/statistic/_components/ProxyColumnChart";
+import ProxyService, {ProxyStatisticRes} from "@/services/proxy.service";
+import ToastUtil from "@/shared/utils/toast.util";
 
 const ProxyStatistic = () => {
 
-  const [totalProxies, setTotalProxies] = React.useState(100);
+  const [statistic, setStatistic] = useState<ProxyStatisticRes>({
+    total: 0,
+    active: 0,
+    inactive: 0,
+    expired: 0,
+    soonExpired: 0
+  });
 
-  const [totalActiveProxies, setTotalActiveProxies] = React.useState(100);
+  const [loading, setLoading] = useState(false);
 
-  const [totalInactiveProxies, setTotalInactiveProxies] = React.useState(100);
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-  const [totalExpiredProxies, setTotalExpiredProxies] = React.useState(100);
-
-  const [totalSoonToExpireProxies, setTotalSoonToExpireProxies] = React.useState(100);
+  useEffect(() => {
+    setLoading(true);
+    ProxyService.getStatistic()
+      .then((res) => {
+        setStatistic(res);
+      })
+      .catch((err) => ToastUtil.error(err))
+      .finally(() => setLoading(false));
+  }, []);
 
   return (
     <Fragment>
@@ -33,35 +47,35 @@ const ProxyStatistic = () => {
 
         <StatisticWidget
           title={"All"}
-          value={totalProxies}
+          value={statistic.total}
           icon={"ri-cloud-fill"}
           iconClassName={"bg-primary/10 !text-primary"}
         />
 
         <StatisticWidget
           title={"Active"}
-          value={totalActiveProxies}
+          value={statistic.active}
           icon={"ri-heart-fill"}
           iconClassName={"bg-success/10 !text-success"}
         />
 
         <StatisticWidget
           title={"Inactive"}
-          value={totalInactiveProxies}
+          value={statistic.inactive}
           icon={"ri-dislike-fill"}
           iconClassName={"bg-danger/10 !text-danger"}
         />
 
         <StatisticWidget
           title={"Soon To Expire"}
-          value={totalSoonToExpireProxies}
+          value={statistic.soonExpired}
           icon={"ri-feedback-fill"}
           iconClassName={"bg-warning/10 !text-warning"}
         />
 
         <StatisticWidget
           title={"Expired"}
-          value={totalExpiredProxies}
+          value={statistic.expired}
           icon={"ri-chat-off-fill"}
           iconClassName={"bg-danger/10 !text-danger"}
         />
@@ -69,8 +83,8 @@ const ProxyStatistic = () => {
       </div>
 
       <div className="grid grid-cols-2 gap-x-2">
-        <ProxyCircleChart/>
-        <ProxyColumnChart/>
+        <ProxyCircleChart statistic={statistic}/>
+        <ProxyColumnChart statistic={statistic}/>
       </div>
 
 
