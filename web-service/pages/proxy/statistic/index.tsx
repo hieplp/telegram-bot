@@ -8,6 +8,7 @@ import ProxyCircleChart from "@/pages/proxy/statistic/_components/ProxyCircleCha
 import ProxyColumnChart from "@/pages/proxy/statistic/_components/ProxyColumnChart";
 import ProxyService, {ProxyStatisticRes} from "@/services/proxy.service";
 import ToastUtil from "@/shared/utils/toast.util";
+import ProxyTableWidget from "@/pages/proxy/statistic/_components/ProxyTableWidget";
 
 const ProxyStatistic = () => {
 
@@ -87,6 +88,7 @@ const ProxyStatistic = () => {
         <ProxyColumnChart statistic={statistic}/>
       </div>
 
+      <ProxyTableWidget/>
 
     </Fragment>
   )

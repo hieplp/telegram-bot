@@ -11,7 +11,7 @@ spring:
 
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/users}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/telegram_live}
     username: ${DB_USERNAME:admin}
     password: ${DB_PASSWORD:admin}
 
@@ -36,3 +36,8 @@ spring:
         - HEAD
         - TRACE
         - CONNECT
+          84926339597
+          84924795039
+          84927894538
+          84926342623
+          84924761861

@@ -23,6 +23,7 @@ export default function UDatePicker({
           selected={value}
           onChange={(date) => onChange(date)}
           className="ti-form-input ltr:rounded-l-none rtl:rounded-r-none focus:z-10"
+          dateFormat="dd/MM/yyyy"
           disabled={disabled}
         />
       </div>

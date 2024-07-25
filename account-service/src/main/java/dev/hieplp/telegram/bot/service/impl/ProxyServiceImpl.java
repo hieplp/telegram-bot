@@ -206,25 +206,15 @@ public class ProxyServiceImpl implements ProxyService {
         for (var proxy : proxies) {
             if (ProxyStatus.INACTIVE.equals(proxy.getStatus())) {
                 inactive++;
-                continue;
-            }
-
-            if (ProxyStatus.ACTIVE.equals(proxy.getStatus())) {
-                active++;
-            }
-
-            if (Objects.isNull(proxy.getExpiredAt())) {
+            } else if (Objects.isNull(proxy.getExpiredAt())) {
                 log.debug("Proxy {} has no expiredAt", proxy.getProxyId());
-                continue;
-            }
-
-            if (proxy.getExpiredAt().before(now)) {
+                active++;
+            } else if (proxy.getExpiredAt().before(now)) {
                 expired++;
-                continue;
-            }
-
-            if (Duration.between(currentLocalDateTime, proxy.getExpiredAt().toLocalDateTime()).toDays() < 7) {
+            } else if (Duration.between(currentLocalDateTime, proxy.getExpiredAt().toLocalDateTime()).toDays() < 7) {
                 soonExpired++;
+            } else {
+                active++;
             }
         }
 

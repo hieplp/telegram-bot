@@ -5,13 +5,8 @@
   "profiles": [
     {
       "id": "84335452591",
-      "queryId": "user=%7B%22id%22%3A6440117952%2C%22first_name%22%3A%22%24PRETON%22%2C%22last_name%22%3A%22W-COIN%22%2C%22username%22%3A%22Hieplp%22%2C%22language_code%22%3A%22en%22%2C%22is_premium%22%3Atrue%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-8422542830756072455&chat_type=sender&auth_date=1720363971&hash=8114bb8e956fc6bc486d082241ac64d3578376b9ba1168ad6ee6520f12272d81",
+      "queryId": "user=%7B%22id%22%3A6440117952%2C%22first_name%22%3A%22%24PRETON%22%2C%22last_name%22%3A%22W-COIN%22%2C%22username%22%3A%22Hieplp%22%2C%22language_code%22%3A%22en%22%2C%22is_premium%22%3Atrue%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-8422542830756072455&chat_type=sender&auth_date=1721915163&hash=67c3fd01aa1b78277060bc2f4778d8327771208bb397c96ecd019afb1eee927d",
       "proxyId": null
-    },
-    {
-      "queryId": "user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-4219418956559695887&chat_type=sender&auth_date=1720359232&hash=2abf54d8c54756815412a003a6833523f085b4c99091b5082fd110ee398eae0a",
-      "id": "84567431562",
-      "proxyId": "157.20.225.24:24572"
     }
   ],
   "proxies": [

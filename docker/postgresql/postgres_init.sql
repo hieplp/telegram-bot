@@ -1,5 +1,3 @@
-CREATE
-DATABASE keys;
+CREATE DATABASE telegram_live;
 
-CREATE
-DATABASE users;
+CREATE DATABASE telegram_dev;

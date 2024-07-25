@@ -143,7 +143,6 @@ export default function CreateForm({
           onChange={(value) => updateData("location", value)}
           disabled={disabled}
           value={data.location}
-          defaultValue={locationOptions[0]}
         />
       </div>
 

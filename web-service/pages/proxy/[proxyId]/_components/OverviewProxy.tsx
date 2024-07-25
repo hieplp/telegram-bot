@@ -67,7 +67,7 @@ export default function OverviewProxy({
             {proxy.type}
           </OverviewField>
 
-          <OverviewField label={"Type"}>
+          <OverviewField label={"Location"}>
             {proxy.location}
           </OverviewField>
 

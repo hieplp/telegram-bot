@@ -4,7 +4,7 @@ import Seo from "@/shared/layout-components/seo/seo";
 import PageHeader from "@/shared/layout-components/page-header/pageHeader";
 import PathConst from "@/shared/constants/PathConst";
 import {FullWidthLayout} from "@/shared/layout-components/layout/full-width-layout";
-import SearchBox from "@/pages/provider/list/_components/SearchBox";
+import SearchBox from "@/pages/shop/list/_components/SearchBox";
 import ToastUtil from "@/shared/utils/toast.util";
 import Pagination from "@/shared/layout-components/pagination";
 import Shop from "@/shared/types/shop.t";

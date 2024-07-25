@@ -36,11 +36,11 @@ export function ExpiredAtColumn({
       return "text-warning bg-warning/10";
     }
 
-    return "text-success"
+    return "text-success bg-success/10"
   }, [expiredAt])
 
   return (
-    <span className={`text-md py-1 ${color} ${isBadge ? "badge" : ""}`}>
+    <span className={`py-1 ${color} ${isBadge ? "badge" : ""}`}>
       <i className="bi bi-clock me-1"></i>
       {DateUtil.toFormattedString(expiredAt)}
     </span>

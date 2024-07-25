@@ -35,12 +35,8 @@ const ProxyList = () => {
         setProxies(data.list)
         setTotalProxies(data.total)
       })
-      .catch((error) => {
-        ToastUtil.error("Failed to fetch proxies")
-      })
-      .finally(() => {
-        setLoading(false);
-      })
+      .catch((error) => ToastUtil.error(error))
+      .finally(() => setLoading(false))
   }
 
   return (
