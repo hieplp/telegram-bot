@@ -2,7 +2,8 @@ import React, {Fragment} from "react";
 import DateUtil from "@/shared/utils/date.util";
 import Link from "next/link";
 import Shop from "@/shared/types/shop.t";
-import Provider from "@/shared/types/provider.t";
+import ShopStatusCell from "@/shared/layout-components/cell/ShopStatusCell";
+import ProviderCell from "@/shared/layout-components/cell/ProviderCell";
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 const ActionGroup = ({shopId}: { shopId: string }) => {
@@ -29,22 +30,6 @@ const ActionGroup = ({shopId}: { shopId: string }) => {
   )
 }
 
-// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-interface ProviderCellProps {
-  provider?: Provider
-}
-
-const ProviderCell = ({provider}: ProviderCellProps) => {
-  if (!provider) {
-    return <span className="text-danger">No Provider</span>
-  }
-  return (
-    <Link aria-label="anchor" href="#!" className="text-primary">
-      {provider.name}
-    </Link>
-  )
-}
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -106,7 +91,9 @@ export default function ShopTable({
             <td className="text-center">
               <ProviderCell provider={shop.provider}/>
             </td>
-            <td className="text-center">{shop.status}</td>
+            <td className="text-center">
+              <ShopStatusCell status={shop.status}/>
+            </td>
             <td className="text-center">{DateUtil.toFormattedString(shop.createdAt)}</td>
             <td className="text-center">
               <ActionGroup shopId={shop.shopId}/>

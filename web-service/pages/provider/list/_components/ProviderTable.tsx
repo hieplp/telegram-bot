@@ -7,7 +7,8 @@ import Link from "next/link";
 const ActionGroup = ({providerId}: { providerId: string }) => {
   return (
     <Fragment>
-      <Link aria-label="anchor" href="/components/apps/jobs/job-details/"
+      <Link aria-label="anchor"
+            href={`/provider/${providerId}`}
             className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary  me-2">
         <i className="ri-eye-line"></i>
       </Link>
