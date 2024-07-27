@@ -1,6 +1,6 @@
-const ProxyStatus = {
+const ProviderStatus = {
   ACTIVE: 'ACTIVE',
   INACTIVE: 'INACTIVE',
 }
 
-export default ProxyStatus
+export default ProviderStatus

@@ -11,7 +11,11 @@ export default function ProxyCell({proxy}: ProxyCellProps) {
     return <span className="text-danger">No Proxy</span>
   }
   return (
-    <Link aria-label="anchor" href="#!" className="text-primary">
+    <Link
+      aria-label="anchor"
+      href={`/proxy/${proxy.proxyId}`}
+      className="text-primary"
+    >
       {proxy.host}:{proxy.port}
     </Link>
   )

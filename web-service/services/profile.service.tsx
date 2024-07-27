@@ -7,7 +7,8 @@ import {Option} from "@/shared/layout-components/input/u-select";
 export type GetProfilesParams = {
   pageNo: number,
   pageSize: number,
-  proxyId?: string
+  proxyId?: string,
+  groupId?: string,
 }
 
 const ProfileService = {

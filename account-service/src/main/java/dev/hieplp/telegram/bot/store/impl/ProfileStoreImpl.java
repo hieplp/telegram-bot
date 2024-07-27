@@ -61,7 +61,18 @@ public class ProfileStoreImpl implements ProfileStore {
             where.add(SpecUtils.joinEqual("proxy", "proxyId", req.getProxyId()));
         }
 
-        return repository.findAll(SpecUtils.where(where), req.toPageable());
+        if (Objects.nonNull(req.getShopId())) {
+            where.add(SpecUtils.joinEqual("shop", "shopId", req.getShopId()));
+        }
+
+        if (Objects.nonNull(req.getGroupId())) {
+            where.add(SpecUtils.joinEqual("group", "groupId", req.getGroupId()));
+        }
+
+        final var spec = SpecUtils.where(where);
+        return Objects.isNull(spec)
+                ? repository.findAll(req.toPageable())
+                : repository.findAll(spec, req.toPageable());
     }
 
     @Override

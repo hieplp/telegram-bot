@@ -9,4 +9,8 @@ import lombok.EqualsAndHashCode;
 public class GetProfilesReq extends CommonPaginationRequest {
     private String phoneNumber;
     private String proxyId;
+    private String shopId;
+    private String profileId;
+    private String groupId;
+    private String location;
 }

@@ -11,7 +11,11 @@ export default function GroupCell({group}: GroupCellProps) {
     return <span className="text-danger">No Group</span>
   }
   return (
-    <Link aria-label="anchor" href="#!" className="text-primary">
+    <Link
+      aria-label="anchor"
+      href={`/profile-group/${group.groupId}`}
+      className="text-primary"
+    >
       {group.name}
     </Link>
   )

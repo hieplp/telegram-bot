@@ -7,8 +7,11 @@ import Group from "@/shared/types/group.t";
 const ActionGroup = ({groupId}: { groupId: string }) => {
   return (
     <Fragment>
-      <Link aria-label="anchor" href="/components/apps/jobs/job-details/"
-            className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary  me-2">
+      <Link
+        aria-label="anchor"
+        href={`/profile-group/${groupId}`}
+        className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary me-2"
+      >
         <i className="ri-eye-line"></i>
       </Link>
 
