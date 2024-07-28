@@ -170,9 +170,12 @@ public class TimeFarmServiceImpl implements TimeFarmService {
         }
 
         return Future.future(promise -> {
-            var req = profile.getQueryId();
+            var req = new JsonObject();
+            req.put("initData", profile.getQueryId());
+            req.put("platform", "android");
+
             var headers = getHeaders(req);
-            WebUtil.post(vertx, HOST + "/auth/validate-init", profile, headers, Buffer.buffer(req))
+            WebUtil.post(vertx, HOST + "/auth/validate-init/v2", profile, headers, req)
                     .onSuccess(buffer -> {
                         log.debug("Get token successfully: {}", buffer);
 
@@ -217,7 +220,7 @@ public class TimeFarmServiceImpl implements TimeFarmService {
         final var headers = MultiMap.caseInsensitiveMultiMap();
         headers.add("Host", "tg-bot-tap.laborx.io");
         headers.add("Connection", "keep-alive");
-        headers.add("Content-Type", "text/plain;charset=UTF-8");
+        headers.add("Content-Type", "application/json");
         headers.add("Accept", "*/*");
         headers.add("Accept-Language", "en,en-US;q=0.9");
         headers.add("Origin", "https://tg-tap-miniapp.laborx.io");
@@ -250,6 +253,10 @@ public class TimeFarmServiceImpl implements TimeFarmService {
         var headers = getHeaders();
         headers.add("Content-Length", String.valueOf(req.length()));
         return headers;
+    }
+
+    public MultiMap getHeaders(JsonObject req) {
+        return getHeaders(req.toString());
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -4,7 +4,6 @@ import random
 from urllib.parse import unquote
 
 import requests
-import socks
 from colorama import Fore, Style
 from telethon.errors import SessionPasswordNeededError
 from telethon.sync import TelegramClient
@@ -43,14 +42,14 @@ class Telegram:
 
         client = TelegramClient(
             f"{self.session_folder}/{phone}",
-            api_id=26283917,
-            api_hash="4251c451a1cc538acc930eb09d4c6164",
+            api_id=2040,
+            api_hash="b18441a1ff607e10a989891a5462e627",
             device_model=device,
             app_version=app_version,
             system_version="Windows 10",
             lang_code="us",
             system_lang_code="en-US",
-            proxy=(socks.HTTP, 'ip', 8080, "log", "pass")
+            # proxy=(socks.HTTP, 'ip', 8080, "log", "pass")
         )
         try:
             client.connect()
@@ -79,7 +78,7 @@ class Telegram:
                         platform="Android",
                         url="https://tg-tap-miniapp.laborx.io/",
                         from_bot_menu=False,
-                        start_param="inviteCode_52dfb571b1f4"
+                        start_param="start=1oGMVCPny69ZflfYl"
                     )
                 )
                 .url.split("#tgWebAppData=")[1]
@@ -88,6 +87,8 @@ class Telegram:
             if client.is_connected():
                 client.disconnect()
 
+            print(f"    {hijau}login as {putih}{unquote(tgdata)}")
+
             return unquote(tgdata)
         except Exception as e:
             self.log(e.__str__())
@@ -95,7 +96,7 @@ class Telegram:
 
     def main(self):
         # phone = input(f"{kuning}Enter your phone number (ex: +6281234567890): {reset}")
-        self.telegram('+84567431562', True)
+        self.telegram('+16592526565', True)
 
 
 if __name__ == "__main__":
