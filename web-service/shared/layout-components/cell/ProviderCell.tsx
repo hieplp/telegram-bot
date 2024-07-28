@@ -13,7 +13,7 @@ export default function ProviderCell({provider}: ProviderCellProps) {
   return (
     <Link
       aria-label="anchor"
-      href={`provider/${provider.providerId}`}
+      href={`/provider/${provider.providerId}`}
       className="text-primary"
     >
       {provider.name}

@@ -9,7 +9,7 @@ const ActionGroup = ({profileId}: { profileId?: string }) => {
     <>
       <Link
         aria-label="anchor"
-        href="/components/apps/jobs/job-details/"
+        href={`/profile/${profileId}`}
         className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary me-2"
       >
         <i className="ri-eye-line"></i>
@@ -58,7 +58,6 @@ export default function ProfileTable({
       columns={columns}
       profiles={profiles}
       currentPage={currentPage}
-      actionCell={<ActionGroup/>}
     />
   )
 }

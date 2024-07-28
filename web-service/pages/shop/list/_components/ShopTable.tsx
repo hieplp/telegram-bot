@@ -9,7 +9,8 @@ import ProviderCell from "@/shared/layout-components/cell/ProviderCell";
 const ActionGroup = ({shopId}: { shopId: string }) => {
   return (
     <Fragment>
-      <Link aria-label="anchor" href="/components/apps/jobs/job-details/"
+      <Link aria-label="anchor"
+            href={`/shop/${shopId}`}
             className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary  me-2">
         <i className="ri-eye-line"></i>
       </Link>
