@@ -9,6 +9,9 @@ import java.util.List;
 public class Config {
     private Boolean runInstantly;
     private Integer durationInMinutes;
+    private Integer activityDurationInMinutes;
+    private Integer miningEventId;
+    private String miningEventCode;
     private List<Profile> profiles;
     private List<BaseProxy> proxies;
 }

@@ -1,6 +1,7 @@
 package dev.hieplp.telegram.bot.gamee.service;
 
 import dev.hieplp.telegram.bot.gamee.config.Profile;
+import dev.hieplp.telegram.bot.gamee.model.ActivityModel;
 import io.vertx.core.Future;
 import io.vertx.core.json.JsonObject;
 
@@ -11,8 +12,11 @@ public interface GameeService {
 
     void claim(String id);
 
+    void claimActivities(String id);
+
     Future<Profile> login(String id);
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     Future<Profile> handleMining(String id);
 
     Future<JsonObject> getMining(String id);
@@ -20,4 +24,12 @@ public interface GameeService {
     Future<Profile> startMining(String id);
 
     Future<Profile> claimMining(String id);
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    Future<Profile> handleClaimActivities(String id);
+
+    Future<List<ActivityModel>> getActivities(String id);
+
+    Future<JsonObject> claimActivity(String id, String activityId);
 }

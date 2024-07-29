@@ -17,6 +17,8 @@ public class Profile extends BaseProfile {
 
     private Long nextClaimedAt = 0L;
 
+    private Long nextClaimedActivitiesAt = 0L;
+
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     @JsonIgnore
     public Boolean canClaim() {

@@ -9,4 +9,6 @@ public interface GameeHandler {
     void handleRegister(Message<List<Profile>> msg);
 
     void handleClaim(Message<String> msg);
+
+    void handleClaimActivities(Message<String> msg);
 }

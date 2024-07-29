@@ -19,6 +19,10 @@ public class GameeVerticle extends WorkerVerticle<Config> {
 
     public static Map<String, Profile> PROFILES = new ConcurrentHashMap<>();
 
+    public static Integer MINING_EVENT_ID = 0;
+
+    public static String MINING_EVENT_CODE = null;
+
     @Override
     public void start(Promise<Void> startPromise) throws Exception {
         log.info("Start Gamee verticle");
@@ -28,6 +32,11 @@ public class GameeVerticle extends WorkerVerticle<Config> {
         consumer(eb)
                 .onSuccess((consumerRes) -> {
                     log.debug("Consumer worker successfully");
+
+                    //
+                    MINING_EVENT_ID = config.getMiningEventId();
+                    MINING_EVENT_CODE = config.getMiningEventCode();
+
                     producer(eb, config)
                             .onSuccess((producerRes) -> {
                                 log.debug("Producer worker: {} successfully", this.getClass().getName());
@@ -52,6 +61,10 @@ public class GameeVerticle extends WorkerVerticle<Config> {
                 .handler(mqHandler::handleClaim);
         log.debug("Registered consumer for event: {} successfully", Event.CLAIM);
 
+        eb.<String>consumer(Event.CLAIM_ACTIVITIES)
+                .handler(mqHandler::handleClaimActivities);
+        log.debug("Registered consumer for event: {} successfully", Event.CLAIM_ACTIVITIES);
+
         return Future.succeededFuture();
     }
 
@@ -66,11 +79,16 @@ public class GameeVerticle extends WorkerVerticle<Config> {
                         // Claim all profiles instantly
                         if (config.getRunInstantly()) {
                             claimAll(eb, 0);
+                            claimAllActivities(eb, 0);
                         }
 
                         // Schedule a timer to claim all profiles
                         var timerId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimAll(eb, id));
                         log.debug("Registered timer with id: {}", timerId);
+
+                        // Schedule a timer to claim all activities
+                        var timerIdActivities = vertx.setPeriodic(getDelay(config.getActivityDurationInMinutes()), (id) -> claimAllActivities(eb, id));
+                        log.debug("Registered timer with id: {}", timerIdActivities);
 
                         promise.complete();
                     })
@@ -86,6 +104,14 @@ public class GameeVerticle extends WorkerVerticle<Config> {
         PROFILES.values().forEach(profile -> {
             log.debug("Send claim event for profile: {}", profile.getId());
             eb.send(Event.CLAIM, profile.getId());
+        });
+    }
+
+    private void claimAllActivities(EventBus eb, long id) {
+        log.info("Claim all activities with id: {}", id);
+        PROFILES.values().forEach(profile -> {
+            log.debug("Send claim activities event for profile: {}", profile.getId());
+            eb.send(Event.CLAIM_ACTIVITIES, profile.getId());
         });
     }
 }

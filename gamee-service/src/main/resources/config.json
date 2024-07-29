@@ -1,6 +1,9 @@
 {
   "runInstantly": true,
   "durationInMinutes": 60,
+  "activityDurationInMinutes": 1440,
+  "miningEventId": 26,
+  "miningEventCode": null,
   "profiles": [
     {
       "id": "+84926756346",

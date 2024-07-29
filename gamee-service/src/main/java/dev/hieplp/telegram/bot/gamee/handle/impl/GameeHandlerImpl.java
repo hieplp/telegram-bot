@@ -36,4 +36,13 @@ public class GameeHandlerImpl extends BaseHandler implements GameeHandler {
         service.claim(msg.body());
         success(msg);
     }
+
+    @Override
+    public void handleClaimActivities(Message<String> msg) {
+        log.info("Handle profile claim activities");
+        log.debug("Handle profile claim activities: {}", msg.body());
+        service.claimActivities(msg.body());
+        success(msg);
+    }
+
 }

@@ -3,6 +3,7 @@ package dev.hieplp.telegram.bot.gamee.service.impl;
 import dev.hieplp.telegram.bot.common.exception.NotFoundException;
 import dev.hieplp.telegram.bot.common.util.WebUtil;
 import dev.hieplp.telegram.bot.gamee.config.Profile;
+import dev.hieplp.telegram.bot.gamee.model.ActivityModel;
 import dev.hieplp.telegram.bot.gamee.service.GameeService;
 import io.vertx.core.Future;
 import io.vertx.core.MultiMap;
@@ -13,10 +14,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.ObjectUtils;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
-import static dev.hieplp.telegram.bot.gamee.verticle.GameeVerticle.PROFILES;
+import static dev.hieplp.telegram.bot.gamee.verticle.GameeVerticle.*;
 
 @Slf4j
 public class GameeServiceImpl implements GameeService {
@@ -42,9 +45,11 @@ public class GameeServiceImpl implements GameeService {
     private static final String R_CURRENT_SESSION_MICRO_TOKEN = "currentSessionMicroToken";
     private static final String R_CURRENT_SPEED_MICRO_TOKEN = "currentSpeedMicroToken";
     private static final String R_CURRENT_SESSION_MICRO_TOKEN_MINED = "currentSessionMicroTokenMined";
-
-    private static final Integer MINING_EVENT_ID = 12;
-    private static final String MINING_EVENT_CODE = "WATPROTOCOL";
+    private static final String R_FILTER = "filter";
+    private static final String R_OFFSET = "offset";
+    private static final String R_LIMIT = "limit";
+    private static final String R_PAGINATION = "pagination";
+    private static final String R_ACTIVITY_ID = "activityId";
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private final Vertx vertx;
@@ -80,13 +85,28 @@ public class GameeServiceImpl implements GameeService {
     }
 
     @Override
+    public void claimActivities(String id) {
+        log.info("Claim activities profile: {}", id);
+        login(id)
+                .onSuccess((loginRes) -> {
+                    log.debug("Login successfully with response: {}", loginRes);
+                    handleClaimActivities(id)
+                            .onSuccess((claimRes) -> log.debug("Handle claim activities successfully with response: {}", claimRes))
+                            .onFailure(throwable -> log.error("Unknown error when handle claim activities", throwable));
+                })
+                .onFailure(throwable -> log.error("Unknown error when login", throwable));
+    }
+
+    @Override
     public Future<Profile> login(String id) {
         log.info("Login profile: {}", id);
+
         final var profile = getProfile(id);
         if (profile.isAccessTokenValid()) {
             log.info("Access token is still valid for profile: {}", id);
             return Future.succeededFuture(profile);
         }
+
         return Future.future(promise -> {
 
             var req = new JsonObject();
@@ -219,7 +239,11 @@ public class GameeServiceImpl implements GameeService {
 
             var params = new JsonObject();
             params.put(R_MINING_EVENT_ID, MINING_EVENT_ID);
-            params.put(R_CODE, MINING_EVENT_CODE);
+
+            if (Objects.nonNull(MINING_EVENT_CODE)) {
+                params.put(R_CODE, MINING_EVENT_CODE);
+            }
+
             var req = getBody("miningEvent.startSession", params);
 
             var headers = getAuthHeaders(profile, req);
@@ -264,6 +288,102 @@ public class GameeServiceImpl implements GameeService {
                     })
                     .onFailure(throwable -> {
                         log.error("Claim mining failed", throwable);
+                        promise.fail(throwable);
+                    });
+        });
+    }
+
+    @Override
+    public Future<Profile> handleClaimActivities(String id) {
+        log.info("Handle claim activities profile: {}", id);
+        final var profile = getProfile(id);
+        return Future.future(promise -> {
+            getActivities(id)
+                    .onSuccess(activities -> {
+                        for (var activity : activities) {
+                            if (activity.getClaimed()) {
+                                log.info("Activity: {} is already claimed", activity.getId());
+                                continue;
+                            }
+
+                            claimActivity(id, activity.getId())
+                                    .onSuccess(claimRes -> log.debug("Claim activity successfully with response: {}", claimRes))
+                                    .onFailure(throwable -> log.error("Unknown error when claim activity", throwable));
+                        }
+
+                        profile.setNextClaimedActivitiesAt(System.currentTimeMillis() + Duration.ofDays(1).toMillis());
+                        saveProfile(id, profile);
+                        promise.complete(profile);
+                    })
+                    .onFailure(throwable -> {
+                        log.error("Unknown error when get activities", throwable);
+                        promise.fail(throwable);
+                    });
+        });
+    }
+
+    @Override
+    public Future<List<ActivityModel>> getActivities(String id) {
+        log.info("Get activities profile: {}", id);
+        final var profile = getProfile(id);
+        return Future.future(promise -> {
+
+            final var params = new JsonObject();
+            params.put(R_FILTER, "all");
+
+            final var pagination = new JsonObject();
+            pagination.put(R_OFFSET, 0);
+            pagination.put(R_LIMIT, 100);
+            params.put(R_PAGINATION, pagination);
+
+            final var req = getBody("user.getActivities", params);
+
+            WebUtil.post(vertx, HOST, profile, getAuthHeaders(profile, req), req)
+                    .onSuccess(res -> {
+                        log.debug("Get activities response: {}", res);
+
+                        final var result = getResult(res);
+                        final var activityJArray = result.getJsonArray("activities");
+                        final var activities = new ArrayList<ActivityModel>();
+
+                        for (var activityJObj : activityJArray) {
+                            final var activity = (JsonObject) activityJObj;
+
+                            var activityId = activity.getString("id");
+                            var activityType = activity.getString("type");
+                            var isClaimed = activity.getBoolean("isClaimed", false);
+
+                            activities.add(ActivityModel.builder()
+                                    .id(activityId)
+                                    .type(activityType)
+                                    .claimed(isClaimed)
+                                    .build());
+                        }
+
+                        promise.complete(activities);
+                    })
+                    .onFailure(throwable -> {
+                        log.error("Get activities failed", throwable);
+                        promise.fail(throwable);
+                    });
+        });
+    }
+
+    @Override
+    public Future<JsonObject> claimActivity(String id, String activityId) {
+        log.info("Claim activity profile: {} with activityId: {}", id, activityId);
+        final var profile = getProfile(id);
+        return Future.future(promise -> {
+            final var params = new JsonObject();
+            params.put(R_ACTIVITY_ID, activityId);
+            final var req = getBody("user.claimActivity", params);
+            WebUtil.post(vertx, HOST, profile, getAuthHeaders(profile, req), req)
+                    .onSuccess(res -> {
+                        log.debug("Claim activity response: {}", res);
+                        promise.complete(getResult(res));
+                    })
+                    .onFailure(throwable -> {
+                        log.error("Claim activity failed", throwable);
                         promise.fail(throwable);
                     });
         });
