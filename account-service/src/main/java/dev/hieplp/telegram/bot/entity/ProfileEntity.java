@@ -55,4 +55,7 @@ public class ProfileEntity extends AbstractAuditEntity {
     @ToString.Exclude
     private List<GameProfileEntity> games;
 
+    @Column(name = "fa2_code")
+    private String fa2Code;
+
 }

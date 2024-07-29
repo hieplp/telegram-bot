@@ -30,6 +30,7 @@ public class CommonProfileRes {
     private CommonGroupRes group;
     private Timestamp createdAt;
     private ProfileLocation location;
+    private String fa2Code;
 
     public CommonProfileRes(ProfileEntity entity) {
         BeanUtils.copyProperties(entity, this);

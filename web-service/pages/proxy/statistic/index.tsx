@@ -3,7 +3,7 @@ import Seo from "@/shared/layout-components/seo/seo";
 import PageHeader from "@/shared/layout-components/page-header/pageHeader";
 import PathConst from "@/shared/constants/PathConst";
 import React, {Fragment, useEffect, useState} from "react";
-import StatisticWidget from "@/pages/proxy/statistic/_components/StatisticWidget";
+import StatisticWidget from "@/shared/layout-components/widget/StatisticWidget";
 import ProxyCircleChart from "@/pages/proxy/statistic/_components/ProxyCircleChart";
 import ProxyColumnChart from "@/pages/proxy/statistic/_components/ProxyColumnChart";
 import ProxyService, {ProxyStatisticRes} from "@/services/proxy.service";

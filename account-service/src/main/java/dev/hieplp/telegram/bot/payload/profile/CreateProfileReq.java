@@ -9,6 +9,7 @@ public record CreateProfileReq(
         String shopId,
         String proxyId,
         ProfileType type,
-        ProfileLocation location
+        ProfileLocation location,
+        String fa2Code
 ) {
 }

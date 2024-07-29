@@ -4,6 +4,7 @@ import USelect, {Option} from "@/shared/layout-components/input/u-select";
 export interface ProfileFormData {
   phoneNumber: string,
   description?: string,
+  fa2Code?: string,
   proxyId?: string,
   groupId?: string,
   shopId?: string,
@@ -54,6 +55,21 @@ export default function CreateForm({
           placeholder="1234567890"
           value={data.phoneNumber}
           onChange={(e) => updateData("phoneNumber", e.target.value)}
+          disabled={disabled}
+        />
+      </div>
+
+      <div className="col-span-12">
+        <label htmlFor="fa2Code" className="form-label">
+          2FA Code
+        </label>
+        <input
+          name="fa2Code"
+          type="text"
+          className="form-control"
+          placeholder="123456"
+          value={data.fa2Code}
+          onChange={(e) => updateData("fa2Code", e.target.value)}
           disabled={disabled}
         />
       </div>

@@ -2,6 +2,7 @@ package dev.hieplp.telegram.bot.service;
 
 import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
 import dev.hieplp.telegram.bot.payload.gameprofile.CommonGameProfileRes;
+import dev.hieplp.telegram.bot.payload.gameprofile.GameProfileStatisticRes;
 import dev.hieplp.telegram.bot.payload.gameprofile.GetGameProfilesReq;
 import dev.hieplp.telegram.bot.payload.gameprofile.SaveGameProfileReq;
 
@@ -16,4 +17,6 @@ public interface GameProfileService {
     CommonPaginationResponse<CommonGameProfileRes> findAll(String gameId, GetGameProfilesReq req);
 
     Map<String, Object> getAllProfilesConfig(String gameId);
+
+    GameProfileStatisticRes getStatistics(String gameId);
 }

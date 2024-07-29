@@ -9,13 +9,13 @@ import GameType from "@/shared/constants/GameType";
 const ActionGroup = ({gameId}: { gameId?: string }) => {
   return (
     <Fragment>
-      {/*<Link*/}
-      {/*  aria-label="anchor"*/}
-      {/*  href="/components/apps/jobs/job-details/"*/}
-      {/*  className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary me-2"*/}
-      {/*>*/}
-      {/*  <i className="ri-eye-line"></i>*/}
-      {/*</Link>*/}
+      <Link
+        aria-label="anchor"
+        href={`/game/${gameId}`}
+        className="ti-btn ti-btn-icon ti-btn-sm ti-btn-primary me-2"
+      >
+        <i className="ri-eye-line"></i>
+      </Link>
 
       <Link
         aria-label="anchor"

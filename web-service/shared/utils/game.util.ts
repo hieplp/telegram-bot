@@ -1,5 +1,5 @@
 const GameUtil = {
-  toArray: (obj: any) => {
+  toArray: (obj: any): { key: string, value: any }[] => {
     return Object.entries(obj).map(([key, value]) => ({key, value}));
   },
 

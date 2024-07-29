@@ -173,6 +173,11 @@ public class ProfileServiceImpl implements ProfileService {
             isUpdated = true;
         }
 
+        if (!ObjectUtils.nullSafeEquals(req.fa2Code(), profile.getFa2Code())) {
+            profile.setFa2Code(req.fa2Code());
+            isUpdated = true;
+        }
+
         if (isUpdated) {
             profile = profileStore.save(profile);
             log.debug("Profile updated: {}", profile);

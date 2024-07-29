@@ -2,11 +2,9 @@ package dev.hieplp.telegram.bot.service.impl;
 
 import dev.hieplp.telegram.bot.common.utils.JsonUtils;
 import dev.hieplp.telegram.bot.entity.GameProfileEntity;
+import dev.hieplp.telegram.bot.entity.ProfileEntity;
 import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
-import dev.hieplp.telegram.bot.payload.gameprofile.CommonGameProfileRes;
-import dev.hieplp.telegram.bot.payload.gameprofile.GetGameProfilesReq;
-import dev.hieplp.telegram.bot.payload.gameprofile.MiniGameProfileRes;
-import dev.hieplp.telegram.bot.payload.gameprofile.SaveGameProfileReq;
+import dev.hieplp.telegram.bot.payload.gameprofile.*;
 import dev.hieplp.telegram.bot.service.GameProfileService;
 import dev.hieplp.telegram.bot.store.GameProfileStore;
 import dev.hieplp.telegram.bot.store.GameStore;
@@ -130,5 +128,27 @@ public class GameProfileServiceImpl implements GameProfileService {
         obj.put("profiles", profiles);
 
         return obj;
+    }
+
+    @Override
+    public GameProfileStatisticRes getStatistics(String gameId) {
+        log.info("Get statistic for game: {}", gameId);
+
+        final var profiles = profileStore.findAll();
+        final var profileIds = profiles.stream()
+                .map(ProfileEntity::getProfileId)
+                .collect(Collectors.toSet());
+
+        final var gameProfileEntities = gameProfileStore.findAll(gameId, profileIds);
+        final var active = gameProfileEntities.stream()
+                .filter(entity -> entity.getProfile() != null)
+                .count();
+        final var inactive = profiles.size() - active;
+
+        return GameProfileStatisticRes.builder()
+                .total(profiles.size())
+                .active(active)
+                .inactive(inactive)
+                .build();
     }
 }

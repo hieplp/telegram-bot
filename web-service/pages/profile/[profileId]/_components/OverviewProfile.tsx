@@ -32,6 +32,10 @@ export default function OverviewProfile({profile}: OverviewProfileProps) {
             {profile.phoneNumber}
           </OverviewField>
 
+          <OverviewField label="2Fa Code">
+            {profile.fa2Code}
+          </OverviewField>
+
           <OverviewField label="Description">
             {profile.description}
           </OverviewField>

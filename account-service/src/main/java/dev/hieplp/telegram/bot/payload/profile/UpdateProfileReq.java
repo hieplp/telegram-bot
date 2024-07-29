@@ -12,6 +12,7 @@ public record UpdateProfileReq(
         String groupId,
         ProfileStatus status,
         ProfileType type,
-        ProfileLocation location
+        ProfileLocation location,
+        String fa2Code
 ) {
 }

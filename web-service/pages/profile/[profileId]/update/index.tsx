@@ -89,7 +89,8 @@ const ProfileUpdate = () => {
           shopId: data.shop?.shopId,
           type: data.type,
           status: data.status,
-          location: data.location
+          location: data.location,
+          fa2Code: data.fa2Code
         })
         setProfileLoaded(true);
       })

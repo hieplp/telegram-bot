@@ -14,4 +14,5 @@ export default interface Profile {
   group?: Group;
   createdAt?: Date;
   updatedAt?: string;
+  fa2Code?: string;
 }
