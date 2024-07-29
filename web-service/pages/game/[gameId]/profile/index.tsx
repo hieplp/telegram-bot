@@ -37,14 +37,12 @@ const GameProfileList = () => {
 
   useEffect(() => {
     handleSearch();
-  }, [currentPage, gameId]);
+  }, [currentPage, gameId, searchParams.phoneNumber]);
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
   const handleSearch = () => {
-
     if (!gameId) {
-      router.push(PathConst.GAME.LIST).then(() => ToastUtil.error("Game not found"));
       return;
     }
 

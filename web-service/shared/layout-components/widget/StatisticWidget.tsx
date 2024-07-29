@@ -7,6 +7,7 @@ interface StatisticWidgetProps {
   percentLabel?: string;
   icon?: string;
   iconClassName?: string;
+  link?: string;
 }
 
 export default function StatisticWidget({
@@ -15,7 +16,8 @@ export default function StatisticWidget({
                                           percent,
                                           percentLabel,
                                           icon,
-                                          iconClassName
+                                          iconClassName,
+                                          link
                                         }: StatisticWidgetProps) {
   return (
     <div className="box">
@@ -43,7 +45,7 @@ export default function StatisticWidget({
 
           <Link
             className="text-[#8c9097] dark:text-white/50 text-[0.813rem] hover:text-primary hover:underline flex items-center"
-            href="#!"
+            href={link ?? "#"}
           >
             View All
             <i className="ti ti-arrow-narrow-right ms-1 font-semibold inline-block"></i>

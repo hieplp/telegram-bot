@@ -35,6 +35,10 @@ const GameProfileService = {
 
   getStatistics: async (gameId: string): Promise<GameProfileStatisticRes> => {
     return get(`/games/${gameId}/profiles/statistics`);
+  },
+
+  getConfig: async (gameId: string) => {
+    return get(`/games/${gameId}/profiles/config`);
   }
 
 }

@@ -24,6 +24,21 @@ const GameProfileForm = ({
   const [loading, setLoading] = useState(false)
 
   const onDataChange = (key: string, value: any) => {
+
+    if (key === "queryId") {
+      if (value.includes("query_id=")) {
+        const queryId = value.match(/query_id=.*?"/);
+        if (queryId) {
+          value = queryId[0].slice(0, -1);
+        }
+      } else {
+        const userString = value.match(/user=.*?"/);
+        if (userString) {
+          value = userString[0].slice(0, -1);
+        }
+      }
+    }
+
     updateData(index, {
       ...profile,
       [key]: value
@@ -54,9 +69,9 @@ const GameProfileForm = ({
         <label htmlFor="name" className="form-label">
           Query Id
         </label>
-        <input
+        <textarea
           name="name"
-          type="text"
+          rows={3}
           className="form-control"
           placeholder="1234567890"
           value={profile.queryId ?? ""}

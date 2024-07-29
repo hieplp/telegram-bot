@@ -15,15 +15,7 @@ import lombok.*;
 @IdClass(GameProfileId.class)
 public class GameProfileEntity {
 
-//    @Id
-//    @Column(name = "profile_id")
-//    private String profileId;
-//
-//    @Id
-//    @Column(name = "game_id")
-//    private String gameId;
-
-    @Column(name = "query_id")
+    @Column(name = "query_id", columnDefinition = "TEXT")
     private String queryId;
 
     @Id

@@ -9,6 +9,7 @@ import dev.hieplp.telegram.bot.service.GameProfileService;
 import dev.hieplp.telegram.bot.store.GameProfileStore;
 import dev.hieplp.telegram.bot.store.GameStore;
 import dev.hieplp.telegram.bot.store.ProfileStore;
+import dev.hieplp.telegram.bot.store.ProxyStore;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,7 @@ import java.util.stream.Collectors;
 public class GameProfileServiceImpl implements GameProfileService {
 
     private final GameStore gameStore;
+    private final ProxyStore proxyStore;
     private final ProfileStore profileStore;
     private final GameProfileStore gameProfileStore;
 
@@ -115,17 +117,23 @@ public class GameProfileServiceImpl implements GameProfileService {
         var obj = new HashMap<String, Object>();
 
         final var game = gameStore.findById(gameId);
-        obj.put("durationInSecs", game.getDurationInSecs());
+        obj.put("durationInMinutes", game.getDurationInSecs() / 60);
         obj.putAll(JsonUtils.toMap(game.getAdditionalInfo()));
 
         final var profileEntities = gameProfileStore.findAllByGame(game);
         var profiles = profileEntities.stream()
-                .map(p -> MiniGameProfileRes.builder()
-                        .profileId(p.getProfile().getPhoneNumber())
-                        .queryId(p.getQueryId())
-                        .build())
+                .map(MiniGameProfileRes::new)
                 .toList();
         obj.put("profiles", profiles);
+
+
+        final var proxyEntities = proxyStore.findAll();
+        var proxies = proxyEntities.stream()
+                .map(MiniProxyRes::new)
+                .toList();
+        obj.put("proxies", proxies);
+
+        obj.put("runInstantly", true);
 
         return obj;
     }

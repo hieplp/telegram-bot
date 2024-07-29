@@ -44,6 +44,7 @@ export default function GameProfileStatisticWidget({
         value={statistic.total}
         icon={"ri-cloud-fill"}
         iconClassName={"bg-primary/10 !text-primary"}
+        link={`/game/${gameId}/profile`}
       />
 
       <StatisticWidget
@@ -51,6 +52,7 @@ export default function GameProfileStatisticWidget({
         value={statistic.active}
         icon={"ri-heart-fill"}
         iconClassName={"bg-success/10 !text-success"}
+        link={`/game/${gameId}/profile`}
       />
 
       <StatisticWidget
@@ -58,6 +60,7 @@ export default function GameProfileStatisticWidget({
         value={statistic.inactive}
         icon={"ri-dislike-fill"}
         iconClassName={"bg-danger/10 !text-danger"}
+        link={`/game/${gameId}/profile`}
       />
     </div>
   )
