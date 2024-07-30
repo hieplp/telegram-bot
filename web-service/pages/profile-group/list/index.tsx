@@ -23,7 +23,7 @@ const GroupList = () => {
 
   useEffect(() => {
     handleSearch();
-  }, [])
+  }, [currentPage])
 
   const handleSearch = () => {
     setLoading(true)

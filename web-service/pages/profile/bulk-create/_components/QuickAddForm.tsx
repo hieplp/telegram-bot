@@ -137,7 +137,7 @@ export default function QuickAddForm({
           </div>
 
           <div className="col-span-12">
-            <label htmlFor="text-area" className="form-label">Proxies</label>
+            <label htmlFor="text-area" className="form-label">Profiles</label>
             <textarea
               className="form-control"
               rows={6}
