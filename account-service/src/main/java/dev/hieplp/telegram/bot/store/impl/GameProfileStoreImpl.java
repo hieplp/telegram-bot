@@ -3,6 +3,7 @@ package dev.hieplp.telegram.bot.store.impl;
 import dev.hieplp.telegram.bot.common.utils.SpecUtils;
 import dev.hieplp.telegram.bot.entity.GameEntity;
 import dev.hieplp.telegram.bot.entity.GameProfileEntity;
+import dev.hieplp.telegram.bot.entity.id.GameProfileId;
 import dev.hieplp.telegram.bot.repository.GameProfileRepository;
 import dev.hieplp.telegram.bot.store.GameProfileStore;
 import lombok.RequiredArgsConstructor;
@@ -11,6 +12,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 @Slf4j
@@ -44,5 +46,14 @@ public class GameProfileStoreImpl implements GameProfileStore {
     public List<GameProfileEntity> findAllByGame(GameEntity game) {
         log.info("Get all game profile entities by game: {}", game);
         return repository.findAllByGame(game);
+    }
+
+    @Override
+    public Optional<GameProfileEntity> findById(String gameId, String profileId) {
+        log.info("Get game profile entity by gameId: {}, profileId: {}", gameId, profileId);
+        return repository.findById(GameProfileId.builder()
+                .game(gameId)
+                .profile(profileId)
+                .build());
     }
 }

@@ -13,6 +13,6 @@ export default interface Profile {
   shop?: Shop;
   group?: Group;
   createdAt?: Date;
-  updatedAt?: string;
+  updatedAt?: Date;
   fa2Code?: string;
 }

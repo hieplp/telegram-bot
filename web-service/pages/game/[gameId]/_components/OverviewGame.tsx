@@ -7,6 +7,7 @@ import OverviewLinkField from "@/shared/layout-components/overview/OverviewLinkF
 import DateUtil from "@/shared/utils/date.util";
 import AddIcon from "@/shared/layout-components/icon/AddIcon";
 import GameProfileService from "@/services/game-profile.service";
+import Link from "next/link";
 
 interface OverviewGameProps {
   game: Game
@@ -33,6 +34,14 @@ export default function OverviewGame({game}: OverviewGameProps) {
         <div className="box-title">
           Game
         </div>
+
+        <Link
+          className="ti-btn ti-btn-primary-full !py-1 !px-2 !text-[0.75rem]"
+          href={`/game/${game.gameId}/tdata`}
+        >
+          <AddIcon/>
+          TData
+        </Link>
 
         <button
           className="ti-btn ti-btn-primary-full !py-1 !px-2 !text-[0.75rem]"

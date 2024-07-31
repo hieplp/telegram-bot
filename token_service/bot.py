@@ -4,7 +4,7 @@ import random
 from urllib.parse import unquote
 
 import requests
-import socks
+# import socks
 from colorama import Fore, Style
 from telethon.errors import SessionPasswordNeededError
 from telethon.sync import TelegramClient
@@ -30,6 +30,58 @@ class Telegram:
         now = datetime.now().isoformat(" ").split(".")[0]
         print(f"{hitam}[{now}] {reset}{msg}")
 
+    def get_query_id(self, phone, bot):
+        app_version = "5.1.7 x64"
+        session_folder = "session"
+
+        if not os.path.exists("devices.txt"):
+            content = requests.get(
+                "https://gist.githubusercontent.com/akasakaid/433880f5d5009444c0100a326563614f/raw/83175f60797e9c7696ed50c651cb6c0286a20177/devices.txt"
+            )
+            open("devices.txt", "w").write(content.text)
+        device = random.choice(open("devices.txt").read().splitlines())
+
+        if not os.path.exists(session_folder):
+            os.makedirs(session_folder)
+        client = TelegramClient(
+            f"{session_folder}/{phone}",
+            api_id=26283917,
+            api_hash="4251c451a1cc538acc930eb09d4c6164",
+            device_model=device,
+            app_version=app_version,
+            system_version="Windows 10",
+            lang_code="us",
+            system_lang_code="en-US",
+            # proxy=(socks.HTTP, 'ip', 8080, "log", "pass")
+        )
+
+        try:
+            client.connect();
+            if not client.is_user_authorized():
+                return False
+
+            tgdata = (
+                client(
+                    RequestWebViewRequest(
+                        peer=bot["peer"],
+                        bot=bot["peer"],
+                        platform="Android",
+                        url=bot["url"],
+                        from_bot_menu=False,
+                        start_param=bot["ref"]
+                    )
+                )
+                .url.split("#tgWebAppData=")[1]
+                .split("&tgWebAppVersion=")[0]
+            )
+            if client.is_connected():
+                client.disconnect()
+
+            return unquote(tgdata)
+        except Exception as e:
+            Telegram.log(e.__str__())
+            return False
+
     def telegram(self, phone, return_data):
         app_version = "5.1.7 x64"
         if not os.path.exists("devices.txt"):
@@ -50,18 +102,12 @@ class Telegram:
             system_version="Windows 10",
             lang_code="us",
             system_lang_code="en-US",
-            proxy=(socks.HTTP, 'ip', 8080, "log", "pass")
+            # proxy=(socks.HTTP, 'ip', 8080, "log", "pass")
         )
         try:
             client.connect()
             if not client.is_user_authorized():
-                try:
-                    client.send_code_request(phone=phone)
-                    code = input(f"    {reset}input login code : ")
-                    client.sign_in(phone=phone, code=code)
-                except SessionPasswordNeededError:
-                    pw2fa = input(f"    {reset}input password 2fa : ")
-                    client.sign_in(phone=phone, password=pw2fa)
+                return False
 
             if return_data is False:
                 me = client.get_me()

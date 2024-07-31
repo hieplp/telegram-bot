@@ -61,4 +61,11 @@ public class GameProfileController {
         return CommonResponse.success(res);
     }
 
+    @GetMapping("/{profileId}/telegram-data")
+    public CommonResponse<CommonGameProfileRes> saveTData(@PathVariable String gameId, @PathVariable String profileId) {
+        log.info("Save telegram data for game: {} and profile: {}", gameId, profileId);
+        final var res = service.saveTData(gameId, profileId);
+        return CommonResponse.success(res);
+    }
+
 }

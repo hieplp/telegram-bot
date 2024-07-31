@@ -6,6 +6,7 @@ import ProxyStatusCell from "@/shared/layout-components/cell/ProxyStatusCell";
 import DateUtil from "@/shared/utils/date.util";
 import GroupCell from "@/shared/layout-components/cell/GroupCell";
 import Link from "next/link";
+import TableLayout from "@/shared/layout-components/layout/TableLayout";
 
 
 interface Column {
@@ -150,59 +151,57 @@ export default function CommonProfileTable({
                                              currentPage,
                                            }: CommonProfileTable) {
   return (
-    <div className="table-responsive">
-      <table className="table table-hover whitespace-nowrap min-w-full">
+    <TableLayout>
 
-        <thead>
-        <tr>
-          <th scope="row" className="!ps-6">
+      <thead>
+      <tr>
+        <th scope="row" className="!ps-6">
+          <input
+            className="form-check-input"
+            type="checkbox"
+            defaultValue=""
+            aria-label="..."
+          />
+        </th>
+        <th scope="col" className="text-center">#</th>
+        {columns.map((column, index) => (
+          <th scope="col" className="text-center" key={index}>{column.header}</th>
+        ))}
+      </tr>
+      </thead>
+
+      <tbody>
+      {profiles.map((profile, index) => (
+        <tr
+          className="border-t hover:bg-gray-200 dark:hover:bg-light"
+          key={profile.profileId}
+        >
+
+          <td className="!ps-6">
             <input
               className="form-check-input"
               type="checkbox"
-              defaultValue=""
               aria-label="..."
+              defaultValue=""
+              defaultChecked
             />
-          </th>
-          <th scope="col" className="text-center">#</th>
+          </td>
+          <td className="">
+            {index + 1 + ((currentPage - 1) * 10)}
+          </td>
+
           {columns.map((column, index) => (
-            <th scope="col" className="text-center" key={index}>{column.header}</th>
+            <ProfileColumn profile={profile} column={column} key={index}/>
           ))}
+
+          <td className="">
+            <ActionGroup profileId={profile.profileId}/>
+          </td>
+
         </tr>
-        </thead>
+      ))}
+      </tbody>
 
-        <tbody>
-        {profiles.map((profile, index) => (
-          <tr
-            className="border-t hover:bg-gray-200 dark:hover:bg-light"
-            key={profile.profileId}
-          >
-
-            <td className="!ps-6">
-              <input
-                className="form-check-input"
-                type="checkbox"
-                aria-label="..."
-                defaultValue=""
-                defaultChecked
-              />
-            </td>
-            <td className="">
-              {index + 1 + ((currentPage - 1) * 10)}
-            </td>
-
-            {columns.map((column, index) => (
-              <ProfileColumn profile={profile} column={column} key={index}/>
-            ))}
-
-            <td className="">
-              <ActionGroup profileId={profile.profileId}/>
-            </td>
-
-          </tr>
-        ))}
-        </tbody>
-
-      </table>
-    </div>
+    </TableLayout>
   )
 }

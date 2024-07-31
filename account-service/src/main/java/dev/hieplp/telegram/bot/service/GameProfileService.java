@@ -19,4 +19,6 @@ public interface GameProfileService {
     Map<String, Object> getAllProfilesConfig(String gameId);
 
     GameProfileStatisticRes getStatistics(String gameId);
+
+    CommonGameProfileRes saveTData(String gameId, String profileId);
 }

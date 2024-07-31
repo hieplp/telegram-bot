@@ -159,4 +159,24 @@ public class GameProfileServiceImpl implements GameProfileService {
                 .inactive(inactive)
                 .build();
     }
+
+    @Override
+    public CommonGameProfileRes saveTData(String gameId, String profileId) {
+        log.info("Save telegram data for game: {} and profile: {}", gameId, profileId);
+
+        final var game = gameStore.findById(gameId);
+        final var profile = profileStore.findById(profileId);
+
+//        final var optionalGameProfile = gameProfileStore.findById(gameId, profileId);
+//        if (optionalGameProfile.isPresent()) {
+//            final var gameProfile = optionalGameProfile.get();
+//            gameProfile.setQueryId("telegram-data");
+//            gameProfileStore.save(gameProfile);
+//            return new CommonGameProfileRes(gameProfile);
+//        }
+
+        // Call token-service to get telegram data
+
+        return new CommonGameProfileRes();
+    }
 }

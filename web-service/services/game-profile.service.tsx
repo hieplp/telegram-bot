@@ -39,6 +39,10 @@ const GameProfileService = {
 
   getConfig: async (gameId: string) => {
     return get(`/games/${gameId}/profiles/config`);
+  },
+
+  saveTData: async (gameId: string, profileId?: string) => {
+    return get(`/games/${gameId}/profiles/${profileId}/telegram-data`);
   }
 
 }
