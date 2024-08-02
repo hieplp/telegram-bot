@@ -105,6 +105,7 @@ public class GameProfileServiceImpl implements GameProfileService {
             }
             final var profile = profileMap.get(profileId);
             profile.setQueryId(entity.getQueryId());
+            profile.setLastModifiedAt(entity.getLastModifiedAt());
         });
 
         return new CommonPaginationResponse<>(profilePage, new ArrayList<>(profileMap.values()));
@@ -167,16 +168,21 @@ public class GameProfileServiceImpl implements GameProfileService {
         final var game = gameStore.findById(gameId);
         final var profile = profileStore.findById(profileId);
 
-//        final var optionalGameProfile = gameProfileStore.findById(gameId, profileId);
-//        if (optionalGameProfile.isPresent()) {
-//            final var gameProfile = optionalGameProfile.get();
-//            gameProfile.setQueryId("telegram-data");
-//            gameProfileStore.save(gameProfile);
-//            return new CommonGameProfileRes(gameProfile);
-//        }
+        // wait 10 seconds
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
 
-        // Call token-service to get telegram data
+        final var gameProfileEntity = GameProfileEntity.builder()
+                .game(game)
+                .profile(profile)
+                .queryId("telegram-data")
+                .build();
+        final var savedEntity = gameProfileStore.save(gameProfileEntity);
+        log.debug("Saved game profile entity: {}", savedEntity);
 
-        return new CommonGameProfileRes();
+        return new CommonGameProfileRes(savedEntity);
     }
 }

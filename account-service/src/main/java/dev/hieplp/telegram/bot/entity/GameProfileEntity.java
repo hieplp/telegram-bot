@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.entity;
 
+import dev.hieplp.telegram.bot.common.audit.AbstractAuditEntity;
 import dev.hieplp.telegram.bot.entity.id.GameProfileId;
 import jakarta.persistence.*;
 import lombok.*;
@@ -13,7 +14,7 @@ import lombok.*;
 @Table(name = "tb_game_profile")
 @ToString(callSuper = true)
 @IdClass(GameProfileId.class)
-public class GameProfileEntity {
+public class GameProfileEntity extends AbstractAuditEntity {
 
     @Column(name = "query_id", columnDefinition = "TEXT")
     private String queryId;
@@ -27,4 +28,5 @@ public class GameProfileEntity {
     @ManyToOne
     @JoinColumn(name = "profile_id")
     private ProfileEntity profile;
+
 }

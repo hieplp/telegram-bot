@@ -6,42 +6,31 @@ import DateUtil from "@/shared/utils/date.util";
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 interface StatusCellProps {
-  profileId?: string,
-  profileIndex?: number,
-  processingProfileId?: string,
-  processingProfileIndex?: number,
+  status?: string,
 }
 
 const StatusCell = ({
-                      profileId,
-                      profileIndex,
-                      processingProfileId,
-                      processingProfileIndex
+                      status
                     }: StatusCellProps) => {
 
-  if (!processingProfileId || !profileIndex || !processingProfileIndex || (profileIndex < processingProfileIndex)) {
-    return (
-      <td className="text-center">
-        <span className="badge bg-warning">Not yet</span>
-      </td>
-    )
+  switch (status) {
+    case "done":
+      return (
+        <span className="badge text-success bg-success/10">Done</span>
+      )
+    case "pending":
+      return (
+        <span className="badge text-warning bg-warning/10">Not yet</span>
+      )
+    case "require-update":
+      return (
+        <span className="badge text-danger bg-danger/10">Require Update</span>
+      )
+    default:
+      return (
+        <span className="badge text-info bg-info/10">Loading...</span>
+      )
   }
-
-  if (profileId === processingProfileId) {
-    return (
-      <td className="text-center">
-        <div className="spinner-border text-primary" role="status">
-          <span className="visually-hidden">Loading...</span>
-        </div>
-      </td>
-    )
-  }
-
-  return (
-    <td className="text-center">
-      <span className="badge bg-success">Done</span>
-    </td>
-  )
 }
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -49,15 +38,11 @@ const StatusCell = ({
 interface GameProfileTableProps {
   profiles: GameProfile[],
   currentPage: number,
-  processingProfileId?: string,
-  processingProfileIndex?: number,
 }
 
 export default function GameProfileTable({
                                            profiles,
                                            currentPage,
-                                           processingProfileId,
-                                           processingProfileIndex
                                          }: GameProfileTableProps) {
 
   const getRowIndex = (index: number) => {
@@ -107,14 +92,11 @@ export default function GameProfileTable({
           </td>
           <td className="">
             <StatusCell
-              profileId={profile.profile.profileId}
-              profileIndex={getRowIndex(index)}
-              processingProfileId={processingProfileId}
-              processingProfileIndex={processingProfileIndex}
+              status={profile.status}
             />
           </td>
           <td className="">
-            {DateUtil.toFormattedString(profile.profile.updatedAt)}
+            {DateUtil.toFormattedString(profile.lastModifiedAt)}
           </td>
         </tr>
       ))}

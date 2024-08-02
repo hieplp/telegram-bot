@@ -11,6 +11,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.beans.BeanUtils;
 
+import java.sql.Timestamp;
 import java.util.List;
 
 @Data
@@ -21,6 +22,7 @@ public class CommonGameProfileRes {
     private CommonGameRes game;
     private CommonProfileRes profile;
     private String queryId;
+    private Timestamp lastModifiedAt;
 
     public CommonGameProfileRes(GameProfileEntity entity) {
         BeanUtils.copyProperties(entity, this);

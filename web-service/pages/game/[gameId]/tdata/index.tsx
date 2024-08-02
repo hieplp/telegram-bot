@@ -27,6 +27,12 @@ const GameProfileTData = () => {
   const [processingProfileId, setProcessingProfileId] = useState<string | undefined>();
   const [processingProfileIndex, setProcessingProfileIndex] = useState<number | undefined>();
 
+  const [isSaving, setIsSaving] = useState(false);
+
+  const [processingPage, setProcessingPage] = useState(1);
+
+  // const []
+
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
   const router = useRouter();
@@ -40,7 +46,20 @@ const GameProfileTData = () => {
       return;
     }
     handleSearch();
-  }, [gameId]);
+  }, [gameId, currentPage]);
+
+  useEffect(() => {
+    if (!isSaving) {
+      return;
+    }
+    handleSaveAll().then(() => {
+      if (currentPage >= Math.ceil(totalProfiles / 10)) {
+        setIsSaving(false);
+        return
+      }
+      setCurrentPage(currentPage + 1);
+    });
+  }, [isSaving, processingPage])
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -48,15 +67,39 @@ const GameProfileTData = () => {
     if (!gameId) {
       return;
     }
-
     setLoading(true);
     GameProfileService.getProfiles(gameId, {
       pageNo: currentPage,
       pageSize: 10,
     })
       .then((data) => {
-        setProfiles(() => data.list)
+
+        // Format the data
+        const now = new Date();
+        const list = data.list.map((profile: GameProfile) => {
+
+          // If lastModified is less than 1 day, set status to "done"
+          const lastModified = new Date(profile.lastModifiedAt || 0);
+          const diff = now.getTime() - lastModified.getTime();
+          if (profile.queryId) {
+            if (diff < 24 * 60 * 60 * 1000) {
+              profile.status = "done";
+            } else {
+              profile.status = "require-update";
+            }
+          } else {
+            profile.status = "pending";
+          }
+
+          return profile;
+        });
+
+
+        setProfiles(() => [...data.list])
         setTotalProfiles(() => data.total)
+        if (isSaving) {
+          setProcessingPage(() => currentPage);
+        }
       })
       .catch((error) => ToastUtil.error(error))
       .finally(() => setLoading(false))
@@ -64,26 +107,33 @@ const GameProfileTData = () => {
 
   const handleSaveAll = async () => {
     setLoading(true);
+    setIsSaving(true);
     for (const idx in profiles) {
       const profile = profiles[idx];
       const profileId = profile.profile?.profileId;
-      setProcessingProfileId(() => profileId);
-      setProcessingProfileIndex(() => parseInt(idx + 1 + ((currentPage - 1) * 10)));
-      await GameProfileService.saveTData(gameId, profileId)
-      // wait for 1 second before moving to the next profile
-      await new Promise(resolve => setTimeout(resolve, 1000))
+      await handleSave(idx, profileId);
+    }
+    setLoading(false);
+  }
+
+  const handleSave = async (idx: any, profileId?: string) => {
+    // Skip if the profile is already done
+    if (profiles[idx].status === "done") {
+      return;
     }
 
-    if (currentPage >= Math.ceil(totalProfiles / 10)) {
-      return
-    }
+    // Update the status of the profile to processing
+    profiles[idx].status = "processing";
+    setProfiles(() => [...profiles]);
 
-    // wait for 1 second before moving to the next page
-    await new Promise(resolve => setTimeout(resolve, 1000))
-
-    setCurrentPage(currentPage => currentPage + 1);
-    handleSearch();
-    await handleSaveAll();
+    // Save the profile
+    await GameProfileService.saveTData(gameId, profileId)
+      .then(() => {
+        profiles[idx].status = "done";
+        setProfiles(() => [...profiles]);
+        console.log("Profile saved successfully", idx, profiles[idx]);
+      })
+      .catch((error) => ToastUtil.error(error))
   }
 
   return (
@@ -106,7 +156,7 @@ const GameProfileTData = () => {
           <div className="flex flex-wrap gap-2">
             <button
               className="ti-btn ti-btn-primary-full !py-1 !px-2 !text-[0.75rem]"
-              onClick={handleSaveAll}
+              onClick={() => setIsSaving(true)}
             >
               <AddIcon/>
               Save
@@ -118,8 +168,6 @@ const GameProfileTData = () => {
           <GameProfileTable
             profiles={profiles}
             currentPage={currentPage}
-            processingProfileId={processingProfileId}
-            processingProfileIndex={processingProfileIndex}
           />
         </div>
 

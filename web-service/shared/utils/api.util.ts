@@ -9,7 +9,7 @@ const withCredentials = false
 
 const instance = axios.create({
   baseURL: BASE_URL,
-  timeout: 1000,
+  timeout: 30000,
   headers: {
     'Content-Type': 'application/json',
     'Access-Control-Allow-Origin': WEB_URL
@@ -18,7 +18,7 @@ const instance = axios.create({
 
 const nonAuthInstance = axios.create({
   baseURL: BASE_URL,
-  timeout: 1000,
+  timeout: 30000,
   headers: {
     'Content-Type': 'application/json',
     'Access-Control-Allow-Origin': WEB_URL

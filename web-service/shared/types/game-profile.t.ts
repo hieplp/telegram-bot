@@ -5,4 +5,7 @@ export default interface GameProfile {
   game: Game;
   profile: Profile;
   queryId: string;
+  status?: string;
+  createdAt?: Date;
+  lastModifiedAt?: Date;
 }
