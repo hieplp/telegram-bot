@@ -6,6 +6,10 @@ plugins {
     id 'org.graalvm.buildtools.native' version '0.10.2'
 }
 
+ext {
+    springCloudVersion = "2023.0.3"
+}
+
 group = 'dev.hieplp.telegram.bot'
 version = '0.0.1-SNAPSHOT'
 
@@ -30,6 +34,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
+    implementation 'org.springframework.cloud:spring-cloud-starter-openfeign'
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
@@ -43,6 +48,12 @@ dependencies {
 hibernate {
     enhancement {
         enableAssociationManagement = true
+    }
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:$springCloudVersion"
     }
 }
 

@@ -10,6 +10,9 @@ public record CreateGameReq(
         String refLink,
         GameType type,
         Long durationInSecs,
-        Map<String, Object> additionalInfo
+        Map<String, Object> additionalInfo,
+        String botPeer,
+        String botUrl,
+        String botRef
 ) {
 }

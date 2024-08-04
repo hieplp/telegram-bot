@@ -20,15 +20,19 @@ const StatusCell = ({
       )
     case "pending":
       return (
-        <span className="badge text-warning bg-warning/10">Not yet</span>
+        <span className="badge text-info bg-info/10">Not yet</span>
       )
     case "require-update":
       return (
-        <span className="badge text-danger bg-danger/10">Require Update</span>
+        <span className="badge text-warning bg-warning/10">Require Update</span>
+      )
+    case "error":
+      return (
+        <span className="badge text-danger bg-danger/10">Error</span>
       )
     default:
       return (
-        <span className="badge text-info bg-info/10">Loading...</span>
+        <span className="badge text-primary bg-primary/10">Loading...</span>
       )
   }
 }

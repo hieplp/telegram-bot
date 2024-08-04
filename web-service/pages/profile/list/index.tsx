@@ -10,8 +10,13 @@ import ToastUtil from "@/shared/utils/toast.util";
 import ProfileService from "@/services/profile.service";
 import ProfileTable from "@/pages/profile/list/_components/ProfileTable";
 import Pagination from "@/shared/layout-components/pagination";
+import SearchParams from "@/pages/profile/list/_type/search-params";
 
 const ProfileList = () => {
+
+  const [searchParams, setSearchParams] = useState<SearchParams>({
+    phoneNumber: "",
+  });
 
   const [profiles, setProfiles] = useState<Profile[]>([])
 
@@ -23,13 +28,14 @@ const ProfileList = () => {
 
   useEffect(() => {
     handleSearch();
-  }, [currentPage])
+  }, [currentPage, searchParams.phoneNumber]);
 
   const handleSearch = () => {
     setLoading(true);
     ProfileService.getProfiles({
       pageNo: currentPage,
-      pageSize: 10
+      pageSize: 10,
+      ...searchParams
     })
       .then((data) => {
         setProfiles(data.list)
@@ -37,6 +43,13 @@ const ProfileList = () => {
       })
       .catch((error) => ToastUtil.error(error))
       .finally(() => setLoading(false))
+  }
+
+  const updateSearchParam = (key: string, value: string) => {
+    setSearchParams({
+      ...searchParams,
+      [key]: value
+    })
   }
 
   return (
@@ -57,6 +70,8 @@ const ProfileList = () => {
 
           <SearchBox
             refresh={handleSearch}
+            searchParams={searchParams}
+            updateSearchParam={updateSearchParam}
           />
         </div>
 

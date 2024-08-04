@@ -29,6 +29,10 @@ public class CommonGameRes {
     private Map<String, Object> additionalInfo;
     private Timestamp createdAt;
 
+    private String botPeer;
+    private String botUrl;
+    private String botRef;
+
     public CommonGameRes(GameEntity entity) {
         BeanUtils.copyProperties(entity, this);
         if (Objects.nonNull(entity.getAdditionalInfo())) {

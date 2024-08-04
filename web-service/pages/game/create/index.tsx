@@ -11,6 +11,7 @@ import {AdditionalInformationForm} from "@/pages/game/create/_components/Additio
 import LoadingButton from "@/shared/layout-components/buttons/loading-button";
 import GameService from "@/services/game.service";
 import ToastUtil from "@/shared/utils/toast.util";
+import CreateBotForm from "@/pages/game/create/_components/CreateBotForm";
 
 const GameCreate = () => {
 
@@ -79,6 +80,12 @@ const GameCreate = () => {
       <AdditionalInformationForm
         data={additionalData}
         setData={setAdditionalData}
+      />
+
+      <CreateBotForm
+        data={data}
+        setData={setData}
+        disabled={loading}
       />
 
       <FullWidthLayout>

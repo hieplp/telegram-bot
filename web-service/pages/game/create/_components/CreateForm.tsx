@@ -9,6 +9,9 @@ export interface GameFormData {
   durationInSecs: number;
   additionalInfo?: object;
   status?: string;
+  botPeer?: string;
+  botUrl?: string;
+  botRef?: string;
 }
 
 interface CreateFormProps {

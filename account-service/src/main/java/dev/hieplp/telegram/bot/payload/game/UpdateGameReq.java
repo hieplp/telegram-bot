@@ -12,6 +12,9 @@ public record UpdateGameReq(
         GameType type,
         GameStatus status,
         Long durationInSecs,
-        Map<String, Object> additionalInfo
+        Map<String, Object> additionalInfo,
+        String botPeer,
+        String botUrl,
+        String botRef
 ) {
 }

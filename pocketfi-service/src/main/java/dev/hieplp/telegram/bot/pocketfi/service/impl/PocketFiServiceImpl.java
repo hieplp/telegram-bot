@@ -20,12 +20,13 @@ import static dev.hieplp.telegram.bot.pocketfi.verticle.PocketFiVerticle.PROFILE
 @Slf4j
 public class PocketFiServiceImpl implements PocketFiService {
 
-    private static final String HOST = "https://bot.pocketfi.org/mining";
+    private static final String HOST = "https://gm.pocketfi.org/mining";
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private static final String R_HEADER_TELEGRAM_RAW_DATA = "telegramRawData";
     private static final String R_USER_MINING = "userMining";
     private static final String R_DTTM_CLAIM_DEADLINE = "dttmClaimDeadline";
+    private static final String R_UPDATED_FOR_DAY = "updatedForDay";
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private final Vertx vertx;
@@ -50,10 +51,14 @@ public class PocketFiServiceImpl implements PocketFiService {
         log.info("Claim profile: {}", id);
         getMining(id)
                 .onSuccess(profile -> {
-                    log.debug("Get mining successfully: {}", profile);
+                    log.debug("Get mining info successfully: {}", profile);
                     claimMining(id)
-                            .onSuccess(claimRes -> log.debug("Claim mining successfully: {}", claimRes))
+                            .onSuccess(claimRes -> log.debug("Complete claim mining successfully: {}", claimRes))
                             .onFailure(throwable -> log.error("Error while claiming mining", throwable));
+
+                    claimDaily(id)
+                            .onSuccess(claimRes -> log.debug("Complete claim daily successfully: {}", claimRes))
+                            .onFailure(throwable -> log.error("Error while claiming daily", throwable));
                 })
                 .onFailure(throwable -> log.error("Error while claiming mining", throwable));
     }
@@ -67,7 +72,6 @@ public class PocketFiServiceImpl implements PocketFiService {
         // Avoid spamming the server
         if (profile.canNotClaim()) {
             log.info("Can not get mining for profile: {}. Because it is not time to claim", id);
-            log.debug("Current time: {}, Next claimed at: {}", System.currentTimeMillis(), profile.getNextClaimedAt());
             return Future.succeededFuture(profile);
         }
 
@@ -125,6 +129,35 @@ public class PocketFiServiceImpl implements PocketFiService {
         });
     }
 
+    @Override
+    public Future<Void> claimDaily(String id) {
+        log.info("Claim daily for  profiles");
+
+        var profile = getProfile(id);
+
+        if (profile.canNotClaimDaily()) {
+            log.info("Can not claim daily for profile: {}. Because it is not time to claim", id);
+            return Future.succeededFuture();
+        }
+
+        return Future.future(promise -> {
+            WebUtil.post(vertx, "https://bot2.pocketfi.org/boost/activateDailyBoost", profile, getHeaders(profile), Buffer.buffer())
+                    .onSuccess(buffer -> {
+                        log.debug("Claim daily successfully: {}", buffer);
+
+                        final var body = getBody(buffer);
+                        if (body.containsKey(R_UPDATED_FOR_DAY)) {
+                            profile.setNextDailyClaimedAt(System.currentTimeMillis() + Duration.ofDays(1).toMillis());
+                        } else {
+                            log.error("Error while claiming daily: {}", body);
+                        }
+
+                        saveProfile(id, profile);
+                    })
+                    .onFailure(throwable -> log.error("Error while claiming daily", throwable));
+        });
+    }
+
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private Profile getProfile(String id) {
         if (!PROFILES.containsKey(id)) {
@@ -146,7 +179,7 @@ public class PocketFiServiceImpl implements PocketFiService {
         headers.add("Accept", "*/*");
         headers.add("Accept-Language", "en-US,en;q=0.9");
         headers.add("Connection", "keep-alive");
-        headers.add("Host", "bot.pocketfi.org");
+        headers.add("Host", "gm.pocketfi.org");
         headers.add("Origin", "https://pocketfi.app");
         headers.add("Referer", "https://pocketfi.app/");
         headers.add("Sec-Fetch-Dest", "empty");

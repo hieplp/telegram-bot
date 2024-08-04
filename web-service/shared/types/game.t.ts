@@ -9,4 +9,7 @@ export default interface Game {
   createdAt: Date;
   updatedAt: Date;
   additionalInfo: any;
+  botPeer: string;
+  botUrl: string;
+  botRef: string;
 }

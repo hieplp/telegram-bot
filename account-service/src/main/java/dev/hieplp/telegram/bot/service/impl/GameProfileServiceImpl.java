@@ -1,10 +1,13 @@
 package dev.hieplp.telegram.bot.service.impl;
 
+import dev.hieplp.telegram.bot.client.TelegramClient;
+import dev.hieplp.telegram.bot.common.exception.UnknownException;
 import dev.hieplp.telegram.bot.common.utils.JsonUtils;
 import dev.hieplp.telegram.bot.entity.GameProfileEntity;
 import dev.hieplp.telegram.bot.entity.ProfileEntity;
 import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
 import dev.hieplp.telegram.bot.payload.gameprofile.*;
+import dev.hieplp.telegram.bot.payload.telegram.GetTelegramDataReq;
 import dev.hieplp.telegram.bot.service.GameProfileService;
 import dev.hieplp.telegram.bot.store.GameProfileStore;
 import dev.hieplp.telegram.bot.store.GameStore;
@@ -14,10 +17,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -30,6 +30,8 @@ public class GameProfileServiceImpl implements GameProfileService {
     private final ProxyStore proxyStore;
     private final ProfileStore profileStore;
     private final GameProfileStore gameProfileStore;
+
+    private final TelegramClient telegramClient;
 
     @Override
     public CommonGameProfileRes save(String gameId, SaveGameProfileReq req) {
@@ -168,17 +170,39 @@ public class GameProfileServiceImpl implements GameProfileService {
         final var game = gameStore.findById(gameId);
         final var profile = profileStore.findById(profileId);
 
-        // wait 10 seconds
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+        final var request = GetTelegramDataReq.builder()
+                .botPeer(game.getBotPeer())
+                .botUrl(game.getBotUrl())
+                .botRef(game.getBotRef())
+                .phone(profile.getPhoneNumber())
+                .build();
+
+        if (Objects.nonNull(profile.getProxy())) {
+            var proxy = profile.getProxy();
+            request.setProxyHost(proxy.getHost());
+            request.setProxyPort(proxy.getPort());
+            request.setProxyUser(proxy.getUsername());
+            request.setProxyPassword(proxy.getPassword());
+        }
+
+        final var telegramData = telegramClient.getTelegramData(request);
+
+        if (telegramData == null) {
+            throw new UnknownException("Telegram data is null");
+        }
+
+        if (telegramData.getStatus() != 200) {
+            throw new UnknownException("Telegram data status is not 200");
+        }
+
+        if (telegramData.getQueryId() == null) {
+            throw new UnknownException("Telegram data queryId is null");
         }
 
         final var gameProfileEntity = GameProfileEntity.builder()
                 .game(game)
                 .profile(profile)
-                .queryId("telegram-data")
+                .queryId(telegramData.getQueryId())
                 .build();
         final var savedEntity = gameProfileStore.save(gameProfileEntity);
         log.debug("Saved game profile entity: {}", savedEntity);

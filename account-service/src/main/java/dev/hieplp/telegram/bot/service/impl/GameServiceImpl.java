@@ -85,6 +85,21 @@ public class GameServiceImpl implements GameService {
             isUpdated = true;
         }
 
+        if (!ObjectUtils.nullSafeEquals(req.botPeer(), entity.getBotPeer())) {
+            entity.setBotPeer(req.botPeer());
+            isUpdated = true;
+        }
+
+        if (!ObjectUtils.nullSafeEquals(req.botUrl(), entity.getBotUrl())) {
+            entity.setBotUrl(req.botUrl());
+            isUpdated = true;
+        }
+
+        if (!ObjectUtils.nullSafeEquals(req.botRef(), entity.getBotRef())) {
+            entity.setBotRef(req.botRef());
+            isUpdated = true;
+        }
+
         if (isUpdated) {
             entity = gameStore.save(entity);
             log.debug("Game updated: {}", entity);

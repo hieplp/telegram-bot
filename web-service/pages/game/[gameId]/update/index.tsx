@@ -13,6 +13,7 @@ import GameService from "@/services/game.service";
 import ToastUtil from "@/shared/utils/toast.util";
 import GameUtil from "@/shared/utils/game.util";
 import GameStatus from "@/shared/constants/GameStatus";
+import CreateBotForm from "@/pages/game/create/_components/CreateBotForm";
 
 const GameUpdate = () => {
 
@@ -24,7 +25,10 @@ const GameUpdate = () => {
     refLink: "",
     durationInSecs: 0,
     additionalInfo: {},
-    status: GameStatus.ACTIVE
+    status: GameStatus.ACTIVE,
+    botPeer: "",
+    botUrl: "",
+    botRef: ""
   })
 
   const [additionalData, setAdditionalData] = useState<{ key: string, value: any }[]>([]);
@@ -64,6 +68,9 @@ const GameUpdate = () => {
           refLink: game.refLink,
           durationInSecs: game.durationInSecs,
           status: game.status,
+          botPeer: game.botPeer,
+          botUrl: game.botUrl,
+          botRef: game.botRef
         })
 
         setAdditionalData(GameUtil.toArray(game.additionalInfo));
@@ -97,6 +104,12 @@ const GameUpdate = () => {
       <AdditionalInformationForm
         data={additionalData}
         setData={setAdditionalData}
+      />
+
+      <CreateBotForm
+        data={data}
+        setData={setData}
+        disabled={loading}
       />
 
       <FullWidthLayout>

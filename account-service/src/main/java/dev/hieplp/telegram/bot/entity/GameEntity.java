@@ -46,6 +46,15 @@ public class GameEntity extends AbstractAuditEntity {
     @Column(name = "additional_info", columnDefinition = "TEXT")
     private String additionalInfo;
 
+    @Column(name = "bot_peer")
+    private String botPeer;
+
+    @Column(name = "bot_url")
+    private String botUrl;
+
+    @Column(name = "bot_ref")
+    private String botRef;
+
     @OneToMany(mappedBy = "game")
     @ToString.Exclude
     private List<GameProfileEntity> profiles;

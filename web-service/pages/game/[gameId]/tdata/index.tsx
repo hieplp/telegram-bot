@@ -11,6 +11,7 @@ import {useRouter} from "next/router";
 import GameProfileService from "@/services/game-profile.service";
 import ToastUtil from "@/shared/utils/toast.util";
 import Pagination from "@/shared/layout-components/pagination";
+import SearchParams from "@/pages/game/[gameId]/tdata/_type/search-params";
 
 const GameProfileTData = () => {
 
@@ -24,14 +25,13 @@ const GameProfileTData = () => {
 
   const [loading, setLoading] = useState(false);
 
-  const [processingProfileId, setProcessingProfileId] = useState<string | undefined>();
-  const [processingProfileIndex, setProcessingProfileIndex] = useState<number | undefined>();
-
   const [isSaving, setIsSaving] = useState(false);
 
   const [processingPage, setProcessingPage] = useState(1);
 
-  // const []
+  const [searchParams, setSearchParams] = useState<SearchParams>({
+    phoneNumber: "",
+  });
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -46,7 +46,7 @@ const GameProfileTData = () => {
       return;
     }
     handleSearch();
-  }, [gameId, currentPage]);
+  }, [gameId, currentPage, searchParams.phoneNumber]);
 
   useEffect(() => {
     if (!isSaving) {
@@ -71,6 +71,7 @@ const GameProfileTData = () => {
     GameProfileService.getProfiles(gameId, {
       pageNo: currentPage,
       pageSize: 10,
+      ...searchParams
     })
       .then((data) => {
 
@@ -133,7 +134,18 @@ const GameProfileTData = () => {
         setProfiles(() => [...profiles]);
         console.log("Profile saved successfully", idx, profiles[idx]);
       })
-      .catch((error) => ToastUtil.error(error))
+      .catch((error) => {
+        profiles[idx].status = "error";
+        setProfiles(() => [...profiles]);
+        console.error("Profile save error", idx, profiles[idx], error);
+      })
+  }
+
+  const updateSearchParam = (key: string, value: string) => {
+    setSearchParams({
+      ...searchParams,
+      [key]: value
+    })
   }
 
   return (
@@ -151,6 +163,17 @@ const GameProfileTData = () => {
         <div className="box-header justify-between">
           <div className="box-title">
             Profiles
+          </div>
+
+          <div>
+            <input
+              className="form-control form-control-sm"
+              type="text"
+              placeholder="Search Here"
+              aria-label=".form-control-sm example"
+              value={searchParams.phoneNumber}
+              onChange={(e) => updateSearchParam("phoneNumber", e.target.value)}
+            />
           </div>
 
           <div className="flex flex-wrap gap-2">

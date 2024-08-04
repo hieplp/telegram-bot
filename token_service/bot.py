@@ -4,9 +4,8 @@ import random
 from urllib.parse import unquote
 
 import requests
-# import socks
+import socks
 from colorama import Fore, Style
-from telethon.errors import SessionPasswordNeededError
 from telethon.sync import TelegramClient
 from telethon.tl.functions.messages import RequestWebViewRequest
 
@@ -43,6 +42,16 @@ class Telegram:
 
         if not os.path.exists(session_folder):
             os.makedirs(session_folder)
+
+        # Check if session exists
+        if not os.path.exists(f"{self.session_folder}/{phone}.session") \
+                and not os.path.exists(f"{self.session_folder}/+{phone}.session"):
+            return False
+
+        # Find if session starts with +
+        if os.path.exists(f"{self.session_folder}/+{phone}.session"):
+            phone = f"+{phone}"
+
         client = TelegramClient(
             f"{session_folder}/{phone}",
             api_id=26283917,
@@ -52,12 +61,15 @@ class Telegram:
             system_version="Windows 10",
             lang_code="us",
             system_lang_code="en-US",
-            # proxy=(socks.HTTP, 'ip', 8080, "log", "pass")
+            proxy=(socks.SOCKS5, bot["host"], int(bot["port"]), True, bot["username"], bot["password"])
         )
 
         try:
-            client.connect();
+            client.connect()
+
+            # Check if session is authorized
             if not client.is_user_authorized():
+                client.disconnect()
                 return False
 
             tgdata = (
@@ -92,6 +104,15 @@ class Telegram:
         device = random.choice(open("devices.txt").read().splitlines())
         if not os.path.exists(self.session_folder):
             os.makedirs(self.session_folder)
+
+        # Check if session exists
+        if not os.path.exists(f"{self.session_folder}/{phone}") \
+                or not os.path.exists(f"{self.session_folder}/+{phone}"):
+            return True
+
+        # Find if session starts with +
+        if os.path.exists(f"{self.session_folder}/+{phone}"):
+            phone = f"+{phone}"
 
         client = TelegramClient(
             f"{self.session_folder}/{phone}",

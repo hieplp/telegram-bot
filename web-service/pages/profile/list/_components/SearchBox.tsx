@@ -3,12 +3,19 @@ import AddIcon from "@/shared/layout-components/icon/AddIcon";
 import UiDropdown from "@/shared/layout-components/dropdown/ui-dropdown";
 import Link from "next/link";
 import PathConst from "@/shared/constants/PathConst";
+import SearchParams from "@/pages/profile/list/_type/search-params";
 
 interface SearchBoxProps {
-  refresh?: () => void
+  refresh?: () => void,
+  searchParams: SearchParams;
+  updateSearchParam: (key: string, value: any) => void;
 }
 
-export default function SearchBox({refresh}: SearchBoxProps) {
+export default function SearchBox({
+                                    refresh,
+                                    searchParams,
+                                    updateSearchParam
+                                  }: SearchBoxProps) {
 
   const [sort, setSort] = useState("created_at")
 
@@ -54,6 +61,8 @@ export default function SearchBox({refresh}: SearchBoxProps) {
           type="text"
           placeholder="Search Here"
           aria-label=".form-control-sm example"
+          value={searchParams.phoneNumber}
+          onChange={(e) => updateSearchParam("phoneNumber", e.target.value)}
         />
       </div>
 

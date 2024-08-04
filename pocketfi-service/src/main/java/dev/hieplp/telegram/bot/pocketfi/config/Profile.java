@@ -15,6 +15,8 @@ public class Profile extends BaseProfile {
 
     private Long nextClaimedAt = 0L;
 
+    private Long nextDailyClaimedAt = 0L;
+
     private String firstName;
 
     private String id;
@@ -28,6 +30,17 @@ public class Profile extends BaseProfile {
     @JsonIgnore
     public Boolean canNotClaim() {
         return !canClaim();
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    @JsonIgnore
+    public Boolean canClaimDaily() {
+        return System.currentTimeMillis() > nextDailyClaimedAt;
+    }
+
+    @JsonIgnore
+    public Boolean canNotClaimDaily() {
+        return !canClaimDaily();
     }
 
 }

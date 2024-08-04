@@ -13,4 +13,6 @@ public interface PocketFiService {
     Future<Profile> getMining(String id);
 
     Future<Profile> claimMining(String id);
+
+    Future<Void> claimDaily(String id);
 }

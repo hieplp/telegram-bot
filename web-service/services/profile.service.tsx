@@ -9,6 +9,7 @@ export type GetProfilesParams = {
   pageSize: number,
   proxyId?: string,
   groupId?: string,
+  phoneNumber?: string,
 }
 
 const ProfileService = {

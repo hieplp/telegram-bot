@@ -8,7 +8,6 @@ spring:
   config:
     import: optional:configserver:http://config-server:8888
 
-
   datasource:
     driver-class-name: org.postgresql.Driver
     url: ${DB_URL:jdbc:postgresql://localhost:5432/telegram_dev}
@@ -36,3 +35,8 @@ spring:
         - HEAD
         - TRACE
         - CONNECT
+
+service:
+  telegram:
+    name: telegram-service
+    url: http://localhost:5000
