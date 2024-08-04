@@ -125,6 +125,7 @@ public class GameProfileServiceImpl implements GameProfileService {
 
         final var profileEntities = gameProfileStore.findAllByGame(game);
         var profiles = profileEntities.stream()
+                .filter(entity -> Objects.nonNull(entity.getQueryId()))
                 .map(MiniGameProfileRes::new)
                 .toList();
         obj.put("profiles", profiles);
