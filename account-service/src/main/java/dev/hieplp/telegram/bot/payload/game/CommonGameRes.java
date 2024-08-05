@@ -2,6 +2,7 @@ package dev.hieplp.telegram.bot.payload.game;
 
 import dev.hieplp.telegram.bot.common.enums.game.GameStatus;
 import dev.hieplp.telegram.bot.common.enums.game.GameType;
+import dev.hieplp.telegram.bot.common.enums.game.QueryIdType;
 import dev.hieplp.telegram.bot.common.utils.JsonUtils;
 import dev.hieplp.telegram.bot.entity.GameEntity;
 import lombok.AllArgsConstructor;
@@ -32,6 +33,8 @@ public class CommonGameRes {
     private String botPeer;
     private String botUrl;
     private String botRef;
+
+    private QueryIdType queryIdType;
 
     public CommonGameRes(GameEntity entity) {
         BeanUtils.copyProperties(entity, this);

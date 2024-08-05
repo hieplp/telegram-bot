@@ -176,6 +176,7 @@ public class GameProfileServiceImpl implements GameProfileService {
                 .botUrl(game.getBotUrl())
                 .botRef(game.getBotRef())
                 .phone(profile.getPhoneNumber())
+                .queryIdType(game.getQueryIdType())
                 .build();
 
         if (Objects.nonNull(profile.getProxy())) {

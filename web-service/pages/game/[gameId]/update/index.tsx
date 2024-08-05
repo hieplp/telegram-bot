@@ -14,6 +14,7 @@ import ToastUtil from "@/shared/utils/toast.util";
 import GameUtil from "@/shared/utils/game.util";
 import GameStatus from "@/shared/constants/GameStatus";
 import CreateBotForm from "@/pages/game/create/_components/CreateBotForm";
+import QueryIdType from "@/shared/constants/QueryIdType";
 
 const GameUpdate = () => {
 
@@ -28,7 +29,8 @@ const GameUpdate = () => {
     status: GameStatus.ACTIVE,
     botPeer: "",
     botUrl: "",
-    botRef: ""
+    botRef: "",
+    queryIdType: QueryIdType.QUERY
   })
 
   const [additionalData, setAdditionalData] = useState<{ key: string, value: any }[]>([]);
@@ -45,7 +47,11 @@ const GameUpdate = () => {
 
   const typeOptions = useMemo(() => {
     return Object.values(GameType).map((value) => ({value: value, label: value}))
-  }, [])
+  }, []);
+
+  const queryIdOptions = useMemo(() => {
+    return Object.values(QueryIdType).map((value) => ({value: value, label: value}))
+  }, []);
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -110,6 +116,7 @@ const GameUpdate = () => {
         data={data}
         setData={setData}
         disabled={loading}
+        queryIdOptions={queryIdOptions}
       />
 
       <FullWidthLayout>

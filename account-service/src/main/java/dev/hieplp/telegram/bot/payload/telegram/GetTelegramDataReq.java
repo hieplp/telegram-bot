@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.payload.telegram;
 
+import dev.hieplp.telegram.bot.common.enums.game.QueryIdType;
 import lombok.Builder;
 import lombok.Data;
 
@@ -14,4 +15,5 @@ public class GetTelegramDataReq {
     private int proxyPort;
     private String proxyUser;
     private String proxyPassword;
+    private QueryIdType queryIdType;
 }

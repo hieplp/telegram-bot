@@ -44,3 +44,6 @@ bin/
 logs
 
 .idea
+token_service/tdata/
+
+token_service/session/

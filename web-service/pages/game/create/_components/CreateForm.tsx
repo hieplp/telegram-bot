@@ -12,6 +12,7 @@ export interface GameFormData {
   botPeer?: string;
   botUrl?: string;
   botRef?: string;
+  queryIdType?: string;
 }
 
 interface CreateFormProps {

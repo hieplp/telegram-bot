@@ -2,6 +2,7 @@ package dev.hieplp.telegram.bot.payload.game;
 
 import dev.hieplp.telegram.bot.common.enums.game.GameStatus;
 import dev.hieplp.telegram.bot.common.enums.game.GameType;
+import dev.hieplp.telegram.bot.common.enums.game.QueryIdType;
 
 import java.util.Map;
 
@@ -15,6 +16,7 @@ public record UpdateGameReq(
         Map<String, Object> additionalInfo,
         String botPeer,
         String botUrl,
-        String botRef
+        String botRef,
+        QueryIdType queryIdType
 ) {
 }

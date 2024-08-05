@@ -3,6 +3,7 @@ package dev.hieplp.telegram.bot.entity;
 import dev.hieplp.telegram.bot.common.audit.AbstractAuditEntity;
 import dev.hieplp.telegram.bot.common.enums.game.GameStatus;
 import dev.hieplp.telegram.bot.common.enums.game.GameType;
+import dev.hieplp.telegram.bot.common.enums.game.QueryIdType;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -54,6 +55,10 @@ public class GameEntity extends AbstractAuditEntity {
 
     @Column(name = "bot_ref")
     private String botRef;
+
+    @Column(name = "query_id_type")
+    @Enumerated(EnumType.STRING)
+    private QueryIdType queryIdType;
 
     @OneToMany(mappedBy = "game")
     @ToString.Exclude

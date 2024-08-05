@@ -29,6 +29,9 @@ class Telegram:
         now = datetime.now().isoformat(" ").split(".")[0]
         print(f"{hitam}[{now}] {reset}{msg}")
 
+    def convert_tdata_to_session(self, phone, destination):
+        return ""
+
     def get_query_id(self, phone, bot):
         app_version = "5.1.7 x64"
         session_folder = "session"

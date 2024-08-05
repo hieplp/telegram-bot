@@ -12,6 +12,7 @@ import LoadingButton from "@/shared/layout-components/buttons/loading-button";
 import GameService from "@/services/game.service";
 import ToastUtil from "@/shared/utils/toast.util";
 import CreateBotForm from "@/pages/game/create/_components/CreateBotForm";
+import QueryIdType from "@/shared/constants/QueryIdType";
 
 const GameCreate = () => {
 
@@ -37,7 +38,11 @@ const GameCreate = () => {
 
   const typeOptions = useMemo(() => {
     return Object.values(GameType).map((value) => ({value: value, label: value}))
-  }, [])
+  }, []);
+
+  const queryIdOptions = useMemo(() => {
+    return Object.values(QueryIdType).map((value) => ({value: value, label: value}))
+  }, []);
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -86,6 +91,7 @@ const GameCreate = () => {
         data={data}
         setData={setData}
         disabled={loading}
+        queryIdOptions={queryIdOptions}
       />
 
       <FullWidthLayout>

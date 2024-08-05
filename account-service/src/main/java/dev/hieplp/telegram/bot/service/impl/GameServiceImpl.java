@@ -100,6 +100,11 @@ public class GameServiceImpl implements GameService {
             isUpdated = true;
         }
 
+        if (!ObjectUtils.nullSafeEquals(req.queryIdType(), entity.getQueryIdType())) {
+            entity.setQueryIdType(req.queryIdType());
+            isUpdated = true;
+        }
+
         if (isUpdated) {
             entity = gameStore.save(entity);
             log.debug("Game updated: {}", entity);

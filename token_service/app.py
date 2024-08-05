@@ -42,13 +42,11 @@ def get_telegram_data():
     username = data.get("proxyUser")
     password = data.get("proxyPassword")
 
+    # QueryId Type
+    query_id_type = data.get("queryIdType")
+
     # Get query_id
     telegram = Telegram()
-    # print("Phone number: ", phone_number, {
-    #     "peer": bot_peer,
-    #     "url": bot_url,
-    #     "ref": bot_ref
-    # })
     query_id = telegram.get_query_id(phone_number, {
         "peer": bot_peer,
         "url": bot_url,
@@ -58,6 +56,12 @@ def get_telegram_data():
         "username": username,
         "password": password
     })
+
+    # query_id = "query_id=AAFbPCM0AwAAAFs8IzQvrnxm&user=%7B%22id%22%3A7317175387%2C%22first_name%22%3A%22Augustus%20Ahaus%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22lt%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1722866494&hash=0d0b53e6caf5713b7d0d32d58e181577b5f02ba654f5578d7b57f5b59dcbedfc"
+
+    # Remove "query_id=..." from query_id , only keep "user=..."
+    if query_id_type == "USER":
+        query_id = query_id.split('&', 1)[1]
 
     # Check if query_id is False or None
     if query_id is False or query_id is None:
