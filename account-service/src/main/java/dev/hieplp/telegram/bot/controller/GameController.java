@@ -1,16 +1,21 @@
 package dev.hieplp.telegram.bot.controller;
 
+import dev.hieplp.telegram.bot.entity.DAutoCapacityWeekRuleJpo;
+import dev.hieplp.telegram.bot.entity.DAutoCapacityWeekRuleJpoId;
 import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
 import dev.hieplp.telegram.bot.payload.CommonResponse;
 import dev.hieplp.telegram.bot.payload.game.CommonGameRes;
 import dev.hieplp.telegram.bot.payload.game.CreateGameReq;
 import dev.hieplp.telegram.bot.payload.game.GetGamesReq;
 import dev.hieplp.telegram.bot.payload.game.UpdateGameReq;
+import dev.hieplp.telegram.bot.repository.TestRepo;
 import dev.hieplp.telegram.bot.service.GameService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.List;
 
 @Slf4j
@@ -21,6 +26,40 @@ import java.util.List;
 public class GameController {
 
     private final GameService service;
+
+    private final TestRepo testRepo;
+
+    @GetMapping("/test")
+    public void test() {
+        var now = ZonedDateTime.now()
+                .toLocalDate()
+                .atStartOfDay(ZoneId.systemDefault());
+
+        var t = testRepo.findById(DAutoCapacityWeekRuleJpoId.builder()
+                .works("1")
+                .companyCode("1")
+                .hopeTappingDate(now)
+                .orderProductGroupCode("1")
+                .build()).orElseThrow(() -> new RuntimeException("Not found"));
+
+        t.setActiveFlag("Y");
+
+        testRepo.save(t);
+//        testRepo.save(TestEntity.builder()
+//                .id(now)
+//                .build());
+    }
+
+    @GetMapping("/test2")
+    public void test2() {
+        var t = new DAutoCapacityWeekRuleJpo();
+        t.setCompanyCode("1");
+        t.setHopeTappingDate(ZonedDateTime.now().toLocalDate().atStartOfDay(ZoneId.systemDefault()));
+        t.setOrderProductGroupCode("1");
+        t.setWorks("1");
+        t.setActiveFlag("N");
+        testRepo.save(t);
+    }
 
     @PostMapping
     public CommonResponse<CommonGameRes> create(@RequestBody CreateGameReq req) {
