@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.controller;
 
+import dev.hieplp.telegram.bot.entity.DAutoCapacityWeekRuleEntity;
 import dev.hieplp.telegram.bot.entity.DAutoCapacityWeekRuleJpo;
 import dev.hieplp.telegram.bot.entity.DAutoCapacityWeekRuleJpoId;
 import dev.hieplp.telegram.bot.payload.CommonPaginationResponse;
@@ -12,11 +13,13 @@ import dev.hieplp.telegram.bot.repository.TestRepo;
 import dev.hieplp.telegram.bot.service.GameService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Slf4j
 @RestController
@@ -41,10 +44,15 @@ public class GameController {
                 .hopeTappingDate(now)
                 .orderProductGroupCode("1")
                 .build()).orElseThrow(() -> new RuntimeException("Not found"));
+        var entity = new DAutoCapacityWeekRuleEntity();
+        BeanUtils.copyProperties(t, entity);
 
-        t.setActiveFlag("Y");
+        entity.setActiveFlag(UUID.randomUUID().toString());
 
-        testRepo.save(t);
+        var saveJpo = new DAutoCapacityWeekRuleJpo();
+        BeanUtils.copyProperties(entity, saveJpo);
+
+        testRepo.save(saveJpo);
 //        testRepo.save(TestEntity.builder()
 //                .id(now)
 //                .build());
