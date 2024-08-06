@@ -36,3 +36,16 @@ spring:
         - HEAD
         - TRACE
         - CONNECT
+
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: debug
+        orm:
+          jdbc:
+            bind: trace
+        type:
+          descriptor:
+            sql:
+              BasicBinder: trace
