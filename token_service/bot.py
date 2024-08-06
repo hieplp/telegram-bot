@@ -6,7 +6,11 @@ from urllib.parse import unquote
 import requests
 import socks
 from colorama import Fore, Style
-from telethon.sync import TelegramClient
+from opentele.api import API, CreateNewSession, UseCurrentSession
+from opentele.td import TDesktop
+# from telethon.sync import TelegramClient
+from opentele.tl import TelegramClient
+
 from telethon.tl.functions.messages import RequestWebViewRequest
 
 hitam = Fore.LIGHTBLACK_EX
@@ -29,8 +33,52 @@ class Telegram:
         now = datetime.now().isoformat(" ").split(".")[0]
         print(f"{hitam}[{now}] {reset}{msg}")
 
-    def convert_tdata_to_session(self, phone, destination):
-        return ""
+    async def convert_tdata_to_session(self, phone, bot, destination):
+        if os.path.exists(f"tdata/+{phone}"):
+            phone = f"+{phone}"
+
+        # Load tdata
+        tdata_folder = f"tdata/{phone}/tdata"
+        tdesk = TDesktop(tdata_folder)
+
+        # Check if tdata is loaded
+        assert tdesk.isLoaded()
+
+        # Using official iOS API with randomly generated device info
+        # print(api) to see more
+        api = API.TelegramIOS.Generate()
+        # client = await tdesk.ToTelethon(
+        #     session=f"{phone}.session",
+        #     flag=UseCurrentSession,
+        #     password="0369",
+        #     api=api,
+        #     timeout=120,
+        #     proxy=(socks.SOCKS5, bot["host"], int(bot["port"]), True, bot["username"], bot["password"])
+        # )
+
+        client = TelegramClient(
+            session=f"{phone}.session",
+            api=api
+        )
+
+        await client.connect()
+        await client.PrintSessions()
+
+        # tg_data = (
+        #     client(
+        #         RequestWebViewRequest(
+        #             peer=bot["peer"],
+        #             bot=bot["peer"],
+        #             platform="Android",
+        #             url=bot["url"],
+        #             from_bot_menu=False,
+        #             start_param=bot["ref"]
+        #         )
+        #     )
+        #     .url.split("#tgWebAppData=")[1]
+        #     .split("&tgWebAppVersion=")[0]
+        # )
+        # print(tg_data)
 
     def get_query_id(self, phone, bot):
         app_version = "5.1.7 x64"

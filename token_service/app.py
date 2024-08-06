@@ -1,3 +1,5 @@
+import asyncio
+
 from flask import Flask, request, jsonify
 
 from bot import Telegram
@@ -80,4 +82,15 @@ def get_telegram_data():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    tel = Telegram()
+    bot = {
+        "peer": "TimeFarmCryptoBot",
+        "url": "https://tg-tap-miniapp.laborx.io/",
+        "ref": "start=inviteCode_52dfb571b1f4",
+        "host": "188.215.5.27",
+        "port": "5057",
+        "username": "gsbgkybn",
+        "password": "m4z7ghpre4qe"
+    }
+    asyncio.run(tel.convert_tdata_to_session("19569467202", bot, "session/mq"))
+    # app.run(debug=True)
