@@ -92,5 +92,6 @@ if __name__ == '__main__':
         "username": "gsbgkybn",
         "password": "m4z7ghpre4qe"
     }
-    asyncio.run(tel.convert_tdata_to_session("19569467202", bot, "session/mq"))
+    # asyncio.run(tel.convert_tdata_to_session("19569467222", bot, "mq"))
+    asyncio.run(tel.get_t_data("19569467222", bot))
     # app.run(debug=True)

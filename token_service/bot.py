@@ -34,11 +34,11 @@ class Telegram:
         print(f"{hitam}[{now}] {reset}{msg}")
 
     async def convert_tdata_to_session(self, phone, bot, destination):
-        if os.path.exists(f"tdata/+{phone}"):
-            phone = f"+{phone}"
 
         # Load tdata
         tdata_folder = f"tdata/{phone}/tdata"
+        if os.path.exists(f"tdata/+{phone}"):
+            tdata_folder = f"tdata/+{phone}/tdata"
         tdesk = TDesktop(tdata_folder)
 
         # Check if tdata is loaded
@@ -47,19 +47,19 @@ class Telegram:
         # Using official iOS API with randomly generated device info
         # print(api) to see more
         api = API.TelegramIOS.Generate()
-        # client = await tdesk.ToTelethon(
-        #     session=f"{phone}.session",
-        #     flag=UseCurrentSession,
-        #     password="0369",
-        #     api=api,
-        #     timeout=120,
-        #     proxy=(socks.SOCKS5, bot["host"], int(bot["port"]), True, bot["username"], bot["password"])
-        # )
-
-        client = TelegramClient(
-            session=f"{phone}.session",
-            api=api
+        client = await tdesk.ToTelethon(
+            session=f"{destination}-{phone}.session",
+            flag=CreateNewSession,
+            password="0369",
+            api=api,
+            timeout=360,
+            # proxy=(socks.SOCKS5, bot["host"], int(bot["port"]), True, bot["username"], bot["password"])
         )
+
+        # client = TelegramClient(
+        #     session=f"{phone}.session",
+        #     api=api
+        # )
 
         await client.connect()
         await client.PrintSessions()
@@ -79,6 +79,16 @@ class Telegram:
         #     .split("&tgWebAppVersion=")[0]
         # )
         # print(tg_data)
+
+    async def get_t_data(self, phone, bot):
+        client = TelegramClient(
+            session=f"mq-{phone}.session",
+            api=API.TelegramIOS.Generate(),
+            timeout=3600,
+            proxy=(socks.SOCKS5, bot["host"], int(bot["port"]), True, bot["username"], bot["password"])
+        )
+        await client.connect()
+        await client.PrintSessions()
 
     def get_query_id(self, phone, bot):
         app_version = "5.1.7 x64"
