@@ -12,6 +12,10 @@ public class JsonUtil {
                 .toList();
     }
 
+    public static <T> T fromJson(String json, Class<T> clazz) {
+        return new JsonObject(json).mapTo(clazz);
+    }
+
     public static <T> JsonArray toJsonArray(List<T> list) {
         return new JsonArray(list);
     }

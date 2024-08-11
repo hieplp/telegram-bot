@@ -16,6 +16,7 @@ import dev.hieplp.telegram.bot.store.ProxyStore;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 import java.util.function.Function;
@@ -125,7 +126,7 @@ public class GameProfileServiceImpl implements GameProfileService {
 
         final var profileEntities = gameProfileStore.findAllByGame(game);
         var profiles = profileEntities.stream()
-                .filter(entity -> Objects.nonNull(entity.getQueryId()))
+                .filter(entity -> !ObjectUtils.isEmpty(entity.getQueryId()))
                 .map(MiniGameProfileRes::new)
                 .toList();
         obj.put("profiles", profiles);
@@ -153,7 +154,7 @@ public class GameProfileServiceImpl implements GameProfileService {
 
         final var gameProfileEntities = gameProfileStore.findAll(gameId, profileIds);
         final var active = gameProfileEntities.stream()
-                .filter(entity -> entity.getProfile() != null)
+                .filter(entity -> !ObjectUtils.isEmpty(entity.getQueryId()))
                 .count();
         final var inactive = profiles.size() - active;
 
