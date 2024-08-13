@@ -11,6 +11,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Set;
 
 @Slf4j
 @Component
@@ -64,5 +65,11 @@ public class ProxyStoreImpl implements ProxyStore {
     public List<ProxyEntity> findAllById(List<String> ids) {
         log.info("Find all proxies by ids: {}", ids);
         return repository.findAllById(ids);
+    }
+
+    @Override
+    public List<ProxyEntity> findAllByHostIn(Set<String> hosts) {
+        log.info("Find all proxies by hosts: {}", hosts);
+        return repository.findAllByHostIn(hosts);
     }
 }

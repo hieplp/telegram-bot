@@ -21,4 +21,6 @@ public interface ProxyService {
     List<CommonProxyRes> findAll();
 
     ProxyStatisticRes getStatistic();
+
+    List<ReplaceProxyRes> replace(List<ReplaceProxyReq> proxies);
 }

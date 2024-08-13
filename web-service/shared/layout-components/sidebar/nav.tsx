@@ -155,6 +155,13 @@ export const MenuItems: any = [
         active: false,
         selected: false,
         title: "Create Bulk Proxies"
+      },
+      {
+        path: PathConst.PROXY.REPLACE,
+        type: "link",
+        active: false,
+        selected: false,
+        title: "Replace Proxies"
       }
     ]
   },

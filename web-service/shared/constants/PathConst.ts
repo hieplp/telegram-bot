@@ -4,6 +4,7 @@ const PathConst = {
     LIST: '/proxy/list',
     CREATE: '/proxy/create',
     BULK_CREATE: '/proxy/bulk-create',
+    REPLACE: '/proxy/replace',
   },
   PROVIDER: {
     LIST: '/provider/list',

@@ -17,6 +17,7 @@ import org.springframework.util.ObjectUtils;
 
 import java.sql.Timestamp;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
@@ -225,5 +226,40 @@ public class ProxyServiceImpl implements ProxyService {
                 .expired(expired)
                 .soonExpired(soonExpired)
                 .build();
+    }
+
+    @Override
+    public List<ReplaceProxyRes> replace(List<ReplaceProxyReq> proxies) {
+        log.info("Replace proxies: {}", proxies);
+
+        // Map of old host to new proxy
+        var map = proxies.stream()
+                .collect(Collectors.toMap(
+                        ReplaceProxyReq::oldHost,
+                        Function.identity()
+                ));
+
+        // List of replaced proxies
+        var replacedProxies = new ArrayList<ReplaceProxyRes>();
+
+        // Find all proxies by hosts. Then replace them
+        final var oldProxies = proxyStore.findAllByHostIn(map.keySet());
+        oldProxies.stream()
+                .filter(proxy -> map.containsKey(proxy.getHost()))
+                .forEach(proxy -> {
+                    var req = map.get(proxy.getHost());
+                    proxy.setHost(req.host());
+                    proxy.setPort(req.port());
+                    proxy.setUsername(req.username());
+                    proxy.setPassword(req.password());
+
+                    // TODO: Create enum for status
+                    replacedProxies.add(new ReplaceProxyRes(req, "OK"));
+                });
+
+        // Save all replaced proxies
+        this.proxyStore.saveAll(oldProxies);
+
+        return replacedProxies;
     }
 }

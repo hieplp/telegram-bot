@@ -5,6 +5,7 @@ import dev.hieplp.telegram.bot.payload.proxy.GetProxiesReq;
 import org.springframework.data.domain.Page;
 
 import java.util.List;
+import java.util.Set;
 
 public interface ProxyStore {
     ProxyEntity save(ProxyEntity entity);
@@ -20,4 +21,6 @@ public interface ProxyStore {
     List<ProxyEntity> findAll();
 
     List<ProxyEntity> findAllById(List<String> ids);
+
+    List<ProxyEntity> findAllByHostIn(Set<String> hosts);
 }

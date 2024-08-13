@@ -3,6 +3,7 @@ import {create, get, getList, update} from "@/shared/utils/api.util";
 import ListResp from "@/shared/types/list-resp.t";
 import Proxy from "@/shared/types/proxy.t";
 import {Option} from "@/shared/layout-components/input/u-select";
+import ReplaceProxyData from "@/pages/proxy/replace/_types/ReplaceProxyData";
 
 export type ProxyStatisticRes = {
   total: number,
@@ -11,7 +12,6 @@ export type ProxyStatisticRes = {
   expired: number,
   soonExpired: number
 }
-
 
 const ProxyService = {
 
@@ -52,6 +52,10 @@ const ProxyService = {
       value: item.proxyId,
       label: `${item.host}:${item.port} (${item.location} : ${item.profileCount})`
     }))
+  },
+
+  replace: (data: ReplaceProxyData[]) => {
+    return create("/proxies/replace", data);
   }
 
 }

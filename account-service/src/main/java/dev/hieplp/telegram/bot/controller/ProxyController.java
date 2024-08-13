@@ -75,4 +75,12 @@ public class ProxyController {
         final var res = service.getStatistic();
         return CommonResponse.success(res);
     }
+
+    @PostMapping("/replace")
+    public CommonResponse<List<ReplaceProxyRes>> replace(@RequestBody List<ReplaceProxyReq> proxies) {
+        log.debug("Replace proxies with request: {}", proxies);
+        final var res = service.replace(proxies);
+        return CommonResponse.success(res);
+    }
+
 }
