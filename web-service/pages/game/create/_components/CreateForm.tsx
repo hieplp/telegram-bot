@@ -13,6 +13,7 @@ export interface GameFormData {
   botUrl?: string;
   botRef?: string;
   queryIdType?: string;
+  fileConfigName?: string;
 }
 
 interface CreateFormProps {
@@ -74,6 +75,21 @@ export default function CreateForm({
           placeholder="Hamster Combat"
           value={data.durationInSecs}
           onChange={(e) => updateData("durationInSecs", e.target.value)}
+          disabled={disabled}
+        />
+      </div>
+
+      <div className="md:col-span-6 col-span-12">
+        <label htmlFor="fileConfigName" className="form-label">
+          Configuration File Name
+        </label>
+        <input
+          name="fileConfigName"
+          type="text"
+          className="form-control"
+          placeholder="config.json"
+          value={data.fileConfigName}
+          onChange={(e) => updateData("fileConfigName", e.target.value)}
           disabled={disabled}
         />
       </div>

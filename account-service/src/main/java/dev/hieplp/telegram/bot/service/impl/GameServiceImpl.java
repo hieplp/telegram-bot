@@ -105,6 +105,11 @@ public class GameServiceImpl implements GameService {
             isUpdated = true;
         }
 
+        if (!ObjectUtils.nullSafeEquals(req.fileConfigName(), entity.getFileConfigName())) {
+            entity.setFileConfigName(req.fileConfigName());
+            isUpdated = true;
+        }
+
         if (isUpdated) {
             entity = gameStore.save(entity);
             log.debug("Game updated: {}", entity);

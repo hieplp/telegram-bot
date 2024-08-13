@@ -29,6 +29,7 @@ public class CommonGameRes {
     private Long durationInSecs;
     private Map<String, Object> additionalInfo;
     private Timestamp createdAt;
+    private String fileConfigName;
 
     private String botPeer;
     private String botUrl;

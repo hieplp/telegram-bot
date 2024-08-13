@@ -13,6 +13,7 @@ public record UpdateGameReq(
         GameType type,
         GameStatus status,
         Long durationInSecs,
+        String fileConfigName,
         Map<String, Object> additionalInfo,
         String botPeer,
         String botUrl,

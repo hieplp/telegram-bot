@@ -47,6 +47,9 @@ public class GameEntity extends AbstractAuditEntity {
     @Column(name = "additional_info", columnDefinition = "TEXT")
     private String additionalInfo;
 
+    @Column(name = "file_config_name")
+    private String fileConfigName;
+
     @Column(name = "bot_peer")
     private String botPeer;
 

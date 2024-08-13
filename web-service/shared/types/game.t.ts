@@ -12,4 +12,5 @@ export default interface Game {
   botPeer: string;
   botUrl: string;
   botRef: string;
+  fileConfigName: string;
 }

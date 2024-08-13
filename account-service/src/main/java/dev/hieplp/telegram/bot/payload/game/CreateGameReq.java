@@ -11,6 +11,7 @@ public record CreateGameReq(
         String refLink,
         GameType type,
         Long durationInSecs,
+        String fileConfigName,
         Map<String, Object> additionalInfo,
         String botPeer,
         String botUrl,

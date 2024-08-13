@@ -22,7 +22,7 @@ export default function OverviewGame({game}: OverviewGameProps) {
         const element = document.createElement("a");
         const file = new Blob([JSON.stringify(res)], {type: 'application/json'});
         element.href = URL.createObjectURL(file);
-        element.download = `${game.name}.json`;
+        element.download = game.fileConfigName;
         document.body.appendChild(element);
         element.click();
       })
@@ -82,6 +82,10 @@ export default function OverviewGame({game}: OverviewGameProps) {
 
           <OverviewField label="Duration">
             {game.durationInSecs} <span className="">secs</span>
+          </OverviewField>
+
+          <OverviewField label="Config Name">
+            {game.fileConfigName}
           </OverviewField>
 
           <OverviewField label="Created At">

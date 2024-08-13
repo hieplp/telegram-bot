@@ -131,7 +131,6 @@ public class GameProfileServiceImpl implements GameProfileService {
                 .toList();
         obj.put("profiles", profiles);
 
-
         final var proxyEntities = proxyStore.findAll();
         var proxies = proxyEntities.stream()
                 .map(MiniProxyRes::new)

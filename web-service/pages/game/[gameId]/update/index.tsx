@@ -30,7 +30,8 @@ const GameUpdate = () => {
     botPeer: "",
     botUrl: "",
     botRef: "",
-    queryIdType: QueryIdType.QUERY
+    queryIdType: QueryIdType.QUERY,
+    fileConfigName: ""
   })
 
   const [additionalData, setAdditionalData] = useState<{ key: string, value: any }[]>([]);
@@ -76,7 +77,8 @@ const GameUpdate = () => {
           status: game.status,
           botPeer: game.botPeer,
           botUrl: game.botUrl,
-          botRef: game.botRef
+          botRef: game.botRef,
+          fileConfigName: game.fileConfigName,
         })
 
         setAdditionalData(GameUtil.toArray(game.additionalInfo));
