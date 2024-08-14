@@ -11,6 +11,4 @@ public interface KoloHandler {
     void handleClaim(Message<String> msg);
 
     void handleCheckin(Message<String> msg);
-
-    void handleClaimTasks(Message<String> msg);
 }

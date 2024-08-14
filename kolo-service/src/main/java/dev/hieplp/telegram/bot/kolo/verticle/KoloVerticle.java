@@ -56,11 +56,6 @@ public class KoloVerticle extends WorkerVerticle<Config> {
                 .handler(handler::handleCheckin);
         log.debug("Registered consumer for event: {} successfully", Event.CHECKIN);
 
-
-        eb.<String>consumer(Event.CLAIM_TASKS)
-                .handler(handler::handleClaimTasks);
-        log.debug("Registered consumer for event: {} successfully", Event.CLAIM_TASKS);
-
         return Future.succeededFuture();
     }
 
@@ -74,18 +69,13 @@ public class KoloVerticle extends WorkerVerticle<Config> {
 
                         // Claim all profiles instantly
                         if (config.getRunInstantly()) {
-//                            claimCheckin(eb, 0);
+                            claimCheckin(eb, 0);
                             claimAll(eb, 0);
-//                            claimTasks(eb, 0);
                         }
 
                         // Schedule a timer to claim all profiles
                         var claimId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimAll(eb, id));
                         log.debug("Registered timer with id: {}", claimId);
-
-                        // Schedule a timer to claim all tasks
-                        var claimTaskId = vertx.setPeriodic(getDelay(config.getTaskDurationInMinutes()), (id) -> claimTasks(eb, id));
-                        log.debug("Registered timer with id: {}", claimTaskId);
 
                         // Schedule a timer to claim all checkin
                         var claimCheckinId = vertx.setPeriodic(getDelay(config.getCheckinDurationInMinutes()), (id) -> claimCheckin(eb, id));
@@ -105,14 +95,6 @@ public class KoloVerticle extends WorkerVerticle<Config> {
         PROFILES.values().forEach(profile -> {
             log.debug("Send claim event for profile: {}", profile.getId());
             eb.send(Event.CLAIM, profile.getId());
-        });
-    }
-
-    private void claimTasks(EventBus eb, long id) {
-        log.info("Claim all tasks with id: {}", id);
-        PROFILES.values().forEach(profile -> {
-            log.debug("Send claim tasks event for profile: {}", profile.getId());
-            eb.send(Event.CLAIM_TASKS, profile.getId());
         });
     }
 

@@ -41,11 +41,4 @@ public class KoloHandlerImpl extends BaseHandler implements KoloHandler {
         this.service.checkin(msg.body());
         success(msg);
     }
-
-    @Override
-    public void handleClaimTasks(Message<String> msg) {
-        log.info("Handle profile claim tasks: {}", msg.body());
-        this.service.claimTasks(msg.body());
-        success(msg);
-    }
 }

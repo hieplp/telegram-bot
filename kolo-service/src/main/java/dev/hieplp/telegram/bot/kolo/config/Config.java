@@ -9,7 +9,6 @@ import java.util.List;
 public class Config {
     private Boolean runInstantly;
     private Integer durationInMinutes;
-    private Integer taskDurationInMinutes;
     private Integer checkinDurationInMinutes;
     private List<Profile> profiles;
     private List<BaseProxy> proxies;

@@ -1,8 +1,8 @@
 package dev.hieplp.telegram.bot.kolo.service;
 
+import dev.hieplp.telegram.bot.kolo.config.CheckIn;
 import dev.hieplp.telegram.bot.kolo.config.Profile;
 import dev.hieplp.telegram.bot.kolo.config.Quiz;
-import dev.hieplp.telegram.bot.kolo.config.Task;
 import io.vertx.core.Future;
 
 import java.util.List;
@@ -20,35 +20,21 @@ public interface KoloService {
 
     Future<Void> saveQuizAnswer(Profile profile, List<Quiz> answers);
 
-    Future<Profile> getBalance(Profile profile);
-
-    Future<Void> claimFarming(Profile profile);
-
-    Future<Profile> startFarming(Profile profile);
-
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     void checkin(String id);
 
-    Future<Boolean> getCheckinStatus(Profile profile);
+    Future<CheckIn> getCheckinStatus(Profile profile);
 
-    Future<Void> claimCheckin(Profile profile);
-
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-    void claimTasks(String id);
-
-    Future<List<Task>> getTasks(Profile profile);
-
-    Future<Void> claimTask(Profile profile, String taskId);
-
-    Future<Void> startTask(Profile profile, String taskId);
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    Future<Void> login(String id);
+    Future<Void> initTask(Profile profile, Integer taskId);
 
-    Future<Void> renewRefreshToken(Profile profile);
+    Future<Void> claimTask(Profile profile, Integer taskId);
 
-    Future<Void> renewAccessToken(Profile profile);
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    Future<Profile> login(String id);
+
 }
