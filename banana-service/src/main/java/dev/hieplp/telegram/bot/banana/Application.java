@@ -1,17 +1,51 @@
 package dev.hieplp.telegram.bot.banana;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Application {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import io.vertx.core.DeploymentOptions;
+import io.vertx.core.Vertx;
+import io.vertx.core.VertxOptions;
+import io.vertx.core.impl.launcher.VertxCommandLauncher;
+import io.vertx.core.impl.launcher.VertxLifecycleHooks;
+import io.vertx.core.json.JsonObject;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+public class Application extends VertxCommandLauncher implements VertxLifecycleHooks {
+
+    public static void main(String[] args) {
+        final var launcher = new Application();
+        launcher.dispatch(args);
+    }
+
+    @Override
+    public void afterConfigParsed(JsonObject jsonObject) {
+
+    }
+
+    @Override
+    public void beforeStartingVertx(VertxOptions vertxOptions) {
+
+    }
+
+    @Override
+    public void afterStartingVertx(Vertx vertx) {
+
+    }
+
+    @Override
+    public void beforeDeployingVerticle(DeploymentOptions deploymentOptions) {
+
+    }
+
+    @Override
+    public void beforeStoppingVertx(Vertx vertx) {
+
+    }
+
+    @Override
+    public void afterStoppingVertx() {
+
+    }
+
+    @Override
+    public void handleDeployFailed(Vertx vertx, String s, DeploymentOptions deploymentOptions, Throwable throwable) {
+
     }
 }

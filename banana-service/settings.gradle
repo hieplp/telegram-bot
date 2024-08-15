@@ -1,2 +1,3 @@
 rootProject.name = 'banana-service'
-
+include(":common-service")
+project(':common-service').setProjectDir(new File(settingsDir, '../common-service'))
