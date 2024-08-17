@@ -1,6 +1,5 @@
 package dev.hieplp.telegram.bot.common.verticle;
 
-import dev.hieplp.telegram.bot.common.constants.ConfigName;
 import io.vertx.core.AbstractVerticle;
 import io.vertx.core.Future;
 import io.vertx.core.eventbus.EventBus;
