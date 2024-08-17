@@ -1,0 +1,26 @@
+{
+  "runInstantly": true,
+  "durationInMinutes": 60,
+  "clicksDurationInMinutes": 720,
+  "lotteryDurationInMinutes": 720,
+  "swapDurationInMinutes": 720,
+  "profiles": [
+    {
+      "id": "84565608628",
+      "queryId": "query_id=AAEhc-MyAwAAACFz4zIGaNbL&user=%7B%22id%22%3A7296217889%2C%22first_name%22%3A%22Shanna%20Zomorodi%22%2C%22last_name%22%3A%22%22%2C%22username%22%3A%22vensdk%22%2C%22language_code%22%3A%22lt%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1723644743&hash=933b4cda4f972c3cbb41aa7399ef5f4298518d7a3c635af705488e56719aeaac",
+      //      "nomisId": "3142520",
+      //      "accessExpiredAt": 1723816746729,
+      //      "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjQzMzUxMjYsImlhdCI6MTcyMzczMDMyNiwic3ViIjoiNzI5NjIxNzg4OSJ9.E_K-ELUBRISMXSLHFngjMt_wDCIFqUtKdeEgkU6Onng",
+      "proxyId": null
+    }
+  ],
+  "proxies": [
+    {
+      "proxyId": "157.20.225.24:24572",
+      "host": "157.20.225.24",
+      "port": 24572,
+      "username": "wfoz0487",
+      "password": "NIHvsw0214"
+    }
+  ]
+}
