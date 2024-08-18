@@ -1,0 +1,21 @@
+{
+  "runInstantly": true,
+  "durationInMinutes": 1,
+  "checkinDurationInMinutes": 480,
+  "profiles": [
+    {
+      "id": "84565608628",
+      "queryId": "query_id=AAHHjYEOAwAAAMeNgQ5R-4pf&user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%F0%9F%A6%B4%22%2C%22username%22%3A%22Gayyks%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1723951545&hash=d81049dc4869731dbecf2bd4da2518a08a601b0eaeea527c2199393f72c33259",
+      "proxyId": null
+    }
+  ],
+  "proxies": [
+    {
+      "proxyId": "157.20.225.24:24572",
+      "host": "157.20.225.24",
+      "port": 24572,
+      "username": "wfoz0487",
+      "password": "NIHvsw0214"
+    }
+  ]
+}
