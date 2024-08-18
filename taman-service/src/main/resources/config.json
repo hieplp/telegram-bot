@@ -1,0 +1,21 @@
+{
+  "runInstantly": true,
+  "durationInMinutes": 60,
+  "tasksDurationInMinutes": 4320,
+  "profiles": [
+    {
+      "id": "84565608628",
+      "queryId": "7000431370|0xec2673879b32b38932e7047443507b17021b65d2",
+      "proxyId": null
+    }
+  ],
+  "proxies": [
+    {
+      "proxyId": "157.20.225.24:24572",
+      "host": "157.20.225.24",
+      "port": 24572,
+      "username": "wfoz0487",
+      "password": "NIHvsw0214"
+    }
+  ]
+}
