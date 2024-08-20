@@ -33,7 +33,6 @@ public class TelegramUtil {
         var params = parseQueryIdIntoArray(queryId);
         for (var param : params) {
             if (param.startsWith("user=")) {
-                var t = param.substring("user=".length());
                 return JsonUtil.fromJson(param.substring("user=".length()), TelegramUser.class);
             }
         }

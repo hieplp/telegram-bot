@@ -9,6 +9,7 @@ import java.util.List;
 public class Config {
     private Boolean runInstantly;
     private Integer durationInMinutes;
+    private Integer gameDurationInMinutes;
     private List<Profile> profiles;
     private List<BaseProxy> proxies;
 }

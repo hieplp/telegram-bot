@@ -21,7 +21,10 @@ java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
     }
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
+
 
 group = 'dev.hieplp.telegram.bot'
 version = '1.0'

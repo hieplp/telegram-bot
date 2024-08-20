@@ -3,15 +3,15 @@ package dev.hieplp.telegram.bot.mq.service.impl;
 import dev.hieplp.telegram.bot.common.exception.NotFoundException;
 import dev.hieplp.telegram.bot.common.util.TelegramUtil;
 import dev.hieplp.telegram.bot.common.util.WebUtil;
+import dev.hieplp.telegram.bot.mq.config.Game;
 import dev.hieplp.telegram.bot.mq.config.Profile;
 import dev.hieplp.telegram.bot.mq.service.MqService;
+import dev.hieplp.telegram.bot.mq.util.MqUtil;
 import io.vertx.core.Future;
-import io.vertx.core.MultiMap;
 import io.vertx.core.Vertx;
-import io.vertx.core.buffer.Buffer;
 import io.vertx.core.json.JsonObject;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.ObjectUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import java.time.Duration;
 import java.util.List;
@@ -24,15 +24,15 @@ public class MqServiceImpl implements MqService {
     private static final String HOST = "https://tgapp-api.matchain.io/api/tgapp/v1";
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    private static final String R_ID = "id";
     private static final String R_UID = "uid";
     private static final String R_FIRST_NAME = "first_name";
     private static final String R_LAST_NAME = "last_name";
-    private static final String R_USERNAME = "username";
     private static final String R_TG_LOGIN_PARAMS = "tg_login_params";
     private static final String R_NEXT_CLAIM_TIMESTAMP = "next_claim_timestamp";
-    private static final String R_DATA = "data";
     private static final String R_TOKEN = "token";
+    private static final String R_GAME_ID = "game_id";
+    private static final String R_GAME_COUNT = "game_count";
+    private static final String R_POINT = "point";
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private final Vertx vertx;
@@ -43,52 +43,48 @@ public class MqServiceImpl implements MqService {
         this.vertx = vertx;
     }
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     @Override
     public void register(List<Profile> profiles) {
         log.info("Register profiles: {}", profiles.size());
         log.debug("Register profiles: {}", profiles);
         profiles.forEach(profile -> {
-            final var userData = TelegramUtil.parseQueryId(profile.getQueryId());
-            if (ObjectUtils.isEmpty(userData)) {
-                log.error("Invalid query id: {}", profile.getQueryId());
-                return;
-            }
-
-            final var user = new JsonObject(userData);
+            var telegramUser = TelegramUtil.getTelegramUser(profile.getQueryId());
             profile
-                    .setUid(user.getLong(R_ID))
-                    .setFirstName(user.getString(R_FIRST_NAME))
-                    .setLastName(user.getString(R_LAST_NAME))
-                    .setUsername(user.getString(R_USERNAME));
-
-            PROFILES.put(profile.getId(), profile);
+                    .setUid(telegramUser.getId())
+                    .setFirstName(telegramUser.getFirstName())
+                    .setLastName(telegramUser.getLastName())
+                    .setUsername(telegramUser.getUsername());
+            this.save(profile);
         });
         log.debug("Registered profiles: {}", PROFILES);
     }
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     @Override
     public void claim(String id) {
         log.info("Claim profile: {}", id);
-        login(id)
-                .onSuccess((loginRes) -> {
-                    log.debug("Login successfully with profile: {}", loginRes);
-                    getReward(id)
-                            .onSuccess((rewardRes) -> {
-                                log.debug("Get reward successfully with profile: {}", rewardRes);
-                                claimReward(id)
-                                        .onSuccess((claimRes) -> {
-                                            log.debug("Claim reward successfully with profile: {}", claimRes);
-                                            startFarming(id)
-                                                    .onSuccess((farmingRes) -> log.debug("Start farming successfully with profile: {}", farmingRes))
-                                                    .onFailure(err -> log.error("Failed to start farming: ", err));
-                                        })
-                                        .onFailure(err -> log.error("Failed to claim reward: ", err));
-                            })
-                            .onFailure(err -> log.error("Failed to get reward: ", err));
+
+        //
+        var profile = Future.await(this.login(id));
+        log.debug("Login successfully with profile: {}", profile);
+
+        //
+        var reward = Future.await(this.getReward(id));
+        log.debug("Get reward successfully with profile: {}", reward);
+
+        //
+        this.claimReward(id)
+                .onSuccess((claimRes) -> {
+                    log.debug("Claim reward successfully with profile: {}", claimRes);
+                    this.startFarming(id)
+                            .onSuccess((farmingRes) -> log.debug("Start farming successfully with profile: {}", farmingRes))
+                            .onFailure(err -> log.error("Failed to start farming: ", err));
                 })
-                .onFailure(err -> log.error("Unknown error while claiming: ", err));
+                .onFailure(err -> log.error("Failed to claim reward: ", err));
     }
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     @Override
     public Future<Profile> login(String id) {
         log.info("Login profile: {}", id);
@@ -108,13 +104,13 @@ public class MqServiceImpl implements MqService {
             req.put(R_LAST_NAME, profile.getLastName());
             req.put(R_TG_LOGIN_PARAMS, profile.getQueryId());
 
-            final var headers = getHeaders();
+            final var headers = MqUtil.getHeaders();
 
             WebUtil.post(vertx, HOST + "/user/login", profile, headers, req)
                     .onSuccess(buffer -> {
                         log.debug("Login response: {}", buffer);
 
-                        final var data = getData(buffer);
+                        final var data = MqUtil.toData(buffer);
 
                         // By default, token lasts for 7 days. But we should refresh it every 3 days for safety
                         profile
@@ -122,7 +118,7 @@ public class MqServiceImpl implements MqService {
                                 .setAccessExpiredAt(System.currentTimeMillis() + Duration.ofDays(3).toMillis());
 
                         // Save profile
-                        saveProfile(id, profile);
+                        this.save(profile);
 
                         promise.complete(profile);
                     }).onFailure(err -> {
@@ -132,6 +128,37 @@ public class MqServiceImpl implements MqService {
         });
     }
 
+    @Override
+    public Future<Void> getProfile(Profile profile) {
+        log.info("Get profile: {}", profile.getId());
+        return Future.future(promise -> {
+            var payload = MqUtil.getAuthReq(profile);
+            var headers = MqUtil.getHeaders(profile, payload);
+            WebUtil.post(vertx, HOST + "/user/profile", profile, headers, payload)
+                    .onSuccess(buffer -> {
+                        log.debug("Get profile response: {}", buffer);
+                        promise.complete();
+                    })
+                    .onFailure(promise::fail);
+        });
+    }
+
+    @Override
+    public Future<Void> getBalance(Profile profile) {
+        log.info("Get balance with profile: {}", profile.getId());
+        return Future.future(promise -> {
+            var payload = MqUtil.getAuthReq(profile);
+            var headers = MqUtil.getHeaders(profile, payload);
+            WebUtil.post(vertx, HOST + "/point/balance", profile, headers, payload)
+                    .onSuccess(buffer -> {
+                        log.debug("Get balance response: {}", buffer);
+                        promise.complete();
+                    })
+                    .onFailure(promise::fail);
+        });
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     @Override
     public Future<Profile> getReward(String id) {
         log.info("Get reward for profile: {}", id);
@@ -145,18 +172,18 @@ public class MqServiceImpl implements MqService {
         }
 
         return Future.future(promise -> {
-            var req = getAuthReq(profile);
-            WebUtil.post(vertx, HOST + "/point/reward", profile, getHeaders(profile, req), req)
+            var req = MqUtil.getAuthReq(profile);
+            WebUtil.post(vertx, HOST + "/point/reward", profile, MqUtil.getHeaders(profile, req), req)
                     .onSuccess(buffer -> {
                         log.debug("Get reward response: {}", buffer);
 
-                        final var data = getData(buffer);
+                        final var data = MqUtil.toData(buffer);
 
-                        var nextClaimedAt = getNextClaimedAt(data);
+                        var nextClaimedAt = data.getLong(R_NEXT_CLAIM_TIMESTAMP, 0L);
                         profile.setNextClaimedAt(nextClaimedAt);
 
                         // Save profile
-                        saveProfile(id, profile);
+                        this.save(profile);
 
                         promise.complete(profile);
                     })
@@ -180,8 +207,8 @@ public class MqServiceImpl implements MqService {
         }
 
         return Future.future(promise -> {
-            final var req = getAuthReq(profile);
-            final var headers = getHeaders(profile, req);
+            final var req = MqUtil.getAuthReq(profile);
+            final var headers = MqUtil.getHeaders(profile, req);
             WebUtil.post(vertx, HOST + "/point/reward/claim", profile, headers, req)
                     .onSuccess(buffer -> {
                         log.debug("Claim reward response: {}", buffer);
@@ -207,8 +234,8 @@ public class MqServiceImpl implements MqService {
         }
 
         return Future.future(promise -> {
-            final var req = getAuthReq(profile);
-            final var headers = getHeaders(profile, req);
+            final var req = MqUtil.getAuthReq(profile);
+            final var headers = MqUtil.getHeaders(profile, req);
             WebUtil.post(vertx, HOST + "/point/reward/farming", profile, headers, req)
                     .onSuccess(buffer -> {
                         log.debug("Start farming response: {}", buffer);
@@ -222,6 +249,94 @@ public class MqServiceImpl implements MqService {
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    @Override
+    public void claimGames(String id) {
+        log.info("Claim games for profile: {}", id);
+
+        final var profile = Future.await(this.login(id));
+
+        //
+        final var gameCount = Future.await(this.getGameRule(profile));
+
+        //
+        for (var i = 0; i < gameCount; i++) {
+            var game = Future.await(this.playGame(profile));
+            if (StringUtils.isEmpty(game.getGameId())) {
+                log.info("No more game to play");
+                continue;
+            }
+
+            MqUtil.wait(30);
+
+            Future.await(this.claimGame(profile, game));
+        }
+
+    }
+
+    @Override
+    public Future<Integer> getGameRule(Profile profile) {
+        log.info("Get game rule with profile: {}", profile.getId());
+        return Future.future(promise -> {
+            var headers = MqUtil.getHeaders(profile);
+            WebUtil.get(vertx, HOST + "/game/rule", profile, headers)
+                    .onSuccess(buffer -> {
+                        log.info("Get game rule response: {}", buffer);
+                        var data = MqUtil.toData(buffer);
+                        var gameCount = data.getInteger(R_GAME_COUNT, 0);
+                        promise.complete(gameCount);
+                    })
+                    .onFailure(promise::fail);
+        });
+    }
+
+    @Override
+    public Future<Game> playGame(Profile profile) {
+        return Future.future(promise -> {
+            var headers = MqUtil.getHeaders(profile);
+            WebUtil.get(vertx, HOST + "/game/play", profile, headers)
+                    .onSuccess(buffer -> {
+                        log.info("Get games response: {}", buffer);
+                        var data = MqUtil.toData(buffer);
+
+                        var gameId = data.getString(R_GAME_ID);
+                        var gameCount = data.getInteger(R_GAME_COUNT, 0);
+                        var game = Game.builder()
+                                .gameId(gameId)
+                                .gameCount(gameCount)
+                                .build();
+
+                        promise.complete(game);
+                    })
+                    .onFailure(promise::fail);
+        });
+    }
+
+    @Override
+    public Future<Void> claimGame(Profile profile, Game game) {
+        log.info("Claim game for profile: {}", profile.getId());
+        return Future.future(promise -> {
+            // Random score from 80 to 100
+            var point = (int) (Math.random() * 20 + 80);
+
+            //
+            var payload = new JsonObject();
+            payload.put(R_GAME_ID, game.getGameId());
+            payload.put(R_POINT, point);
+
+            //
+            var headers = MqUtil.getHeaders(profile, payload);
+
+            //
+            WebUtil.post(vertx, HOST + "/game/claim", profile, headers, payload)
+                    .onSuccess(buffer -> {
+                        log.info("Claim game response: {}", buffer);
+                        promise.complete();
+                    })
+                    .onFailure(promise::fail);
+        });
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private Profile getProfile(String id) {
         if (!PROFILES.containsKey(id)) {
             throw new NotFoundException(id);
@@ -231,58 +346,7 @@ public class MqServiceImpl implements MqService {
         return profile;
     }
 
-    private void saveProfile(String id, Profile profile) {
-        PROFILES.put(id, profile);
-        log.debug("Saved profile: {}", profile);
-    }
-
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    private MultiMap getHeaders() {
-        final var headers = MultiMap.caseInsensitiveMultiMap();
-        headers.add("host", "tgapp-api.matchain.io");
-        headers.add("connection", "keep-alive");
-        headers.add("accept", "application/json, text/plain, */*");
-        headers.add("user-agent", "Mozilla/5.0 (Linux; Android 10; Redmi 4A / 5A Build/QQ3A.200805.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/86.0.4240.185 Mobile Safari/537.36");
-        headers.add("content-type", "application/json");
-        headers.add("origin", "https://tgapp.matchain.io");
-        headers.add("x-requested-with", "tw.nekomimi.nekogram");
-        headers.add("sec-fetch-site", "same-site");
-        headers.add("sec-fetch-mode", "cors");
-        headers.add("sec-fetch-dest", "empty");
-        headers.add("referer", "https://tgapp.matchain.io/");
-        headers.add("accept-language", "en,en-US;q=0.9");
-        return headers;
-    }
-
-    private MultiMap getHeaders(JsonObject req) {
-        var headers = getHeaders();
-        headers.add("Content-Length", String.valueOf(req.toBuffer().length()));
-        return headers;
-    }
-
-    private MultiMap getHeaders(Profile profile, JsonObject req) {
-        var headers = getHeaders(req);
-        headers.add("authorization", profile.getAccessToken());
-        return headers;
-    }
-
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    private Long getNextClaimedAt(JsonObject data) {
-        return data.getLong(R_NEXT_CLAIM_TIMESTAMP, 0L);
-    }
-
-    private JsonObject getData(JsonObject res) {
-        return res.getJsonObject(R_DATA, new JsonObject());
-    }
-
-    private JsonObject getData(Buffer res) {
-        return getData(new JsonObject(res));
-    }
-
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    private JsonObject getAuthReq(Profile profile) {
-        var req = new JsonObject();
-        req.put(R_UID, profile.getUid());
-        return req;
+    private void save(Profile profile) {
+        PROFILES.put(profile.getId(), profile);
     }
 }

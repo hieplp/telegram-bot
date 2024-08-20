@@ -36,4 +36,11 @@ public class MqHandlerImpl extends BaseHandler implements MqHandler {
         service.claim(msg.body());
         success(msg);
     }
+
+    @Override
+    public void handleClaimGames(Message<String> msg) {
+        log.info("Handle profile play games with id: {}", msg.body());
+        service.claimGames(msg.body());
+        success(msg);
+    }
 }
