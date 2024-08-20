@@ -9,4 +9,6 @@ public interface MqHandler {
     void handleRegister(Message<List<Profile>> msg);
 
     void handleClaim(Message<String> msg);
+
+    void handleClaimGames(Message<String> msg);
 }
