@@ -99,6 +99,43 @@ public class WebUtil {
         });
     }
 
+    public static Future<Buffer> patch(Vertx vertx,
+                                       String url,
+                                       BaseProfile profile,
+                                       MultiMap headers,
+                                       JsonObject body) {
+        return patch(vertx, url, profile, headers, Buffer.buffer(body.toString()));
+    }
+
+    public static Future<Buffer> patch(Vertx vertx,
+                                       String url,
+                                       BaseProfile profile,
+                                       MultiMap headers,
+                                       Buffer body) {
+        log.debug("Send PATCH request with url : {}, profile: {}, headers: {} and body: {}", url, profile, headers, body);
+        return Future.future(promise -> {
+            getWebClient(vertx, profile)
+                    .patchAbs(url)
+                    .putHeaders(headers)
+                    .sendBuffer(body)
+                    .onSuccess(res -> {
+                        log.debug("PATCH - {} returned: {} with response: {}", url, res.statusCode(), res.body());
+                        if (isStatusCodeValid(res.statusCode())) {
+                            promise.complete(res.body());
+                        } else {
+                            promise.fail(BaseResponse.builder()
+                                    .body(res.body())
+                                    .statusCode(res.statusCode())
+                                    .build()
+                                    .toString()
+                            );
+                        }
+                    })
+                    .onFailure(promise::fail);
+        });
+    }
+
+
     private static boolean isStatusCodeValid(int statusCode) {
         return statusCode >= 200 && statusCode < 300;
     }
