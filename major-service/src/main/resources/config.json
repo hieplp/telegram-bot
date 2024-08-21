@@ -1,0 +1,24 @@
+{
+  "runInstantly": true,
+  "durationInMinutes": 1,
+  "checkinDurationInMinutes": 480,
+  "tasksDurationInMinutes": 480,
+  "holdCoinDurationInMinutes": 120,
+  "spinRouletteDurationInMinutes": 120,
+  "profiles": [
+    {
+      "id": "84565608628",
+      "queryId": "query_id=AAEKG0IhAwAAAAobQiGlxIvX&user=%7B%22id%22%3A7000431370%2C%22first_name%22%3A%22Hiep%20%F0%9F%A6%B4%22%2C%22last_name%22%3A%22Bb%22%2C%22username%22%3A%22Fybbfyoj%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1724246737&hash=1361dc8c3ecf704e30b9c7727da84b8336d7620fa91dfa0c0a509d6f86c402ac",
+      "proxyId": null
+    }
+  ],
+  "proxies": [
+    {
+      "proxyId": "157.20.225.24:24572",
+      "host": "157.20.225.24",
+      "port": 24572,
+      "username": "wfoz0487",
+      "password": "NIHvsw0214"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+package dev.hieplp.telegram.bot.major.verticle;
+
+
+import dev.hieplp.telegram.bot.common.verticle.WorkerVerticle;
+import dev.hieplp.telegram.bot.major.config.Config;
+import dev.hieplp.telegram.bot.major.config.Event;
+import dev.hieplp.telegram.bot.major.config.Profile;
+import dev.hieplp.telegram.bot.major.handler.impl.MajorHandlerImpl;
+import io.vertx.core.Future;
+import io.vertx.core.Promise;
+import io.vertx.core.eventbus.EventBus;
+import lombok.extern.slf4j.Slf4j;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+@Slf4j
+public class MajorVerticle extends WorkerVerticle<Config> {
+
+    public static Map<String, Profile> PROFILES = new ConcurrentHashMap<>();
+
+    @Override
+    public void start(Promise<Void> startPromise) {
+        log.info("Start Kolo verticle");
+        final var config = config().mapTo(Config.class);
+        final var eb = vertx.eventBus();
+        consumer(eb)
+                .onSuccess((consumerRes) -> {
+                    log.debug("Consumer worker successfully");
+                    producer(eb, config)
+                            .onSuccess((producerRes) -> {
+                                log.debug("Producer worker: {} successfully", this.getClass().getName());
+                                startPromise.complete();
+                            })
+                            .onFailure(startPromise::fail);
+                })
+                .onFailure(startPromise::fail);
+    }
+
+    @Override
+    protected Future<Void> consumer(EventBus eb) {
+        log.info("Registering consumers");
+
+        final var handler = new MajorHandlerImpl(vertx);
+
+        eb.consumer(Event.REGISTER, handler::handleRegister);
+        log.debug("Registered consumer for event: {} successfully", Event.REGISTER);
+
+        eb.consumer(Event.CLAIM_CHECKIN, handler::handleClaimCheckin);
+        log.debug("Registered consumer for event: {} successfully", Event.CLAIM_CHECKIN);
+
+        eb.consumer(Event.CLAIM_TASKS, handler::handleClaimTasks);
+        log.debug("Registered consumer for event: {} successfully", Event.CLAIM_TASKS);
+
+        eb.consumer(Event.HOLD_COIN, handler::handleHoldCoin);
+        log.debug("Registered consumer for event: {} successfully", Event.HOLD_COIN);
+
+        eb.consumer(Event.SPIN_ROULETTE, handler::handleSpinRoulette);
+        log.debug("Registered consumer for event: {} successfully", Event.SPIN_ROULETTE);
+
+        return Future.succeededFuture();
+    }
+
+    @Override
+    protected Future<Void> producer(EventBus eb, Config config) {
+        return Future.future(promise -> {
+            log.info("Registering producers");
+            eb.request(Event.REGISTER, config.getProfiles())
+                    .onSuccess(message -> {
+                        log.debug("Register profiles successfully");
+
+                        // Claim all profiles instantly
+                        if (config.getRunInstantly()) {
+                            claimCheckin(eb, 0);
+                        }
+
+                        // Schedule a timer to claim all checkins
+                        var claimCheckinId = vertx.setPeriodic(getDelay(config.getCheckinDurationInMinutes()), (id) -> claimCheckin(eb, id));
+                        log.debug("Registered timer with id: {}", claimCheckinId);
+
+                        // Schedule a timer to claim all tasks
+                        var claimTasksId = vertx.setPeriodic(getDelay(config.getTasksDurationInMinutes()), (id) -> claimTasks(eb, id));
+                        log.debug("Registered timer with id: {}", claimTasksId);
+
+                        // Schedule a timer to hold coin
+                        var holdCoinId = vertx.setPeriodic(getDelay(config.getHoldCoinDurationInMinutes()), (id) -> holdCoin(eb, id));
+                        log.debug("Registered timer with id: {}", holdCoinId);
+
+                        // Schedule a timer to spin roulette
+                        var spinRouletteId = vertx.setPeriodic(getDelay(config.getSpinRouletteDurationInMinutes()), (id) -> spinRoulette(eb, id));
+                        log.debug("Registered timer with id: {}", spinRouletteId);
+
+                        promise.complete();
+                    })
+                    .onFailure(throwable -> {
+                        log.error("Register profiles failed", throwable);
+                        promise.fail(throwable);
+                    });
+        });
+    }
+
+    private void claimCheckin(EventBus eb, long id) {
+        log.info("Claim checkin all profiles with id: {}", id);
+        PROFILES.values().forEach(profile -> {
+            log.debug("Send claim checkin event for profile: {}", profile.getId());
+            eb.send(Event.CLAIM_CHECKIN, profile.getId());
+        });
+    }
+
+    private void claimTasks(EventBus eb, long id) {
+        log.info("Claim tasks all profiles with id: {}", id);
+        PROFILES.values().forEach(profile -> {
+            log.debug("Send claim tasks event for profile: {}", profile.getId());
+            eb.send(Event.CLAIM_TASKS, profile.getId());
+        });
+    }
+
+    private void holdCoin(EventBus eb, long id) {
+        log.info("Hold coin all profiles with id: {}", id);
+        PROFILES.values().forEach(profile -> {
+            log.debug("Send hold coin event for profile: {}", profile.getId());
+            eb.send(Event.HOLD_COIN, profile.getId());
+        });
+    }
+
+    private void spinRoulette(EventBus eb, long id) {
+        log.info("Spin roulette all profiles with id: {}", id);
+        PROFILES.values().forEach(profile -> {
+            log.debug("Send spin roulette event for profile: {}", profile.getId());
+            eb.send(Event.SPIN_ROULETTE, profile.getId());
+        });
+    }
+}
