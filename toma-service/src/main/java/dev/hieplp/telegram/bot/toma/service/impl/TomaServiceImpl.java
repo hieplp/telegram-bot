@@ -1,16 +1,15 @@
 package dev.hieplp.telegram.bot.toma.service.impl;
 
 import dev.hieplp.telegram.bot.common.exception.NotFoundException;
-import dev.hieplp.telegram.bot.common.util.RandomUserAgent;
 import dev.hieplp.telegram.bot.common.util.RandomUtil;
+import dev.hieplp.telegram.bot.common.util.ThreadUtil;
 import dev.hieplp.telegram.bot.common.util.TimeUtil;
 import dev.hieplp.telegram.bot.common.util.WebUtil;
 import dev.hieplp.telegram.bot.toma.config.Profile;
 import dev.hieplp.telegram.bot.toma.service.TomaService;
+import dev.hieplp.telegram.bot.toma.util.TomaUtil;
 import io.vertx.core.Future;
-import io.vertx.core.MultiMap;
 import io.vertx.core.Vertx;
-import io.vertx.core.buffer.Buffer;
 import io.vertx.core.json.JsonObject;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.ObjectUtils;
@@ -27,7 +26,6 @@ public class TomaServiceImpl implements TomaService {
     private static final String HOST = "https://api-web.tomarket.ai/tomarket-game/v1";
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    private static final String R_DATA = "data";
     private static final String R_INIT_DATA = "init_data";
     private static final String R_INVITE_CODE = "invite_code";
     private static final String R_ACCESS_TOKEN = "access_token";
@@ -41,7 +39,6 @@ public class TomaServiceImpl implements TomaService {
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private static final String DEFAULT_INVITE_CODE = "00001GvF";
-    private static final Long DEFAULT_ACCESS_TOKEN_LIFETIME = Duration.ofDays(15).toMillis();
     private static final String DEFAULT_GAME_ID = "fa873d13-d831-4d6f-8aee-9cff7a1d0db1";
     private static final String DEFAULT_FARMING_GAME_ID = "53b22103-c7ff-413d-bc63-20f6fb806a07";
     private static final String DEFAULT_PLAY_GAME_ID = "59bcd12e-04e2-404c-a172-311a0084587d";
@@ -91,20 +88,22 @@ public class TomaServiceImpl implements TomaService {
             req.put(R_INIT_DATA, profile.getQueryId());
             req.put(R_INVITE_CODE, DEFAULT_INVITE_CODE);
 
-            final var headers = getHeaders(req);
+            final var headers = TomaUtil.getHeaders(req);
 
             WebUtil.post(vertx, HOST + "/user/login", profile, headers, req)
                     .onSuccess(buffer -> {
                         log.info("Login response: {}", buffer);
 
-                        final var data = getData(buffer);
+                        final var data = TomaUtil.toData(buffer);
                         profile
                                 // By default, the access token lasts for 1 month
-                                // But we need to refresh it every 15 days to avoid being logged out
                                 .setAccessToken(data.getString(R_ACCESS_TOKEN))
-                                .setAccessExpiredAt(System.currentTimeMillis() + DEFAULT_ACCESS_TOKEN_LIFETIME);
+                                .setAccessExpiredAt(System.currentTimeMillis() + Duration.ofDays(30).toMillis());
 
-                        saveProfile(id, profile);
+                        //
+                        this.save(profile);
+
+                        //
                         promise.complete(profile);
                     })
                     .onFailure(throwable -> {
@@ -115,249 +114,253 @@ public class TomaServiceImpl implements TomaService {
     }
 
     @Override
-    public Future<Profile> getBalance(String id) {
-        log.info("Get balance profile: {}", id);
-        final var profile = getProfile(id);
+    public Future<Profile> getBalance(Profile profile) {
+        log.info("Get balance profile: {}", profile.getId());
         return Future.future(promise -> {
-            var headers = getHeaders(profile);
+            var headers = TomaUtil.getHeaders(profile);
             WebUtil.get(vertx, HOST + "/user/balance", profile, headers)
                     .onSuccess(buffer -> {
                         log.info("Get balance response: {}", buffer);
-                        final var data = getData(buffer);
+                        final var data = TomaUtil.toData(buffer);
+
+                        //
                         profile
                                 .setPlayPasses(getPlayPasses(data))
                                 .setNextCheckinAt(getNextCheckin(data))
                                 .setNextClaimedAt(getNextClaimedAt(data));
-                        saveProfile(id, profile);
+
+                        //
+                        this.save(profile);
+
+                        //
                         promise.complete(profile);
                     })
-                    .onFailure(throwable -> {
-                        log.error("Get balance failed", throwable);
-                        promise.fail(throwable);
-                    });
-        });
-    }
-
-    @Override
-    public Future<Profile> getAuthBalance(String id) {
-        log.info("Get auth balance profile: {}", id);
-        return Future.future(promise -> {
-            login(id)
-                    .onSuccess(loginRes -> {
-                        log.debug("Login successfully: {}", loginRes);
-                        getBalance(id)
-                                .onSuccess(promise::complete)
-                                .onFailure(promise::fail);
-                    })
-                    .onFailure(throwable -> {
-                        log.error("Login failed", throwable);
-                        promise.fail(throwable);
-                    });
+                    .onFailure(promise::fail);
         });
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     @Override
-    public void claim(String id) {
+    public void claimFarming(String id) {
         log.info("Claim profile: {}", id);
-        getAuthBalance(id)
-                .onSuccess(balanceRes -> {
-                    log.debug("Get balance successfully: {}", balanceRes);
 
-                    if (balanceRes.canCheckin()) {
-                        checkin(id)
-                                .onSuccess(checkinRes -> log.debug("Checkin successfully: {}", checkinRes))
-                                .onFailure(throwable -> log.error("Checkin failed", throwable));
-                    }
+        //
+        var profile = Future.await(this.login(id));
 
-                    if (balanceRes.getNextClaimedAt() == -1) {
-                        startFarming(id)
-                                .onSuccess(startFarmingRes -> log.debug("Start farming successfully: {}", startFarmingRes))
-                                .onFailure(throwable -> log.error("Start farming failed", throwable));
-                    } else if (balanceRes.canClaim()) {
-                        endFarming(id)
-                                .onSuccess(endFarmingRes -> {
-                                    log.debug("End farming successfully: {}", endFarmingRes);
-                                    startFarming(id)
-                                            .onSuccess(startFarmingRes -> log.debug("Start farming successfully: {} after end farming", startFarmingRes))
-                                            .onFailure(throwable -> log.error("Start farming failed", throwable));
-                                })
-                                .onFailure(throwable -> log.error("End farming failed", throwable));
-                    }
-                })
-                .onFailure(throwable -> log.error("Get balance failed", throwable));
+        //
+        if (profile.cannotClaim()) {
+            log.info("Cannot claim for profile: {}. Current timestamp: {}, next claimed timestamp: {}", id, System.currentTimeMillis(), profile.getNextClaimedAt());
+            return;
+        }
+
+        //
+        profile = Future.await(this.getBalance(profile));
+
+        //
+        if (profile.getNextClaimedAt() != -1) {
+            Future.await(this.endFarming(profile)
+                    .onSuccess(res -> log.debug("End farming successfully: {}", res))
+                    .onFailure(throwable -> log.error("End farming failed", throwable)));
+        }
+
+        //
+        this.startFarming(profile)
+                .onSuccess(res -> log.debug("Start farming successfully: {}", res))
+                .onFailure(throwable -> log.error("Start farming failed", throwable));
     }
 
     @Override
-    public Future<Profile> startFarming(String id) {
-        log.info("Start farming profile: {}", id);
-        final var profile = getProfile(id);
+    public Future<Void> startFarming(Profile profile) {
+        log.info("Start farming profile: {}", profile.getId());
         return Future.future(promise -> {
-
-            final var req = new JsonObject();
+            //
+            var req = new JsonObject();
             req.put(R_GAME_ID, DEFAULT_FARMING_GAME_ID);
 
-            final var headers = getHeaders(profile, req);
+            //
+            var headers = TomaUtil.getHeaders(profile, req);
 
+            //
             WebUtil.post(vertx, HOST + "/farm/start", profile, headers, req)
                     .onSuccess(buffer -> {
                         log.info("Start farming response: {}", buffer);
-                        var data = getData(buffer);
+                        var data = TomaUtil.toData(buffer);
+
+                        //
                         var nextClaimed = TimeUtil.toMillis(data.getLong(R_END_AT, 0L));
                         profile.setNextClaimedAt(nextClaimed);
-                        promise.complete(profile);
+
+                        //
+                        this.save(profile);
+
+                        promise.complete();
                     })
-                    .onFailure(throwable -> {
-                        log.error("Start farming failed", throwable);
-                        promise.fail(throwable);
-                    });
+                    .onFailure(promise::fail);
         });
     }
 
     @Override
-    public Future<Profile> endFarming(String id) {
-        log.info("End farming profile: {}", id);
-        final var profile = getProfile(id);
+    public Future<Void> endFarming(Profile profile) {
+        log.info("End farming profile: {}", profile.getId());
         return Future.future(promise -> {
-
-            final var req = new JsonObject();
+            //
+            var req = new JsonObject();
             req.put(R_GAME_ID, DEFAULT_FARMING_GAME_ID);
 
-            final var headers = getHeaders(profile, req);
+            //
+            var headers = TomaUtil.getHeaders(profile, req);
 
+            //
             WebUtil.post(vertx, HOST + "/farm/claim", profile, headers, req)
                     .onSuccess(buffer -> {
                         log.info("End farming response: {}", buffer);
-                        var data = getData(buffer);
+                        var data = TomaUtil.toData(buffer);
+
+                        //
                         var nextClaimed = TimeUtil.toMillis(data.getLong(R_END_AT, 0L));
                         profile.setNextClaimedAt(nextClaimed);
-                        promise.complete(profile);
+
+                        //
+                        this.save(profile);
+
+                        promise.complete();
                     })
-                    .onFailure(throwable -> {
-                        log.error("End farming failed", throwable);
-                        promise.fail(throwable);
-                    });
+                    .onFailure(promise::fail);
         });
     }
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     @Override
-    public Future<Profile> checkin(String id) {
-        log.info("Checkin profile: {}", id);
+    public void claimCheckin(String id) {
+        log.info("Claim checkin profile: {}", id);
 
-        final var profile = getProfile(id);
+        //
+        var profile = Future.await(this.login(id));
 
+        //
         if (profile.cannotCheckin()) {
-            log.info("Cannot checkin for profile: {}. Because the next checkin time is not reached yet", id);
-            log.debug("Current timestamp: {}, next checkin timestamp: {}", System.currentTimeMillis(), profile.getNextCheckinAt());
-            return Future.succeededFuture(profile);
+            log.warn("Cannot checkin for profile: {}. Current timestamp: {}, next checkin timestamp: {}", id, System.currentTimeMillis(), profile.getNextCheckinAt());
+            return;
         }
 
-        return Future.future(promise -> {
+        //
+        profile = Future.await(this.getBalance(profile));
 
-            final var req = new JsonObject();
+        //
+        this.claimCheckin(profile)
+                .onSuccess(res -> log.debug("Claim checkin successfully: {}", res))
+                .onFailure(throwable -> log.error("Claim checkin failed", throwable));
+    }
+
+    @Override
+    public Future<Void> claimCheckin(Profile profile) {
+        log.info("Checkin profile: {}", profile.getId());
+        return Future.future(promise -> {
+            //
+            var req = new JsonObject();
             req.put(R_GAME_ID, DEFAULT_GAME_ID);
 
-            final var headers = getHeaders(profile, req);
+            //
+            var headers = TomaUtil.getHeaders(profile, req);
 
+            //
             WebUtil.post(vertx, HOST + "/daily/claim", profile, headers, req)
                     .onSuccess(buffer -> {
-                        log.info("Checkin response: {}", buffer);
-                        var data = getData(buffer);
+                        log.info("Claim checkin response: {}", buffer);
+                        var data = TomaUtil.toData(buffer);
+
+                        //
                         var nextCheckin = TimeUtil.toMillis(data.getLong(R_NEXT_CHECK_TS, 0L));
                         profile.setNextCheckinAt(nextCheckin);
-                        promise.complete(profile);
+
+                        //
+                        this.save(profile);
+
+                        //
+                        promise.complete();
                     })
-                    .onFailure(throwable -> {
-                        log.error("Checkin failed", throwable);
-                        promise.fail(throwable);
-                    });
+                    .onFailure(promise::fail);
         });
     }
 
     @Override
     public void playGame(String id) {
         log.info("Play game profile: {}", id);
-        getAuthBalance(id)
-                .onSuccess((authRes) -> {
-                    log.debug("Game balance successfully: {}", authRes);
 
-                    if (authRes.cannotPlay()) {
-                        log.info("Cannot play game for profile: {}. Because the play passes are not enough", id);
-                        return;
-                    }
+        //
+        var profile = Future.await(this.login(id));
 
-                    for (int i = 0; i < authRes.getPlayPasses(); i++) {
-                        int finalI = i;
-                        Future.await(
-                                startGame(id)
-                                        .onSuccess((startGameRes) -> {
-                                            log.debug("Start game successfully: {} - {}", id, finalI);
-                                            // Wait for 30 seconds to end the game
-                                            waitSeconds(30);
-                                            // End the game
-                                            endGame(id)
-                                                    .onSuccess((endGameRes) -> log.debug("End game successfully: {}", endGameRes))
-                                                    .onFailure((throwable -> log.error("End game failed", throwable)));
-                                        })
-                                        .onFailure((throwable -> log.error("Start game failed", throwable)))
-                        );
-                        // Wait for 5 seconds to play the next game
-                        waitSeconds(5);
-                    }
+        //
+        profile = Future.await(this.getBalance(profile));
 
-                    // Update the profile after playing all games
-                    authRes.setPlayPasses(0);
-                    saveProfile(id, authRes);
+        //
+        if (profile.cannotPlay()) {
+            log.info("Cannot play game for profile: {}. Because the play passes are not enough", id);
+            return;
+        }
 
-                    log.info("Play game successfully: {}", id);
-                })
-                .onFailure((throwable -> log.error("Play game failed", throwable)));
+        //
+        for (var i = 0; i < profile.getPlayPasses(); i++) {
+            // Start the game
+            Future.await(this.startGame(profile));
+
+            // Wait for 30 seconds to end the game
+            ThreadUtil.sleep(Duration.ofSeconds(30).toMillis());
+
+            // End the game
+            Future.await(this.endGame(profile));
+
+            // Wait for 5 seconds to play the next game
+            ThreadUtil.sleep(Duration.ofSeconds(5).toMillis());
+        }
+
+        // Update the profile after playing all games
+        profile.setPlayPasses(0);
+        this.save(profile);
+        log.info("All games have been played for profile: {}", id);
     }
 
     @Override
-    public Future<Void> startGame(String id) {
-        log.info("Start game profile: {}", id);
-        final var profile = getProfile(id);
+    public Future<Void> startGame(Profile profile) {
+        log.info("Start game profile: {}", profile.getId());
         return Future.future(promise -> {
-
-            final var req = new JsonObject();
+            //
+            var req = new JsonObject();
             req.put(R_GAME_ID, DEFAULT_PLAY_GAME_ID);
 
-            final var headers = getHeaders(profile, req);
+            //
+            var headers = TomaUtil.getHeaders(profile, req);
 
+            //
             WebUtil.post(vertx, HOST + "/game/play", profile, headers, req)
                     .onSuccess(buffer -> {
                         log.info("Start game response: {}", buffer);
                         promise.complete();
                     })
-                    .onFailure(throwable -> {
-                        log.error("Start game failed", throwable);
-                        promise.fail(throwable);
-                    });
+                    .onFailure(promise::fail);
         });
     }
 
     @Override
-    public Future<Void> endGame(String id) {
-        log.info("End game profile: {}", id);
-        final var profile = getProfile(id);
+    public Future<Void> endGame(Profile profile) {
+        log.info("End game profile: {}", profile.getId());
         return Future.future(promise -> {
-
-            final var req = new JsonObject();
+            //
+            var req = new JsonObject();
             req.put(R_GAME_ID, DEFAULT_PLAY_GAME_ID);
             req.put(R_POINTS, RandomUtil.randomInt(MIN_GAME_POINTS, MAX_GAME_POINTS));
 
-            final var headers = getHeaders(profile, req);
+            //
+            var headers = TomaUtil.getHeaders(profile, req);
 
+            //
             WebUtil.post(vertx, HOST + "/game/claim", profile, headers, req)
                     .onSuccess(buffer -> {
                         log.info("End game response: {}", buffer);
                         promise.complete();
                     })
-                    .onFailure(throwable -> {
-                        log.error("End game failed", throwable);
-                        promise.fail(throwable);
-                    });
+                    .onFailure(promise::fail);
         });
     }
 
@@ -371,56 +374,9 @@ public class TomaServiceImpl implements TomaService {
         return profile;
     }
 
-    private void saveProfile(String id, Profile profile) {
-        PROFILES.put(id, profile);
+    private void save(Profile profile) {
+        PROFILES.put(profile.getId(), profile);
         log.debug("Saved profile: {}", profile);
-    }
-
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    private MultiMap getHeaders() {
-        return MultiMap.caseInsensitiveMultiMap()
-                .add("Accept", "application/json, text/plain, */*")
-                .add("Accept-Language", "en-US,en;q=0.9")
-                .add("Cache-Control", "no-cache")
-                .add("Origin", "https://mini-app.tomarket.ai")
-                .add("Pragma", "no-cache")
-                .add("Priority", "u=1, i")
-                .add("Referer", "https://mini-app.tomarket.ai/")
-                .add("Sec-Ch-Ua", "\"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"126\", \"Google Chrome\";v=\"126\"")
-                .add("Sec-Ch-Ua-Mobile", "?0")
-                .add("Sec-Ch-Ua-Platform", "\"Windows\"")
-                .add("Sec-Fetch-Dest", "empty")
-                .add("Sec-Fetch-Mode", "cors")
-                .add("Sec-Fetch-Site", "same-site")
-                .add("Content-Type", "application/json;charset=UTF-8")
-                .add("User-Agent", RandomUserAgent.getRandomUserAgent());
-    }
-
-    private MultiMap getHeaders(JsonObject payload) {
-        var headers = getHeaders();
-        headers.add("content-length", String.valueOf(payload.encode().length()));
-        return headers;
-    }
-
-    private MultiMap getHeaders(Profile profile) {
-        final var headers = getHeaders();
-        headers.add("Authorization", profile.getAccessToken());
-        return headers;
-    }
-
-    private MultiMap getHeaders(Profile profile, JsonObject payload) {
-        final var headers = getHeaders(payload);
-        headers.add("Authorization", profile.getAccessToken());
-        return headers;
-    }
-
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    private JsonObject getBody(Buffer buffer) {
-        return new JsonObject(buffer);
-    }
-
-    private JsonObject getData(Buffer buffer) {
-        return getBody(buffer).getJsonObject(R_DATA);
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -445,13 +401,4 @@ public class TomaServiceImpl implements TomaService {
     private Integer getPlayPasses(JsonObject data) {
         return data.getInteger(R_PLAY_PASSES, 0);
     }
-
-    private void waitSeconds(int seconds) {
-        try {
-            Thread.sleep(Duration.ofSeconds(seconds).toMillis());
-        } catch (InterruptedException e) {
-            log.error("Wait failed", e);
-        }
-    }
-
 }

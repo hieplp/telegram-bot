@@ -12,9 +12,9 @@ import lombok.experimental.Accessors;
 @ToString(callSuper = true)
 public class Profile extends BaseProfile {
 
-    private Long nextCheckinAt;
+    private Long nextCheckinAt = 0L;
 
-    private Long nextClaimedAt;
+    private Long nextClaimedAt = 0L;
 
     private Integer playPasses = 0;
 

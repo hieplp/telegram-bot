@@ -8,7 +8,9 @@ import java.util.List;
 public interface TomaHandler {
     void handleRegister(Message<List<Profile>> msg);
 
-    void handleClaim(Message<String> msg);
+    void handleClaimFarming(Message<String> msg);
+
+    void handleClaimCheckin(Message<String> msg);
 
     void handlePlay(Message<String> msg);
 }

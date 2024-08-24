@@ -29,9 +29,16 @@ public class TomaHandlerImpl extends BaseHandler implements TomaHandler {
     }
 
     @Override
-    public void handleClaim(Message<String> msg) {
-        log.info("Handle profile claim: {}", msg.body());
-        service.claim(msg.body());
+    public void handleClaimFarming(Message<String> msg) {
+        log.info("Handle profile claim farming: {}", msg.body());
+        service.claimFarming(msg.body());
+        success(msg);
+    }
+
+    @Override
+    public void handleClaimCheckin(Message<String> msg) {
+        log.info("Handle profile claim checkin: {}", msg.body());
+        service.claimCheckin(msg.body());
         success(msg);
     }
 

@@ -10,6 +10,7 @@ public class Config {
     private Boolean runInstantly;
     private Integer durationInMinutes;
     private Integer playDurationInMinutes;
+    private Integer checkinDurationInMinutes;
     private List<Profile> profiles;
     private List<BaseProxy> proxies;
 }

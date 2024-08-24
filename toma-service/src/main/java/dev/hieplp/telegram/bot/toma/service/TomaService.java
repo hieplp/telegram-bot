@@ -11,24 +11,26 @@ public interface TomaService {
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     Future<Profile> login(String id);
 
-    Future<Profile> getBalance(String id);
-
-    Future<Profile> getAuthBalance(String id);
+    Future<Profile> getBalance(Profile profile);
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    void claim(String id);
 
-    Future<Profile> startFarming(String id);
+    void claimFarming(String id);
 
-    Future<Profile> endFarming(String id);
+    Future<Void> startFarming(Profile profile);
+
+    Future<Void> endFarming(Profile profile);
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    Future<Profile> checkin(String id);
+
+    void claimCheckin(String id);
+
+    Future<Void> claimCheckin(Profile profile);
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     void playGame(String id);
 
-    Future<Void> startGame(String id);
+    Future<Void> startGame(Profile profile);
 
-    Future<Void> endGame(String id);
+    Future<Void> endGame(Profile profile);
 }

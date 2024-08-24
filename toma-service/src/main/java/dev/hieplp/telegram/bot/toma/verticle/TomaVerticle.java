@@ -10,7 +10,6 @@ import io.vertx.core.Promise;
 import io.vertx.core.eventbus.EventBus;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -43,16 +42,16 @@ public class TomaVerticle extends WorkerVerticle<Config> {
 
         final var handler = new TomaHandlerImpl(vertx);
 
-        eb.<List<Profile>>consumer(Event.REGISTER)
-                .handler(handler::handleRegister);
+        eb.consumer(Event.REGISTER, handler::handleRegister);
         log.debug("Registered consumer for event: {} successfully", Event.REGISTER);
 
-        eb.<String>consumer(Event.CLAIM)
-                .handler(handler::handleClaim);
-        log.debug("Registered consumer for event: {} successfully", Event.CLAIM);
+        eb.consumer(Event.CLAIM_FARMING, handler::handleClaimFarming);
+        log.debug("Registered consumer for event: {} successfully", Event.CLAIM_FARMING);
 
-        eb.<String>consumer(Event.PLAY)
-                .handler(handler::handlePlay);
+        eb.consumer(Event.CLAIM_CHECKIN, handler::handleClaimCheckin);
+        log.debug("Registered consumer for event: {} successfully", Event.CLAIM_CHECKIN);
+
+        eb.consumer(Event.PLAY, handler::handlePlay);
         log.debug("Registered consumer for event: {} successfully", Event.PLAY);
 
         return Future.succeededFuture();
@@ -68,16 +67,19 @@ public class TomaVerticle extends WorkerVerticle<Config> {
 
                         // Claim all profiles instantly
                         if (config.getRunInstantly()) {
-                            claimAll(eb, 0);
-                            //playAll(eb, 0);
+                            claimAllFarming(eb, 0);
                         }
 
                         // Schedule a timer to claim all profiles
-                        var claimId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimAll(eb, id));
+                        var claimId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimAllFarming(eb, id));
                         log.debug("Registered timer with claim id: {}", claimId);
 
+                        // Schedule a timer to claim all checkin
+                        var checkinId = vertx.setPeriodic(getDelay(config.getCheckinDurationInMinutes()), (id) -> claimAllCheckin(eb, id));
+                        log.debug("Registered timer with checkin id: {}", checkinId);
+
                         // Schedule a timer to play games
-                        var playId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> playAll(eb, id));
+                        var playId = vertx.setPeriodic(getDelay(config.getPlayDurationInMinutes()), (id) -> playAll(eb, id));
                         log.debug("Registered timer with play id: {}", playId);
 
                         promise.complete();
@@ -89,11 +91,19 @@ public class TomaVerticle extends WorkerVerticle<Config> {
         });
     }
 
-    private void claimAll(EventBus eb, long id) {
-        log.info("Claim all profiles with id: {}", id);
+    private void claimAllFarming(EventBus eb, long id) {
+        log.info("Claim all farming for profiles with id: {}", id);
         PROFILES.values().forEach(profile -> {
-            log.debug("Send claim event for profile: {}", profile.getId());
-            eb.send(Event.CLAIM, profile.getId());
+            log.debug("Send farming claim event for profile: {}", profile.getId());
+            eb.send(Event.CLAIM_FARMING, profile.getId());
+        });
+    }
+
+    private void claimAllCheckin(EventBus eb, long id) {
+        log.info("Claim all checkin for profiles with id: {}", id);
+        PROFILES.values().forEach(profile -> {
+            log.debug("Send checkin claim event for profile: {}", profile.getId());
+            eb.send(Event.CLAIM_CHECKIN, profile.getId());
         });
     }
 
