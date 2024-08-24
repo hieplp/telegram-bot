@@ -11,7 +11,6 @@ import io.vertx.core.Promise;
 import io.vertx.core.eventbus.EventBus;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -44,22 +43,20 @@ public class BlumVerticle extends WorkerVerticle<Config> {
 
         final var handler = new BlumHandlerImpl(vertx);
 
-        eb.<List<Profile>>consumer(Event.REGISTER)
-                .handler(handler::handleRegister);
+        eb.consumer(Event.REGISTER, handler::handleRegister);
         log.debug("Registered consumer for event: {} successfully", Event.REGISTER);
 
-        eb.<String>consumer(Event.CLAIM)
-                .handler(handler::handleClaim);
+        eb.consumer(Event.CLAIM, handler::handleClaim);
         log.debug("Registered consumer for event: {} successfully", Event.CLAIM);
 
-        eb.<String>consumer(Event.CHECKIN)
-                .handler(handler::handleCheckin);
+        eb.consumer(Event.CHECKIN, handler::handleCheckin);
         log.debug("Registered consumer for event: {} successfully", Event.CHECKIN);
 
-
-        eb.<String>consumer(Event.CLAIM_TASKS)
-                .handler(handler::handleClaimTasks);
+        eb.consumer(Event.CLAIM_TASKS, handler::handleClaimTasks);
         log.debug("Registered consumer for event: {} successfully", Event.CLAIM_TASKS);
+
+        eb.consumer(Event.PLAY_ALL_GAMES, handler::handlePlayAllGames);
+        log.debug("Registered consumer for event: {} successfully", Event.PLAY_ALL_GAMES);
 
         return Future.succeededFuture();
     }
@@ -74,9 +71,8 @@ public class BlumVerticle extends WorkerVerticle<Config> {
 
                         // Claim all profiles instantly
                         if (config.getRunInstantly()) {
-                            claimCheckin(eb, 0);
                             claimAll(eb, 0);
-                            claimTasks(eb, 0);
+                            playAllGames(eb, 0);
                         }
 
                         // Schedule a timer to claim all profiles
@@ -90,6 +86,10 @@ public class BlumVerticle extends WorkerVerticle<Config> {
                         // Schedule a timer to claim all checkin
                         var claimCheckinId = vertx.setPeriodic(getDelay(config.getCheckinDurationInMinutes()), (id) -> claimCheckin(eb, id));
                         log.debug("Registered timer with id: {}", claimCheckinId);
+
+                        // Schedule a timer to play games
+                        var playId = vertx.setPeriodic(getDelay(config.getPlayDurationInMinutes()), (id) -> playAllGames(eb, id));
+                        log.debug("Registered timer with id: {}", playId);
 
                         promise.complete();
                     })
@@ -123,4 +123,13 @@ public class BlumVerticle extends WorkerVerticle<Config> {
             eb.send(Event.CHECKIN, profile.getId());
         });
     }
+
+    private void playAllGames(EventBus eb, long id) {
+        log.info("Play all games with id: {}", id);
+        PROFILES.values().forEach(profile -> {
+            log.debug("Send play all games event for profile: {}", profile.getId());
+            eb.send(Event.PLAY_ALL_GAMES, profile.getId());
+        });
+    }
+
 }

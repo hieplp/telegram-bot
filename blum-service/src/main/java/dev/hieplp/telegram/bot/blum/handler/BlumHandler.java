@@ -13,4 +13,6 @@ public interface BlumHandler {
     void handleCheckin(Message<String> msg);
 
     void handleClaimTasks(Message<String> msg);
+
+    void handlePlayAllGames(Message<String> msg);
 }

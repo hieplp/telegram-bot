@@ -11,6 +11,7 @@ public class Config {
     private Integer durationInMinutes;
     private Integer taskDurationInMinutes;
     private Integer checkinDurationInMinutes;
+    private Integer playDurationInMinutes;
     private List<Profile> profiles;
     private List<BaseProxy> proxies;
 }

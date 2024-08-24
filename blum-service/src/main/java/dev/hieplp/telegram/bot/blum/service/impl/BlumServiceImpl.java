@@ -6,6 +6,8 @@ import dev.hieplp.telegram.bot.blum.service.BlumService;
 import dev.hieplp.telegram.bot.blum.util.BlumUtil;
 import dev.hieplp.telegram.bot.common.constants.StatusCode;
 import dev.hieplp.telegram.bot.common.model.BaseResponse;
+import dev.hieplp.telegram.bot.common.util.RandomUtil;
+import dev.hieplp.telegram.bot.common.util.ThreadUtil;
 import dev.hieplp.telegram.bot.common.util.WebUtil;
 import io.vertx.core.Future;
 import io.vertx.core.Vertx;
@@ -38,9 +40,18 @@ public class BlumServiceImpl implements BlumService {
     private static final String R_TYPE = "type";
     private static final String R_STATUS = "status";
     private static final String R_TASKS = "tasks";
+    private static final String R_GAME_ID = "gameId";
+    private static final String R_POINTS = "points";
+
     private static final String S_READY_FOR_CLAIM = "READY_FOR_CLAIM";
     private static final String S_NOT_STARTED = "NOT_STARTED";
+
     private static final String T_SOCIAL_SUBSCRIPTION = "SOCIAL_SUBSCRIPTION";
+
+    private static final int MIN_POINTS = 320;
+    private static final int MAX_POINTS = 400;
+
+
     private final Vertx vertx;
 
     @Override
@@ -54,32 +65,37 @@ public class BlumServiceImpl implements BlumService {
 
     @Override
     public void claim(String id) {
-        login(id)
-                .onSuccess(res -> {
-                    final var profile = PROFILES.get(id);
+        log.info("Claim for profile: {}", id);
 
-                    // Check if you can claim
-                    if (profile.canNotClaim()) {
-                        log.info("Can't claim yet");
-                        return;
-                    }
+        //
+        var profile = Future.await(this.login(id));
 
-                    // Get balance
-                    this.getBalance(profile)
-                            .onSuccess(balance -> {
-                                // Claim farming
-                                this.claimFarming(profile)
-                                        .onSuccess(farmingRes -> {
-                                            // Start farming
-                                            this.startFarming(profile)
-                                                    .onSuccess(farmingStartRes -> log.info("Claim farming successfully"))
-                                                    .onFailure(err -> log.error("Claim farming failed: ", err));
-                                        })
-                                        .onFailure(err -> log.error("Claim farming failed: ", err));
-                            })
-                            .onFailure(err -> log.error("Get balance failed: ", err));
-                })
-                .onFailure(err -> log.error("Login failed: ", err));
+        // Check if you can claim
+        if (profile.canNotClaim()) {
+            log.info("Can't claim yet");
+            return;
+        }
+
+        // Get balance
+        profile = Future.await(this.getBalance(profile));
+
+        // Check if you can claim
+        if (profile.canNotClaim()) {
+            log.warn("Still can't claim yet");
+            return;
+        }
+
+        // Claim farming
+        if (profile.farmingStarted()) {
+            Future.await(this.claimFarming(profile)
+                    .onSuccess(res -> log.info("Claim farming successfully with result: {}", res))
+                    .onFailure(err -> log.error("Claim farming failed: ", err)));
+        }
+
+        // Start farming
+        Future.await(this.startFarming(profile)
+                .onSuccess(res -> log.info("Start farming successfully with result: {}", res))
+                .onFailure(err -> log.error("Start farming failed: ", err)));
     }
 
     @Override
@@ -118,13 +134,6 @@ public class BlumServiceImpl implements BlumService {
     @Override
     public Future<Void> claimFarming(Profile profile) {
         log.info("Claim farming for profile: {}", profile);
-
-        // If farming not started, return
-        if (profile.farmingNotStarted()) {
-            return Future.succeededFuture();
-        }
-
-        //
         return Future.future(promise -> {
             var payload = new JsonObject();
             var headers = BlumUtil.getHeaders(profile, payload);
@@ -165,32 +174,32 @@ public class BlumServiceImpl implements BlumService {
 
     @Override
     public void checkin(String id) {
-        this.login(id)
-                .onSuccess(res -> {
-                    final var profile = PROFILES.get(id);
+        log.info("Checkin for profile: {}", id);
 
-                    // Check if you can check in
-                    if (profile.canNotCheckin()) {
-                        log.info("Can't checkin yet");
-                        return;
-                    }
+        //
+        var profile = Future.await(this.login(id));
 
-                    // Get checkin status
-                    this.getCheckinStatus(profile)
-                            .onSuccess(status -> {
-                                if (!status) {
-                                    log.info("Already checked in");
-                                    return;
-                                }
+        // Check if user can check in
+        if (profile.canNotCheckin()) {
+            log.warn("{}: Can't checkin yet. Next checkin at: {}", profile.getId(), profile.getNextCheckinAt());
+            return;
+        }
 
-                                // Claim checkin
-                                this.claimCheckin(profile)
-                                        .onSuccess(checkinRes -> log.info("Checkin successfully"))
-                                        .onFailure(err -> log.error("Checkin failed: ", err));
-                            })
-                            .onFailure(err -> log.error("Get checkin status failed: ", err));
-                })
-                .onFailure(err -> log.error("Login failed: ", err));
+        // Get checkin status
+        var status = Future.await(this.getCheckinStatus(profile)
+                .onSuccess(res -> log.info("Get checkin status successfully with result: {}", res))
+                .onFailure(err -> log.error("Get checkin status failed: ", err)));
+
+        //
+        if (!status) {
+            log.info("Already checked in");
+            return;
+        }
+
+        // Claim checkin
+        this.claimCheckin(profile)
+                .onSuccess(res -> log.info("Claim checkin successfully with result: {}", res))
+                .onFailure(err -> log.error("Claim checkin failed: ", err));
     }
 
     @Override
@@ -233,39 +242,35 @@ public class BlumServiceImpl implements BlumService {
 
     @Override
     public void claimTasks(String id) {
-        this.login(id)
-                .onSuccess(res -> {
-                    final var profile = PROFILES.get(id);
-                    // Get tasks
-                    this.getTasks(profile)
-                            .onSuccess(tasks -> {
-                                tasks.forEach(task -> {
-                                    switch (task.getStatus()) {
-                                        case S_READY_FOR_CLAIM:
-                                            log.info("Task: {} is ready for claim", task.getTaskId());
-                                            claimTask(profile, task.getTaskId())
-                                                    .onSuccess(clRes -> log.info("Claim task: {} successfully", task.getTaskId()))
-                                                    .onFailure(err -> log.error("Claim task failed: ", err));
-                                            break;
-                                        case S_NOT_STARTED:
-                                            log.info("Task: {} is not started", task.getTaskId());
-                                            startTask(profile, task.getTaskId())
-                                                    .onSuccess(stRes -> {
-                                                        log.info("Start task successfully");
-                                                        claimTask(profile, task.getTaskId())
-                                                                .onSuccess(clRes -> log.info("Claim task: {} successfully after start", task.getTaskId()))
-                                                                .onFailure(err -> log.error("Claim task failed after start: ", err));
-                                                    })
-                                                    .onFailure(err -> log.error("Start task failed: ", err));
-                                            break;
-                                        default:
-                                            log.info("Task: {} is not ready for claim", task.getTaskId());
-                                            return;
-                                    }
-                                });
-                            })
-                            .onFailure(err -> log.error("Get tasks failed: ", err));
-                });
+        log.info("Claim tasks for profile: {}", id);
+
+        //
+        var profile = Future.await(this.login(id));
+
+        //
+        var tasks = Future.await(this.getTasks(profile));
+        tasks.forEach(task -> {
+            if (!S_NOT_STARTED.equals(task.getStatus()) && !S_READY_FOR_CLAIM.equals(task.getStatus())) {
+                log.info("Task: {} is not ready for claim", task.getTaskId());
+                return;
+            }
+
+            //
+            log.info("Task: {} is ready for claim", task.getTaskId());
+
+            //
+            if (S_NOT_STARTED.equals(task.getStatus())) {
+                log.info("Task: {} is not started", task.getTaskId());
+                Future.await(this.startTask(profile, task.getTaskId())
+                        .onSuccess(res -> log.info("Start task: {} successfully", task.getTaskId()))
+                        .onFailure(err -> log.error("Start task failed: ", err)));
+            }
+
+            //
+            Future.await(this.claimTask(profile, task.getTaskId())
+                    .onSuccess(res -> log.info("Claim task: {} successfully", task.getTaskId()))
+                    .onFailure(err -> log.error("Claim task failed: ", err)));
+        });
     }
 
     @Override
@@ -349,13 +354,93 @@ public class BlumServiceImpl implements BlumService {
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     @Override
-    public Future<Void> login(String id) {
+    public void playAllGames(String id) {
+        log.info("Play all games for profile: {}", id);
+
+        //
+        var profile = Future.await(this.login(id));
+
+        //
+        profile = Future.await(this.getBalance(profile));
+
+        //
+        if (profile.getPlayPasses() == 0) {
+            log.info("No play passes left");
+            return;
+        }
+
+        //
+        for (var i = 0; i < profile.getPlayPasses(); i++) {
+            // Start game
+            var gameId = Future.await(this.playGame(profile)
+                    .onSuccess(res -> log.info("Play game successfully with result: {}", res))
+                    .onFailure(err -> log.error("Play game failed: ", err)));
+
+            // Wait for a while
+            ThreadUtil.sleepSeconds(30);
+
+            // Claim game
+            Future.await(this.claimGame(profile, gameId)
+                    .onSuccess(res -> log.info("Claim game successfully with result: {}", res))
+                    .onFailure(err -> log.error("Claim game failed: ", err)));
+
+            // Wait for a while
+            ThreadUtil.sleepSeconds(10);
+        }
+
+        // Save profile
+        profile.setPlayPasses(0);
+        this.save(profile);
+        log.info("All games played successfully for profile: {}", profile.getId());
+    }
+
+    @Override
+    public Future<String> playGame(Profile profile) {
+        log.info("Play game for profile: {}", profile.getId());
+        return Future.future(promise -> {
+            var payload = new JsonObject();
+            var headers = BlumUtil.getHeaders(profile, payload);
+            WebUtil.post(vertx, GAME_HOST + "/game/play", profile, headers, payload)
+                    .onSuccess(res -> {
+                        log.debug("Play game successfully: {}", res);
+                        var data = BlumUtil.toData(res);
+                        var gameId = data.getString(R_GAME_ID);
+                        promise.complete(gameId);
+                    })
+                    .onFailure(promise::fail);
+        });
+    }
+
+    @Override
+    public Future<Void> claimGame(Profile profile, String gameId) {
+        log.info("Claim game: {} for profile: {}", gameId, profile);
+        return Future.future(promise -> {
+            //
+            var payload = new JsonObject()
+                    .put(R_GAME_ID, gameId)
+                    .put(R_POINTS, RandomUtil.randomInt(MIN_POINTS, MAX_POINTS));
+            //
+            var headers = BlumUtil.getHeaders(profile, payload);
+            //
+            WebUtil.post(vertx, GAME_HOST + "/game/claim", profile, headers, payload)
+                    .onSuccess(res -> {
+                        log.debug("Claim game successfully: {}", res);
+                        promise.complete();
+                    })
+                    .onFailure(promise::fail);
+        });
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    @Override
+    public Future<Profile> login(String id) {
         log.info("Login with id: {}", id);
 
         final var profile = PROFILES.get(id);
 
         if (profile.isAccessTokenValid()) {
-            return Future.succeededFuture();
+            return Future.succeededFuture(profile);
         }
 
         // Renew refresh token if expired
@@ -368,7 +453,7 @@ public class BlumServiceImpl implements BlumService {
     }
 
     @Override
-    public Future<Void> renewRefreshToken(Profile profile) {
+    public Future<Profile> renewRefreshToken(Profile profile) {
         log.debug("Renew refresh token for profile: {}", profile);
         return Future.future(promise -> {
             var payload = new JsonObject().put(R_QUERY, profile.getQueryId());
@@ -377,17 +462,23 @@ public class BlumServiceImpl implements BlumService {
                     .onSuccess(res -> {
                         log.debug("Renew refresh token successfully: {}", res);
                         final var data = BlumUtil.toData(res);
+
+                        //
                         final var token = data.getJsonObject(R_TOKEN);
                         this.appendToken(profile, token);
+
+                        //
                         this.save(profile);
-                        promise.complete();
+
+                        //
+                        promise.complete(profile);
                     })
                     .onFailure(promise::fail);
         });
     }
 
     @Override
-    public Future<Void> renewAccessToken(Profile profile) {
+    public Future<Profile> renewAccessToken(Profile profile) {
         log.debug("Renew access token for profile: {}", profile);
         return Future.future(promise -> {
             var payload = new JsonObject()
@@ -399,7 +490,7 @@ public class BlumServiceImpl implements BlumService {
                         final var data = BlumUtil.toData(res);
                         this.appendToken(profile, data);
                         this.save(profile);
-                        promise.complete();
+                        promise.complete(profile);
                     })
                     .onFailure(promise::fail);
         });

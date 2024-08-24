@@ -3,6 +3,7 @@
   "durationInMinutes": 60,
   "taskDurationInMinutes": 10080,
   "checkinDurationInMinutes": 720,
+  "playDurationInMinutes": 720,
   "profiles": [
     {
       "id": "84567431562",

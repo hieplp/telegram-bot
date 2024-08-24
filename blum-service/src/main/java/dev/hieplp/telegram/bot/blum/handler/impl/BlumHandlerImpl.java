@@ -49,4 +49,11 @@ public class BlumHandlerImpl extends BaseHandler implements BlumHandler {
         this.service.claimTasks(msg.body());
         success(msg);
     }
+
+    @Override
+    public void handlePlayAllGames(Message<String> msg) {
+        log.info("Handle profile play all games: {}", msg.body());
+        this.service.playAllGames(msg.body());
+        success(msg);
+    }
 }

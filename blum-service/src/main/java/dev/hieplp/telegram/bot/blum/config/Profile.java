@@ -36,7 +36,7 @@ public class Profile extends BaseProfile {
 
     @JsonIgnore
     public Boolean farmingStarted() {
-        return nextCheckinAt > 0;
+        return nextClaimedAt > 0;
     }
 
     @JsonIgnore

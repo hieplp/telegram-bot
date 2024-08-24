@@ -39,9 +39,17 @@ public interface BlumService {
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    Future<Void> login(String id);
+    void playAllGames(String id);
 
-    Future<Void> renewRefreshToken(Profile profile);
+    Future<String> playGame(Profile profile);
 
-    Future<Void> renewAccessToken(Profile profile);
+    Future<Void> claimGame(Profile profile, String gameId);
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    Future<Profile> login(String id);
+
+    Future<Profile> renewRefreshToken(Profile profile);
+
+    Future<Profile> renewAccessToken(Profile profile);
 }
