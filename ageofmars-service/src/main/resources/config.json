@@ -1,0 +1,25 @@
+{
+  "runInstantly": true,
+  "durationInMinutes": 120,
+  "checkinDurationInMinutes": 720,
+  "tasksDurationInMinutes": 720,
+  "upgradeDurationInMinutes": 1440,
+  "profiles": [
+    {
+      "id": "84565608628",
+      "queryId": "query_id=AAHHjYEOAwAAAMeNgQ4CkHcz&user=%7B%22id%22%3A6685822407%2C%22first_name%22%3A%22M%E1%BB%B9%20Duy%C3%AAn%22%2C%22last_name%22%3A%22%F0%9F%A6%B4%22%2C%22username%22%3A%22Gayyks%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1724586410&hash=f2afcab6650d62371f4879c8caeaa02cfb5e0a743c66eba1ac0539a1708ae75a",
+      "accessToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImp0aSI6Imp3dC1pZCJ9.eyJpc3MiOiJodHRwczpcL1wvYXBpLmFnZW9mbWFycy5pbyIsImF1ZCI6Imh0dHBzOlwvXC9hcGkuYWdlb2ZtYXJzLmlvIiwianRpIjoiand0LWlkIiwiaWF0IjoxNzI0NTkzNTAyLCJleHAiOjE3MjUxOTgzMDIsInVpZCI6OTI2NDgsInNlY3JldCI6bnVsbH0.6aHn2dy0dco_FflVsc0wvlkmwQ658u50EhXQmvHzKuA",
+      "accessExpiredAt": "1725198302955",
+      "proxyId": null
+    }
+  ],
+  "proxies": [
+    {
+      "proxyId": "157.20.225.24:24572",
+      "host": "157.20.225.24",
+      "port": 24572,
+      "username": "wfoz0487",
+      "password": "NIHvsw0214"
+    }
+  ]
+}
