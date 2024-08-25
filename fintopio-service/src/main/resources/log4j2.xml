@@ -9,9 +9,9 @@
         </Property>
     </Properties>
     <Appenders>
-        <RollingFile name="blum-service-error"
-                     fileName="${log-path}/blum-service-error.log"
-                     filePattern="${backup-log-path}/blum-service-error-%d{yyyy-MMM-dd}-%i.log.gz"
+        <RollingFile name="fintopio-service-error"
+                     fileName="${log-path}/fintopio-service-error.log"
+                     filePattern="${backup-log-path}/fintopio-service-error-%d{yyyy-MMM-dd}-%i.log.gz"
                      immediateFlush="true" append="true">
             <PatternLayout>
                 <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] [%t] %c{10} [%L] - %msg%n</pattern>
@@ -21,9 +21,9 @@
                 <SizeBasedTriggeringPolicy size="50 MB"/>
             </Policies>
         </RollingFile>
-        <RollingFile name="blum-service-debug"
-                     fileName="${log-path}/blum-service-debug.log"
-                     filePattern="${backup-log-path}/blum-service-debug-%d{yyyy-MMM-dd}-%i.log.gz"
+        <RollingFile name="fintopio-service-debug"
+                     fileName="${log-path}/fintopio-service-debug.log"
+                     filePattern="${backup-log-path}/fintopio-service-debug-%d{yyyy-MMM-dd}-%i.log.gz"
                      immediateFlush="true" append="true">
             <PatternLayout>
                 <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] [%t] %c{10} [%L] - %msg%n</pattern>
@@ -33,9 +33,9 @@
                 <SizeBasedTriggeringPolicy size="50 MB"/>
             </Policies>
         </RollingFile>
-        <RollingFile name="blum-service-info"
-                     fileName="${log-path}/blum-service-info.log"
-                     filePattern="${backup-log-path}/blum-service-info-%d{yyyy-MMM-dd}-%i.log.gz"
+        <RollingFile name="fintopio-service-info"
+                     fileName="${log-path}/fintopio-service-info.log"
+                     filePattern="${backup-log-path}/fintopio-service-info-%d{yyyy-MMM-dd}-%i.log.gz"
                      immediateFlush="true" append="true">
             <PatternLayout>
                 <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] [%t] %c{10} [%L] - %msg%n</pattern>
@@ -45,9 +45,9 @@
                 <SizeBasedTriggeringPolicy size="50 MB"/>
             </Policies>
         </RollingFile>
-        <RollingFile name="blum-service-trace"
-                     fileName="${log-path}/blum-service-trace.log"
-                     filePattern="${backup-log-path}/blum-service-trace-%d{yyyy-MMM-dd}-%i.log.gz"
+        <RollingFile name="fintopio-service-trace"
+                     fileName="${log-path}/fintopio-service-trace.log"
+                     filePattern="${backup-log-path}/fintopio-service-trace-%d{yyyy-MMM-dd}-%i.log.gz"
                      immediateFlush="true" append="true">
             <PatternLayout>
                 <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] [%t] %c{10} [%L] - %msg%n</pattern>
@@ -69,10 +69,10 @@
         <Logger name="org.mongodb" level="error"/>
         <Root level="debug">
             <AppenderRef ref="Console"/>
-            <AppenderRef ref="blum-service-error" level="error"/>
-            <AppenderRef ref="blum-service-info" level="info"/>
-            <AppenderRef ref="blum-service-debug" level="debug"/>
-            <AppenderRef ref="blum-service-trace" level="trace"/>
+            <AppenderRef ref="fintopio-service-error" level="error"/>
+            <AppenderRef ref="fintopio-service-info" level="info"/>
+            <AppenderRef ref="fintopio-service-debug" level="debug"/>
+            <AppenderRef ref="fintopio-service-trace" level="trace"/>
         </Root>
 
     </Loggers>
