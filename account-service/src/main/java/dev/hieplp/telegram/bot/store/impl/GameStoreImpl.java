@@ -1,6 +1,7 @@
 package dev.hieplp.telegram.bot.store.impl;
 
 import dev.hieplp.telegram.bot.common.exception.NotFoundException;
+import dev.hieplp.telegram.bot.common.utils.SpecUtils;
 import dev.hieplp.telegram.bot.entity.GameEntity;
 import dev.hieplp.telegram.bot.payload.game.GetGamesReq;
 import dev.hieplp.telegram.bot.repository.GameRepository;
@@ -8,10 +9,10 @@ import dev.hieplp.telegram.bot.store.GameStore;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -47,7 +48,17 @@ public class GameStoreImpl implements GameStore {
     @Override
     public Page<GameEntity> findAll(GetGamesReq req) {
         log.info("Find all games by request: {}", req);
-        return repository.findAll(req.toPageable());
+
+        final var where = new LinkedList<Specification<GameEntity>>();
+
+        if (Objects.nonNull(req.getName())) {
+            where.add(SpecUtils.like("name", req.getName().toUpperCase(Locale.ROOT)));
+        }
+
+        final var spec = SpecUtils.where(where);
+        return Objects.isNull(spec)
+                ? repository.findAll(req.toPageable())
+                : repository.findAll(spec, req.toPageable());
     }
 
     @Override

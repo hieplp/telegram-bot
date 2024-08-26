@@ -18,7 +18,7 @@ public class SpecUtils {
     }
 
     public static <T> Specification<T> like(String field, Object value) {
-        return (root, query, cb) -> cb.like(root.get(field), "%" + value + "%");
+        return (root, query, cb) -> cb.like(cb.upper(root.get(field)), "%" + value + "%");
     }
 
     public static <T> Specification<T> in(String field, List<?> value) {

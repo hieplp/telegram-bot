@@ -7,4 +7,5 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class GetGamesReq extends CommonPaginationRequest {
+    private String name;
 }

@@ -2,6 +2,12 @@ import {create, get, getList, update} from "@/shared/utils/api.util";
 import {GameFormData} from "@/pages/game/create/_components/CreateForm";
 import ListResp from "@/shared/types/list-resp.t";
 import Game from "@/shared/types/game.t";
+import SearchParams from "@/pages/game/list/_type/search-params";
+
+export type GetGamesParams = {
+  pageNo: number;
+  pageSize: number;
+} & SearchParams
 
 const GameService = {
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -20,10 +26,7 @@ const GameService = {
   },
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  getGames: async (params: {
-    pageNo: number,
-    pageSize: number
-  }): Promise<ListResp> => {
+  getGames: async (params: GetGamesParams): Promise<ListResp> => {
     params.pageNo = params.pageNo - 1;
     return getList("/games", params);
   },

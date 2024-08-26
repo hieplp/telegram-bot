@@ -10,8 +10,13 @@ import GameTable from "@/pages/game/list/_components/GameTable";
 import ToastUtil from "@/shared/utils/toast.util";
 import GameService from "@/services/game.service";
 import SearchBox from "@/pages/game/list/_components/SearchBox";
+import SearchParams from "@/pages/game/list/_type/search-params";
 
 const GameList = () => {
+
+  const [searchParams, setSearchParams] = useState<SearchParams>({
+    name: "",
+  });
 
   const [games, setGames] = useState<Game[]>([])
 
@@ -23,13 +28,14 @@ const GameList = () => {
 
   useEffect(() => {
     handleSearch();
-  }, [currentPage])
+  }, [currentPage, searchParams.name])
 
   const handleSearch = () => {
     setLoading(true);
     GameService.getGames({
       pageNo: currentPage,
-      pageSize: 10
+      pageSize: 10,
+      ...searchParams
     })
       .then((data) => {
         setGames(data.list)
@@ -37,7 +43,14 @@ const GameList = () => {
       })
       .catch((error) => ToastUtil.error(error))
       .finally(() => setLoading(false))
-  }
+  };
+
+  const updateSearchParam = (key: string, value: string) => {
+    setSearchParams({
+      ...searchParams,
+      [key]: value
+    })
+  };
 
   return (
     <Fragment>
@@ -57,6 +70,8 @@ const GameList = () => {
 
           <SearchBox
             refresh={handleSearch}
+            searchParams={searchParams}
+            updateSearchParam={updateSearchParam}
           />
         </div>
 
