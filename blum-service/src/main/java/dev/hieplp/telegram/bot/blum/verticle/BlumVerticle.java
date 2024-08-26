@@ -69,27 +69,37 @@ public class BlumVerticle extends WorkerVerticle<Config> {
                     .onSuccess(message -> {
                         log.debug("Register profiles successfully");
 
-                        // Claim all profiles instantly
-                        if (config.getRunInstantly()) {
+                        // Schedule a timer to claim all profiles
+                        if (config.getDurationInMinutes() > 0) {
+                            //
                             claimAll(eb, 0);
-                            playAllGames(eb, 0);
+
+                            //
+                            var claimId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimAll(eb, id));
+                            log.debug("Registered timer with id: {}", claimId);
                         }
 
-                        // Schedule a timer to claim all profiles
-                        var claimId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimAll(eb, id));
-                        log.debug("Registered timer with id: {}", claimId);
-
                         // Schedule a timer to claim all tasks
-                        var claimTaskId = vertx.setPeriodic(getDelay(config.getTaskDurationInMinutes()), (id) -> claimTasks(eb, id));
-                        log.debug("Registered timer with id: {}", claimTaskId);
+                        if (config.getTaskDurationInMinutes() > 0) {
+                            var claimTaskId = vertx.setPeriodic(getDelay(config.getTaskDurationInMinutes()), (id) -> claimTasks(eb, id));
+                            log.debug("Registered timer with id: {}", claimTaskId);
+                        }
 
                         // Schedule a timer to claim all checkin
-                        var claimCheckinId = vertx.setPeriodic(getDelay(config.getCheckinDurationInMinutes()), (id) -> claimCheckin(eb, id));
-                        log.debug("Registered timer with id: {}", claimCheckinId);
+                        if (config.getCheckinDurationInMinutes() > 0) {
+                            var claimCheckinId = vertx.setPeriodic(getDelay(config.getCheckinDurationInMinutes()), (id) -> claimCheckin(eb, id));
+                            log.debug("Registered timer with id: {}", claimCheckinId);
+                        }
 
                         // Schedule a timer to play games
-                        var playId = vertx.setPeriodic(getDelay(config.getPlayDurationInMinutes()), (id) -> playAllGames(eb, id));
-                        log.debug("Registered timer with id: {}", playId);
+                        if (config.getPlayDurationInMinutes() > 0) {
+                            //
+                            this.playAllGames(eb, 0);
+
+                            //
+                            var playId = vertx.setPeriodic(getDelay(config.getPlayDurationInMinutes()), (id) -> playAllGames(eb, id));
+                            log.debug("Registered timer with id: {}", playId);
+                        }
 
                         promise.complete();
                     })
