@@ -47,3 +47,7 @@ logs
 token_service/tdata/
 
 token_service/session/
+
+automation-service/node_modules/
+
+automation-service/log/
