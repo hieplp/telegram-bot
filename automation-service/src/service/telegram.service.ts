@@ -1,48 +1,43 @@
-import {Browser} from "puppeteer";
+import {Page} from "puppeteer";
 import Strings from "../util/strings";
-
-const SELECTOR_OPEN_IN_WEB = "body > div.tgme_page_wrap > div.tgme_body_wrap > div > div.tgme_page_action.tgme_page_web_action > a";
-const SELECTOR_CONFIRMATION = "body > div.popup.popup-peer.popup-confirmation.active > div > div.popup-buttons > button:nth-child(1)";
-const SELECTOR_IFRAME = "body > div.popup.popup-payment.popup-payment-verification.popup-web-app.active > div > div.popup-body > iframe";
+import logger from "../util/logger";
+import PageService from "./page.service";
+import SelectorConst from "../constant/SelectorConst";
+import ThreadUtil from "../util/thread";
+import GameType from "../type/game.type";
 
 const TelegramService = {
-    getQueryId: async (browser: Browser, url: string) => {
-        // All pages
-        const pages = await browser.pages();
 
-        // First page
-        const page = pages.at(0);
+    getFrameSrc: async (
+        page: Page,
+        game: GameType,
+    ): Promise<string> => {
+        // Go to the url
+        await PageService.goto(page, game.url);
 
-        if (!page) {
-            return "";
-        }
+        // Check if there is a start button, click it
+        await PageService.clickEvaluate(page, game.startBtn);
 
-        //
-        await page.goto(url);
+        // Check if there is a confirmation, click it
+        await PageService.click(page, SelectorConst.CONFIRMATION);
 
-        //
-        await page.waitForSelector(SELECTOR_OPEN_IN_WEB);
-        await page.click(SELECTOR_OPEN_IN_WEB);
+        // Wait for the iframe to load
+        await ThreadUtil.sleep(5);
+        await page.waitForSelector(SelectorConst.IFRAME);
 
-        //
-        await page.waitForSelector(SELECTOR_CONFIRMATION);
-        await page.click(SELECTOR_CONFIRMATION);
+        //  Get iframe source
+        const iframe = await page.$eval(SelectorConst.IFRAME, (e: any) => e.src);
+        logger.info(`IFrame: ${iframe}`);
 
-        //
-        await page.waitForSelector(SELECTOR_IFRAME);
+        // Close the iframe
+        await PageService.clickEvaluateClass(page, SelectorConst.CLOSE_BTN);
 
-        //
-        const frameSrc = await page.evaluate(() => {
-            const iframe = Array.from(document.getElementsByTagName("iframe"))
-                .find(iframe => iframe.src.includes("https"));
-            return iframe?.src;
-        });
+        return iframe;
+    },
 
-        //
-        let uri = decodeURI(Strings.substring(frameSrc, "tgWebAppData=", "&tgWebAppVersion="));
-        uri = uri.replace(/%3D/g, "=");
-
-        return uri;
+    getQueryId: (frameSrc: string): string => {
+        const uri = decodeURI(Strings.substring(frameSrc, "tgWebAppData=", "&tgWebAppVersion="));
+        return uri.replace(/%3D/g, "=");
     }
 };
 

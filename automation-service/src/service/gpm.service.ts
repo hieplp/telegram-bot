@@ -46,6 +46,18 @@ const GpmService = {
         });
     },
 
+    closeProfile: (profileId: string): Promise<void> => {
+        return new Promise((resolve, reject) => {
+            fetch(`${ApiConst.HOST}/profiles/close/${profileId}`)
+                .then(response => response.json())
+                .then(res => {
+                    logger.debug(`Close profile: ${profileId} response: ${JSON.stringify(res)}`);
+                    resolve();
+                })
+                .catch(err => reject(err));
+        });
+    },
+
     getBrowser: (debugAddress: string): Promise<BrowserType> => {
         return new Promise((resolve, reject) => {
             fetch(`http://${debugAddress}/json/version`)
