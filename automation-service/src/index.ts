@@ -4,13 +4,10 @@ import logger from "./util/logger";
 import puppeteer from "puppeteer";
 import GpmService from "./service/gpm.service";
 import TelegramService from "./service/telegram.service";
-import fs from "fs";
-import ProfileType from "./type/profile.type";
 import ThreadUtil from "./util/thread";
-import PageService from "./service/page.service";
 import SelectorConst from "./constant/SelectorConst";
-import Strings from "./util/strings";
 import GameType from "./type/game.type";
+import PageService from "./service/page.service";
 
 dotenv.config();
 
@@ -25,17 +22,23 @@ const games = [
     {
         name: "Blum",
         url: "https://web.telegram.org/k/#@BlumCryptoBot",
-        startBtn: SelectorConst.START_BTN
+        startBtn: SelectorConst.START_BTN,
+        startBtnType: "selector",
+        file: "blum.txt"
     },
     {
         name: "Match Quest",
         url: "https://web.telegram.org/k/#@MatchQuestBot",
-        startBtn: "#column-center > div > div > div.bubbles.scrolled-down.has-groups > div.scrollable.scrollable-y > div.bubbles-inner.has-rights > section:nth-child(2) > div.bubbles-group.bubbles-group-last > div > div > div.reply-markup > div > a"
+        startBtn: "is-web-view reply-markup-button rp",
+        startBtnType: "class",
+        file: "match_quest.txt"
     },
     {
         name: "TimeFarm",
         url: "https://web.telegram.org/k/#@TimeFarmCryptoBot",
-        startBtn: "#column-center > div.chats-container.tabs-container > div > div.bubbles.has-groups.scrolled-down > div.scrollable.scrollable-y > div.bubbles-inner.has-rights > section > div.bubbles-group.bubbles-group-last > div > div > div.reply-markup > div:nth-child(1) > button"
+        startBtn: "#column-center > div.chats-container.tabs-container > div > div.bubbles.has-groups.scrolled-down > div.scrollable.scrollable-y > div.bubbles-inner.has-rights > section > div.bubbles-group.bubbles-group-last > div > div > div.reply-markup > div:nth-child(1) > button",
+        startBtnType: "selector",
+        file: "time_farm.txt"
     }
 ] as GameType[];
 
@@ -57,11 +60,14 @@ app.get("/query_id/:profile_id", async (req, res) => {
         const browser = await puppeteer.connect({
             browserWSEndpoint: gpmBrowser.webSocketDebuggerUrl,
         });
+        let page = await browser.newPage();
 
         for (const game of games) {
 
+            await ThreadUtil.sleep(5);
+
             // Open a new page
-            let page = await browser.newPage();
+            // let page = await browser.newPage();
 
             // Close other pages except opened page
             // await PageService.closeOtherTabs(page);
@@ -88,77 +94,57 @@ app.get("/query_id/:profile_id", async (req, res) => {
         logger.error(e);
         res.send({code: "5000"});
     }
+});
 
-    // const profile = await GpmService.openProfile(req.params.profile_id);
-    //
-    // if (!profile) {
-    //     res.send("Profile not found");
-    //     return;
-    // }
-    //
-    // //  Wait for the browser to open
-    // await new Promise(resolve => setTimeout(resolve, 5000));
-    //
-    // //
-    // // const url = "https://t.me/MatchQuestBot/start?startapp=ff89eb104ee4546108bd876b8f340c2e";
-    // // const url = "https://t.me/memefi_coin_bot?start=r_3ee9fc15b1";
-    // const url = "https://web.telegram.org/k/#@memefi_coin_bot";
+app.get("/run", async (req, res) => {
 
-    // Get the browser information
-    // GpmService.getBrowser(profile.remoteDebuggingAddress)
-    //     .then(data => {
-    //         logger.info(`Get browser: ${profile.remoteDebuggingAddress} response: ${JSON.stringify(data)}`);
-    //
-    //         // Connect to the browser
-    //         puppeteer.connect({
-    //             browserWSEndpoint: data.webSocketDebuggerUrl,
-    //         }).then(async browser => {
-    //             await new Promise(resolve => setTimeout(resolve, 5000));
-    //
-    //             // All pages
-    //             const pages = await browser.pages();
-    //
-    //             // First page
-    //             // const page = pages.at(0);
-    //             const page = await browser.newPage();
-    //
-    //             if (!page) {
-    //                 return "";
-    //             }
-    //
-    //             await new Promise(resolve => setTimeout(resolve, 5000));
-    //             const iframe = await TelegramService.getIFrame(page, url);
-    //
-    //             //
-    //             await page.goto(iframe);
-    //
-    //             //  wait for the iframe to load
-    //             await new Promise(resolve => setTimeout(resolve, 5000));
-    //
-    //             //
-    //             const ls = await page.evaluate(() => {
-    //                 console.log("Local storage: " + localStorage.getItem("auth-token2"), localStorage);
-    //                 return localStorage.getItem("auth-token2");
-    //             }) ?? "[]";
-    //
-    //             const js = JSON.parse(ls);
-    //             if (js.length > 0) {
-    //                 const token = js[0].token;
-    //
-    //                 // Write the toke to file
-    //                 const filePath = "C:\\Users\\hiepp\\Downloads\\Compressed\\meme fi Cheat Full point\\token\\MemeFiToken.txt";
-    //                 fs.writeFileSync(filePath, "Bearer " + token + "\n", 'utf8');
-    //             }
-    //
-    //             logger.info(`Local storage: ${ls}`);
-    //
-    //             await browser.close();
-    //
-    //             res.send("Done");
-    //         })
-    //             .catch(error => logger.error(error));
-    //     })
-    //     .catch(error => logger.error(error));
+    const profiles = [
+        "b42c3b3b-9ec0-46d3-ac90-335e95e1befd",
+        "b22b4a06-94b6-41bd-95f2-d0aac84a8c67",
+        "6fd840b5-68d4-48e0-909a-51d123c5ea79",
+        "218888ee-0f94-4a47-9893-932e7b423a97",
+        "a74c508c-1a82-469c-88b8-34c70735bf56",
+        "17788985-b69f-436d-abbf-775f8e383875",
+        "9ec9269f-27bb-4d87-8df8-2149ceed2a7a",
+        "5b763714-7ccf-4fcd-b5e4-b251fe717693",
+        "cc8dbbcb-3ee1-4e82-bbff-13d9bd670e8b"
+    ];
+
+    let runningCount = 0;
+    const maxConcurrent = 9;
+    const queues = [...profiles];
+
+    const runNext = () => {
+        //
+        if (queues.length === 0) {
+            if (runningCount === 0) {
+                logger.debug("All profiles are processed");
+            }
+            return;
+        }
+
+        //
+        if (runningCount < maxConcurrent) {
+            const profile = queues.shift();
+            if (!profile) {
+                return;
+            }
+
+            //
+            runningCount++;
+
+            TelegramService.processProfile(profile, games).then(() => {
+                runningCount--;
+                runNext();
+            });
+            runNext();
+        }
+    };
+
+    // Start
+    runNext();
+
+    res.send({code: "2000",});
 });
 
 

@@ -13,6 +13,7 @@ const PageService = {
                 await p.close();
             }
         }
+        await ThreadUtil.sleep(5);
         logger.debug("Closed other tabs");
     },
 
