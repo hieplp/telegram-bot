@@ -4,4 +4,5 @@ export default interface GameType {
     startBtn: string;
     startBtnType?: "class" | "id" | "name" | "selector" | "xpath";
     file: string;
+    type: "blum" | "mq" | "kolo" | "time-farm" | "toma" | "major";
 }
