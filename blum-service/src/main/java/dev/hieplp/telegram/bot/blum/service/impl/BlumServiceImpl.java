@@ -26,7 +26,7 @@ import static dev.hieplp.telegram.bot.blum.verticle.BlumVerticle.PROFILES;
 @RequiredArgsConstructor
 public class BlumServiceImpl implements BlumService {
 
-    private static final String GATEWAY_HOST = "https://gateway.blum.codes/v1";
+    private static final String GATEWAY_HOST = "https://user-domain.blum.codes/api/v1";
     private static final String GAME_HOST = "https://game-domain.blum.codes/api/v1";
     private static final String R_QUERY = "query";
     private static final String R_ACCESS = "access";
