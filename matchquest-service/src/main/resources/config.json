@@ -5,9 +5,7 @@
   "profiles": [
     {
       "id": "+84335452591",
-      "queryId": "user=%7B%22id%22%3A7000431370%2C%22first_name%22%3A%22Hiep%22%2C%22last_name%22%3A%22%22%2C%22language_code%22%3A%22vi%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=-7438710636190603974&chat_type=sender&auth_date=1719587221&hash=5679eb06a6190983888ba6f36a3d284f3feb1ecc5934e94ffc5cc27ec35378be",
-      "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjcwMDA0MzEzNzAsImV4cCI6MTcyNDcyNTE4NH0.wKgVbfMwutaSbYKpOQU2Ap5LeOEQQ-xta9v2TdkZ-jQ",
-      "accessExpiredAt": 1724725271000,
+      "queryId": "user=%7B%22id%22%3A7024200283%2C%22first_name%22%3A%22Robbyn%20Mantifel%22%2C%22last_name%22%3A%22%22%2C%22username%22%3A%22robbynmantifelPiKtY898%22%2C%22language_code%22%3A%22en%22%2C%22allows_write_to_pm%22%3Atrue%7D&chat_instance=2091597207854928408&chat_type=sender&auth_date=1725826211&hash=1c90bf583f21926101af51ef60ebdd0f894ce3384fb9a63872bee32e191e4ce3",
       "proxyId": null
     }
   ],

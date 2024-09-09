@@ -17,6 +17,7 @@ import static dev.hieplp.telegram.bot.common.verticle.BaseVerticle.PROXIES;
 
 @Slf4j
 public class WebUtil {
+
     private static BaseProxy getProxy(String id) {
         return PROXIES.get(id);
     }

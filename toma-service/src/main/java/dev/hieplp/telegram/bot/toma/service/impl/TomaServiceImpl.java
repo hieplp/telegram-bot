@@ -117,8 +117,9 @@ public class TomaServiceImpl implements TomaService {
     public Future<Profile> getBalance(Profile profile) {
         log.info("Get balance profile: {}", profile.getId());
         return Future.future(promise -> {
-            var headers = TomaUtil.getHeaders(profile);
-            WebUtil.get(vertx, HOST + "/user/balance", profile, headers)
+            var payload = new JsonObject();
+            var headers = TomaUtil.getHeaders(profile, payload);
+            WebUtil.post(vertx, HOST + "/user/balance", profile, headers, payload)
                     .onSuccess(buffer -> {
                         log.info("Get balance response: {}", buffer);
                         final var data = TomaUtil.toData(buffer);
