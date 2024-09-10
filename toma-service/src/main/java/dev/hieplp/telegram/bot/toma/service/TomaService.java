@@ -3,10 +3,10 @@ package dev.hieplp.telegram.bot.toma.service;
 import dev.hieplp.telegram.bot.toma.config.Profile;
 import io.vertx.core.Future;
 
-import java.util.List;
-
 public interface TomaService {
-    void register(List<Profile> profiles);
+
+    void register(String gameId);
+
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     Future<Profile> login(String id);

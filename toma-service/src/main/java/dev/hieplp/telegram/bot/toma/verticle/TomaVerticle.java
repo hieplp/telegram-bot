@@ -61,26 +61,40 @@ public class TomaVerticle extends WorkerVerticle<Config> {
     protected Future<Void> producer(EventBus eb, Config config) {
         return Future.future(promise -> {
             log.info("Registering producers");
-            eb.request(Event.REGISTER, config.getProfiles())
+            eb.request(Event.REGISTER, config.getGameId())
                     .onSuccess(message -> {
                         log.debug("Register profiles successfully");
 
-                        // Claim all profiles instantly
-                        if (config.getRunInstantly()) {
-                            claimAllFarming(eb, 0);
+                        // Schedule a timer to reload profiles
+                        if (config.getReloadInMinutes() > 0) {
+                            var reloadId = vertx.setPeriodic(getDelay(config.getReloadInMinutes()), (id) -> {
+                                log.info("Reload profiles with id: {}", id);
+                                eb.request(Event.REGISTER, config.getGameId());
+                            });
+                            log.debug("Registered timer with id: {}", reloadId);
                         }
 
-                        // Schedule a timer to claim all profiles
-                        var claimId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimAllFarming(eb, id));
-                        log.debug("Registered timer with claim id: {}", claimId);
+                        if (config.getDurationInMinutes() > 0) {
+                            // Claim all profiles immediately
+                            claimAllFarming(eb, 0);
+
+                            // Schedule a timer to claim all profiles
+                            var claimId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimAllFarming(eb, id));
+                            log.debug("Registered timer with claim id: {}", claimId);
+                        }
 
                         // Schedule a timer to claim all checkin
-                        var checkinId = vertx.setPeriodic(getDelay(config.getCheckinDurationInMinutes()), (id) -> claimAllCheckin(eb, id));
-                        log.debug("Registered timer with checkin id: {}", checkinId);
+                        if (config.getCheckinDurationInMinutes() > 0) {
+                            var checkinId = vertx.setPeriodic(getDelay(config.getCheckinDurationInMinutes()), (id) -> claimAllCheckin(eb, id));
+                            log.debug("Registered timer with checkin id: {}", checkinId);
+                        }
 
                         // Schedule a timer to play games
-                        var playId = vertx.setPeriodic(getDelay(config.getPlayDurationInMinutes()), (id) -> playAll(eb, id));
-                        log.debug("Registered timer with play id: {}", playId);
+                        if (config.getPlayDurationInMinutes() > 0) {
+                            playAll(eb, 0);
+                            var playId = vertx.setPeriodic(getDelay(config.getPlayDurationInMinutes()), (id) -> playAll(eb, id));
+                            log.debug("Registered timer with play id: {}", playId);
+                        }
 
                         promise.complete();
                     })

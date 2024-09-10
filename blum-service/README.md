@@ -9,8 +9,8 @@ docker build -t hieplp/blum-bot:latest .
 ```
 
 ```
-docker push hieplp/blum-bot:latest
-```
+`docker push hieplp/blum-bot:latest
+````
 
 ```
 docker run --rm -d --name blum-bot -v .\resources\config.json:/opt/verticles/config.json -v .\logs:/opt/verticles/logs -e CONFIG_FILE=config.json hieplp/blum-bot:latest

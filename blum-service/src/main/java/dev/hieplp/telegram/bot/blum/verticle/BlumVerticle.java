@@ -65,9 +65,18 @@ public class BlumVerticle extends WorkerVerticle<Config> {
     protected Future<Void> producer(EventBus eb, Config config) {
         return Future.future(promise -> {
             log.info("Registering producers");
-            eb.request(Event.REGISTER, config.getProfiles())
+            eb.request(Event.REGISTER, config.getGameId())
                     .onSuccess(message -> {
                         log.debug("Register profiles successfully");
+
+                        // Schedule a timer to reload profiles
+                        if (config.getReloadInMinutes() > 0) {
+                            var reloadId = vertx.setPeriodic(getDelay(config.getReloadInMinutes()), (id) -> {
+                                log.info("Reload profiles with id: {}", id);
+                                eb.request(Event.REGISTER, config.getGameId());
+                            });
+                            log.debug("Registered timer with id: {}", reloadId);
+                        }
 
                         // Schedule a timer to claim all profiles
                         if (config.getDurationInMinutes() > 0) {

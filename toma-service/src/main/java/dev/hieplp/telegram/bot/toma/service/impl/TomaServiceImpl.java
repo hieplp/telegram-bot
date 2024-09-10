@@ -1,6 +1,9 @@
 package dev.hieplp.telegram.bot.toma.service.impl;
 
+import dev.hieplp.telegram.bot.common.constants.StatusCode;
 import dev.hieplp.telegram.bot.common.exception.NotFoundException;
+import dev.hieplp.telegram.bot.common.service.ConfigService;
+import dev.hieplp.telegram.bot.common.service.impl.ConfigServiceImpl;
 import dev.hieplp.telegram.bot.common.util.RandomUtil;
 import dev.hieplp.telegram.bot.common.util.ThreadUtil;
 import dev.hieplp.telegram.bot.common.util.TimeUtil;
@@ -12,10 +15,8 @@ import io.vertx.core.Future;
 import io.vertx.core.Vertx;
 import io.vertx.core.json.JsonObject;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.ObjectUtils;
 
 import java.time.Duration;
-import java.util.List;
 
 import static dev.hieplp.telegram.bot.toma.verticle.TomaVerticle.PROFILES;
 
@@ -36,6 +37,7 @@ public class TomaServiceImpl implements TomaService {
     private static final String R_GAME_ID = "game_id";
     private static final String R_PLAY_PASSES = "play_passes";
     private static final String R_POINTS = "points";
+    private static final String R_STATUS = "status";
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     private static final String DEFAULT_INVITE_CODE = "00001GvF";
@@ -47,7 +49,10 @@ public class TomaServiceImpl implements TomaService {
     private static final Integer MAX_GAME_POINTS = 350;
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     private final Vertx vertx;
+
+    private final ConfigService configService = new ConfigServiceImpl();
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -55,20 +60,30 @@ public class TomaServiceImpl implements TomaService {
         this.vertx = vertx;
     }
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     @Override
-    public void register(List<Profile> profiles) {
-        log.info("Register profiles: {}", profiles.size());
-        log.debug("Register profiles: {}", profiles);
-        profiles.forEach(profile -> {
-            log.debug("Register profile: {}", profile);
-
-            if (ObjectUtils.isEmpty(profile.getQueryId())) {
-                return;
+    public void register(String gameId) {
+        log.info("Register game: {}", gameId);
+        var config = Future.await(configService.getConfig(vertx, gameId));
+        config.getProfiles().forEach(baseProfile -> {
+            if (PROFILES.containsKey(baseProfile.getId())) {
+                log.info("Profile: {} already registered", baseProfile.getId());
+                if (baseProfile.getQueryId().equalsIgnoreCase(PROFILES.get(baseProfile.getId()).getQueryId())) {
+                    log.info("Profile: {} already registered with same query id", baseProfile.getId());
+                } else {
+                    log.warn("Profile: {} already registered with different query id", baseProfile.getId());
+                    var profile = PROFILES.get(baseProfile.getId());
+                    profile.setQueryId(baseProfile.getQueryId());
+                    profile.setAccessExpiredAt(0L);
+                    this.save(profile);
+                }
+            } else {
+                var profile = new Profile(baseProfile);
+                PROFILES.put(profile.getId(), profile);
             }
-
-            PROFILES.put(profile.getId(), profile);
         });
-        log.debug("Registered profiles: {}", PROFILES);
+        log.debug("Profiles: {}", PROFILES);
     }
 
     @Override
@@ -94,6 +109,15 @@ public class TomaServiceImpl implements TomaService {
                     .onSuccess(buffer -> {
                         log.info("Login response: {}", buffer);
 
+                        // Check if login failed
+                        var payload = buffer.toJsonObject();
+                        if (StatusCode.BAD_REQUEST.equals(payload.getInteger(R_STATUS))) {
+                            log.warn("Login failed for profile: {}", id);
+                            PROFILES.remove(id);
+                            return;
+                        }
+
+                        // Save access token
                         final var data = TomaUtil.toData(buffer);
                         profile
                                 // By default, the access token lasts for 1 month

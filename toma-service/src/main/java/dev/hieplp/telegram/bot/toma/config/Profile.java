@@ -18,6 +18,10 @@ public class Profile extends BaseProfile {
 
     private Integer playPasses = 0;
 
+    public Profile(BaseProfile profile) {
+        super(profile);
+    }
+
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     public Boolean canCheckin() {

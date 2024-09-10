@@ -1,7 +1,6 @@
 package dev.hieplp.telegram.bot.common.util;
 
 import dev.hieplp.telegram.bot.common.model.BaseProfile;
-import dev.hieplp.telegram.bot.common.model.BaseProxy;
 import dev.hieplp.telegram.bot.common.model.BaseResponse;
 import io.vertx.core.Future;
 import io.vertx.core.MultiMap;
@@ -11,28 +10,18 @@ import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.client.WebClient;
 import io.vertx.ext.web.client.WebClientOptions;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.ObjectUtils;
 
-import static dev.hieplp.telegram.bot.common.verticle.BaseVerticle.PROXIES;
+import java.util.Objects;
 
 @Slf4j
 public class WebUtil {
-
-    private static BaseProxy getProxy(String id) {
-        return PROXIES.get(id);
-    }
-
-    private static boolean isProxyEnabled(String proxyId) {
-        return ObjectUtils.isNotEmpty(proxyId) && PROXIES.containsKey(proxyId);
-    }
 
     public static WebClient getWebClient(Vertx vertx, BaseProfile profile) {
         final var options = new WebClientOptions();
         options.setDecompressionSupported(true);
 
-        if (isProxyEnabled(profile.getProxyId())) {
-            final var proxy = getProxy(profile.getProxyId());
-            options.setProxyOptions(proxy.toProxyOptions());
+        if (Objects.nonNull(profile.getProxy())) {
+            options.setProxyOptions(profile.getProxy().toProxyOptions());
         }
 
         return WebClient.create(vertx, options);

@@ -1,6 +1,5 @@
 package dev.hieplp.telegram.bot.blum.handler.impl;
 
-import dev.hieplp.telegram.bot.blum.config.Profile;
 import dev.hieplp.telegram.bot.blum.handler.BlumHandler;
 import dev.hieplp.telegram.bot.blum.service.BlumService;
 import dev.hieplp.telegram.bot.blum.service.impl.BlumServiceImpl;
@@ -8,8 +7,6 @@ import dev.hieplp.telegram.bot.common.handler.BaseHandler;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.Message;
 import lombok.extern.slf4j.Slf4j;
-
-import java.util.List;
 
 @Slf4j
 public class BlumHandlerImpl extends BaseHandler implements BlumHandler {
@@ -23,7 +20,7 @@ public class BlumHandlerImpl extends BaseHandler implements BlumHandler {
     }
 
     @Override
-    public void handleRegister(Message<List<Profile>> msg) {
+    public void handleRegister(Message<String> msg) {
         log.info("Handle profile register: {}", msg.body());
         this.service.register(msg.body());
         success(msg);

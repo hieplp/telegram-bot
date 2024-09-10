@@ -16,6 +16,8 @@ public class BaseProfile implements Serializable {
 
     private String proxyId;
 
+    private BaseProxy proxy;
+
     // Access token
     private String accessToken;
     private Long accessExpiredAt = 0L;
@@ -23,6 +25,17 @@ public class BaseProfile implements Serializable {
     // Refresh token
     private String refreshToken;
     private Long refreshExpiredAt = 0L;
+
+    public BaseProfile() {
+    }
+
+    public BaseProfile(BaseProfile profile) {
+        this.id = profile.getId();
+        this.queryId = profile.getQueryId();
+        this.proxy = profile.getProxy();
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     @JsonIgnore
     public Boolean isAccessTokenExpired() {

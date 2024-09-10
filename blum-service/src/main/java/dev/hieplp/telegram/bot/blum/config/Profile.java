@@ -23,6 +23,10 @@ public class Profile extends BaseProfile {
 
     private String devAuthData;
 
+    public Profile(BaseProfile profile) {
+        super(profile);
+    }
+
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     @JsonIgnore
     public Boolean canClaim() {
