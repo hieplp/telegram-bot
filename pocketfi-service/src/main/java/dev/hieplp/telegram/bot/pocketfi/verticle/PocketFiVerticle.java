@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.pocketfi.verticle;
 
+import dev.hieplp.telegram.bot.common.util.VerticleUtil;
 import dev.hieplp.telegram.bot.common.verticle.WorkerVerticle;
 import dev.hieplp.telegram.bot.pocketfi.config.Config;
 import dev.hieplp.telegram.bot.pocketfi.config.Event;
@@ -10,9 +11,10 @@ import io.vertx.core.Promise;
 import io.vertx.core.eventbus.EventBus;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+
+import static dev.hieplp.telegram.bot.common.util.VerticleUtil.EVENT_REGISTER;
 
 @Slf4j
 public class PocketFiVerticle extends WorkerVerticle<Config> {
@@ -20,7 +22,7 @@ public class PocketFiVerticle extends WorkerVerticle<Config> {
     public static Map<String, Profile> PROFILES = new ConcurrentHashMap<>();
 
     @Override
-    public void start(Promise<Void> startPromise) throws Exception {
+    public void start(Promise<Void> startPromise) {
         log.info("Start PocketFi verticle");
         final var config = config().mapTo(Config.class);
         final var eb = vertx.eventBus();
@@ -43,13 +45,14 @@ public class PocketFiVerticle extends WorkerVerticle<Config> {
 
         final var handler = new PocketFiHandlerImpl(vertx);
 
-        eb.<List<Profile>>consumer(Event.REGISTER)
-                .handler(handler::handleRegister);
-        log.debug("Registered consumer for event: {} successfully", Event.REGISTER);
+        eb.consumer(EVENT_REGISTER, handler::handleRegister);
+        log.debug("Registered consumer for event: {} successfully", EVENT_REGISTER);
 
-        eb.<String>consumer(Event.CLAIM)
-                .handler(handler::handleClaim);
+        eb.consumer(Event.CLAIM, handler::handleClaim);
         log.debug("Registered consumer for event: {} successfully", Event.CLAIM);
+
+        // Publish a web server
+        VerticleUtil.startApi(vertx, config().mapTo(Config.class));
 
         return Future.succeededFuture();
     }
@@ -58,18 +61,27 @@ public class PocketFiVerticle extends WorkerVerticle<Config> {
     protected Future<Void> producer(EventBus eb, Config config) {
         return Future.future(promise -> {
             log.info("Registering producers");
-            eb.request(Event.REGISTER, config.getProfiles())
+            eb.request(EVENT_REGISTER, config.getGameId())
                     .onSuccess(message -> {
                         log.debug("Register profiles successfully");
 
-                        // Claim all profiles instantly
-                        if (config.getRunInstantly()) {
-                            claimAll(eb, 0);
+                        // Schedule a timer to reload profiles
+                        if (config.getReloadInMinutes() > 0) {
+                            var reloadId = vertx.setPeriodic(getDelay(config.getReloadInMinutes()), (id) -> {
+                                log.info("Reload profiles with id: {}", id);
+                                eb.request(EVENT_REGISTER, config.getGameId());
+                            });
+                            log.debug("Registered timer with id: {}", reloadId);
                         }
 
-                        // Schedule a timer to claim all profiles
-                        var claimId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimAll(eb, id));
-                        log.debug("Registered timer with id: {}", claimId);
+                        if (config.getDurationInMinutes() > 0) {
+                            log.info("Claim all profiles instantly");
+                            claimAll(eb, 0);
+
+                            // Schedule to claim all profiles
+                            var claimId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimAll(eb, id));
+                            log.debug("Registered timer with id: {}", claimId);
+                        }
 
                         promise.complete();
                     })

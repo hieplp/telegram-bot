@@ -1,14 +1,12 @@
 package dev.hieplp.telegram.bot.pocketfi.config;
 
-import dev.hieplp.telegram.bot.common.model.BaseProxy;
+import dev.hieplp.telegram.bot.common.model.CommonConfig;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
-import java.util.List;
-
+@EqualsAndHashCode(callSuper = true)
 @Data
-public class Config {
+public class Config extends CommonConfig {
     private Boolean runInstantly;
     private Integer durationInMinutes;
-    private List<Profile> profiles;
-    private List<BaseProxy> proxies;
 }

@@ -1,15 +1,15 @@
 package dev.hieplp.telegram.bot.mq.config;
 
-import dev.hieplp.telegram.bot.common.model.BaseProxy;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import dev.hieplp.telegram.bot.common.model.CommonConfig;
 import lombok.Data;
-
-import java.util.List;
+import lombok.EqualsAndHashCode;
 
 @Data
-public class Config {
+@EqualsAndHashCode(callSuper = true)
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class Config extends CommonConfig {
     private Boolean runInstantly;
-    private Integer durationInMinutes;
-    private Integer gameDurationInMinutes;
-    private List<Profile> profiles;
-    private List<BaseProxy> proxies;
+    private Integer durationInMinutes = 0;
+    private Integer gameDurationInMinutes = 0;
 }

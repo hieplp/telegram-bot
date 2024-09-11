@@ -1,6 +1,10 @@
 package dev.hieplp.telegram.bot.pocketfi.service.impl;
 
+import dev.hieplp.telegram.bot.common.constants.StatusCode;
 import dev.hieplp.telegram.bot.common.exception.NotFoundException;
+import dev.hieplp.telegram.bot.common.model.BaseResponse;
+import dev.hieplp.telegram.bot.common.service.ConfigService;
+import dev.hieplp.telegram.bot.common.service.impl.ConfigServiceImpl;
 import dev.hieplp.telegram.bot.common.util.WebUtil;
 import dev.hieplp.telegram.bot.pocketfi.config.Profile;
 import dev.hieplp.telegram.bot.pocketfi.service.PocketFiService;
@@ -12,7 +16,6 @@ import io.vertx.core.json.JsonObject;
 import lombok.extern.slf4j.Slf4j;
 
 import java.time.Duration;
-import java.util.List;
 
 import static dev.hieplp.telegram.bot.pocketfi.verticle.PocketFiVerticle.PROFILES;
 
@@ -29,7 +32,10 @@ public class PocketFiServiceImpl implements PocketFiService {
     private static final String R_UPDATED_FOR_DAY = "updatedForDay";
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     private final Vertx vertx;
+
+    private final ConfigService configService = new ConfigServiceImpl();
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -37,15 +43,34 @@ public class PocketFiServiceImpl implements PocketFiService {
         this.vertx = vertx;
     }
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     @Override
-    public void register(List<Profile> profiles) {
-        log.info("Register profiles: {}", profiles.size());
-        log.debug("Register profiles: {}", profiles);
-        profiles.forEach(profile -> PROFILES.put(profile.getId(), profile));
-        log.debug("Registered profiles: {}", PROFILES);
+    public void register(String gameId) {
+        log.info("Register game: {}", gameId);
+        var config = Future.await(configService.getConfig(vertx, gameId));
+        config.getProfiles().forEach(baseProfile -> {
+            if (PROFILES.containsKey(baseProfile.getId())) {
+                log.info("Profile: {} already registered", baseProfile.getId());
+                if (baseProfile.getQueryId().equalsIgnoreCase(PROFILES.get(baseProfile.getId()).getQueryId())) {
+                    log.info("Profile: {} already registered with same query id", baseProfile.getId());
+                } else {
+                    log.warn("Profile: {} already registered with different query id", baseProfile.getId());
+                    var profile = PROFILES.get(baseProfile.getId());
+                    profile.setQueryId(baseProfile.getQueryId());
+                    profile.setAccessExpiredAt(0L);
+                    save(profile);
+                }
+            } else {
+                var profile = new Profile(baseProfile);
+                PROFILES.put(profile.getId(), profile);
+            }
+        });
+        log.debug("Profiles: {}", PROFILES);
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     @Override
     public void claim(String id) {
         log.info("Claim profile: {}", id);
@@ -86,12 +111,19 @@ public class PocketFiServiceImpl implements PocketFiService {
                         final var nextClaimedAt = getNextClaimedAt(userMining);
                         profile.setNextClaimedAt(nextClaimedAt);
 
-                        saveProfile(id, profile);
+                        save(profile);
 
                         promise.complete(profile);
                     })
                     .onFailure(throwable -> {
                         log.error("Error while getting mining", throwable);
+
+                        var resp = new BaseResponse(throwable.getMessage());
+                        if (StatusCode.FORBIDDEN.equals(resp.getStatusCode())) {
+                            PROFILES.remove(id);
+                            log.warn("Remove profile: {} because of forbidden", id);
+                        }
+
                         promise.fail(throwable);
                     });
         });
@@ -118,7 +150,7 @@ public class PocketFiServiceImpl implements PocketFiService {
                         final var nextClaimedAt = getNextClaimedAt(body);
                         profile.setNextClaimedAt(nextClaimedAt);
 
-                        saveProfile(id, profile);
+                        save(profile);
 
                         promise.complete(profile);
                     })
@@ -152,7 +184,7 @@ public class PocketFiServiceImpl implements PocketFiService {
                             log.error("Error while claiming daily: {}", body);
                         }
 
-                        saveProfile(id, profile);
+                        save(profile);
                     })
                     .onFailure(throwable -> log.error("Error while claiming daily", throwable));
         });
@@ -168,8 +200,8 @@ public class PocketFiServiceImpl implements PocketFiService {
         return profile;
     }
 
-    private void saveProfile(String id, Profile profile) {
-        PROFILES.put(id, profile);
+    private void save(Profile profile) {
+        PROFILES.put(profile.getId(), profile);
         log.debug("Saved profile: {}", profile);
     }
 

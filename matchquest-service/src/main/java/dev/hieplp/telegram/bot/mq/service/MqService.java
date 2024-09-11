@@ -4,10 +4,11 @@ import dev.hieplp.telegram.bot.mq.config.Game;
 import dev.hieplp.telegram.bot.mq.config.Profile;
 import io.vertx.core.Future;
 
-import java.util.List;
-
 public interface MqService {
-    void register(List<Profile> profiles);
+
+    void register(String gameId);
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     void claim(String id);
 

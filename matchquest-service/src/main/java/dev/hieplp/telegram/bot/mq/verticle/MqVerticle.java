@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.mq.verticle;
 
+import dev.hieplp.telegram.bot.common.util.VerticleUtil;
 import dev.hieplp.telegram.bot.common.verticle.WorkerVerticle;
 import dev.hieplp.telegram.bot.mq.config.Config;
 import dev.hieplp.telegram.bot.mq.config.Event;
@@ -12,6 +13,8 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+
+import static dev.hieplp.telegram.bot.common.util.VerticleUtil.EVENT_REGISTER;
 
 @Slf4j
 public class MqVerticle extends WorkerVerticle<Config> {
@@ -41,14 +44,17 @@ public class MqVerticle extends WorkerVerticle<Config> {
 
         final var mqHandler = new MqHandlerImpl(vertx);
 
-        eb.consumer(Event.REGISTER, mqHandler::handleRegister);
-        log.debug("Registered consumer for event: {} successfully", Event.REGISTER);
+        eb.consumer(EVENT_REGISTER, mqHandler::handleRegister);
+        log.debug("Registered consumer for event: {} successfully", EVENT_REGISTER);
 
         eb.consumer(Event.CLAIM, mqHandler::handleClaim);
         log.debug("Registered consumer for event: {} successfully", Event.CLAIM);
 
         eb.consumer(Event.CLAIM_GAMES, mqHandler::handleClaimGames);
         log.debug("Registered consumer for event: {} successfully", Event.CLAIM_GAMES);
+
+        // Publish a web server
+        VerticleUtil.startApi(vertx, config().mapTo(Config.class));
 
         return Future.succeededFuture();
     }
@@ -57,22 +63,32 @@ public class MqVerticle extends WorkerVerticle<Config> {
     protected Future<Void> producer(EventBus eb, Config config) {
         return Future.future(promise -> {
             log.info("Registering producers");
-            eb.request(Event.REGISTER, config.getProfiles())
+            eb.request(EVENT_REGISTER, config.getGameId())
                     .onSuccess(message -> {
                         log.debug("Register profiles successfully");
 
-                        // Claim all profiles instantly
-                        if (config.getRunInstantly()) {
-                            claimAll(eb, 0);
+                        // Schedule a timer to reload profiles
+                        if (config.getReloadInMinutes() > 0) {
+                            var reloadId = vertx.setPeriodic(getDelay(config.getReloadInMinutes()), (id) -> {
+                                log.info("Reload profiles with id: {}", id);
+                                eb.request(EVENT_REGISTER, config.getGameId());
+                            });
+                            log.debug("Registered timer with id: {}", reloadId);
                         }
 
-                        // Schedule a timer to claim all profiles
-                        var timerId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimAll(eb, id));
-                        log.debug("Registered timer with id: {}", timerId);
+                        if (config.getDurationInMinutes() > 0) {
+                            claimAll(eb, 0);
+
+                            // Schedule a timer to claim all profiles
+                            var timerId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimAll(eb, id));
+                            log.debug("Registered timer with id: {}", timerId);
+                        }
 
                         // Schedule a timer to claim all games
-                        var gameTimerId = vertx.setPeriodic(getDelay(config.getGameDurationInMinutes()), (id) -> claimGames(eb, id));
-                        log.debug("Registered game timer with id: {}", gameTimerId);
+                        if (config.getGameDurationInMinutes() > 0) {
+                            var gameTimerId = vertx.setPeriodic(getDelay(config.getGameDurationInMinutes()), (id) -> claimGames(eb, id));
+                            log.debug("Registered game timer with id: {}", gameTimerId);
+                        }
 
                         promise.complete();
                     })
@@ -92,9 +108,9 @@ public class MqVerticle extends WorkerVerticle<Config> {
     }
 
     private void claimGames(EventBus eb, long id) {
-        log.info("Claim all profiles with id: {}", id);
+        log.info("Claim all games with id: {}", id);
         PROFILES.values().forEach(profile -> {
-            log.debug("Send claim event for profile: {}", profile.getId());
+            log.debug("Send claim games event for profile: {}", profile.getId());
             eb.send(Event.CLAIM_GAMES, profile.getId());
         });
     }

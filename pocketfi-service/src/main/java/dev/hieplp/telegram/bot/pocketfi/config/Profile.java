@@ -17,9 +17,9 @@ public class Profile extends BaseProfile {
 
     private Long nextDailyClaimedAt = 0L;
 
-    private String firstName;
-
-    private String id;
+    public Profile(BaseProfile profile) {
+        super(profile);
+    }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     @JsonIgnore

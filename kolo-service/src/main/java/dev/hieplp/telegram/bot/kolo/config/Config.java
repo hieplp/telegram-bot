@@ -1,15 +1,14 @@
 package dev.hieplp.telegram.bot.kolo.config;
 
-import dev.hieplp.telegram.bot.common.model.BaseProxy;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import dev.hieplp.telegram.bot.common.model.CommonConfig;
 import lombok.Data;
-
-import java.util.List;
+import lombok.EqualsAndHashCode;
 
 @Data
-public class Config {
-    private Boolean runInstantly;
-    private Integer durationInMinutes;
-    private Integer checkinDurationInMinutes;
-    private List<Profile> profiles;
-    private List<BaseProxy> proxies;
+@EqualsAndHashCode(callSuper = true)
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class Config extends CommonConfig {
+    private Integer durationInMinutes = 0;
+    private Integer checkinDurationInMinutes = 0;
 }

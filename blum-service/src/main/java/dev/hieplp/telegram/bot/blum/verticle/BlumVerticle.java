@@ -5,6 +5,7 @@ import dev.hieplp.telegram.bot.blum.config.Config;
 import dev.hieplp.telegram.bot.blum.config.Event;
 import dev.hieplp.telegram.bot.blum.config.Profile;
 import dev.hieplp.telegram.bot.blum.handler.impl.BlumHandlerImpl;
+import dev.hieplp.telegram.bot.common.util.VerticleUtil;
 import dev.hieplp.telegram.bot.common.verticle.WorkerVerticle;
 import io.vertx.core.Future;
 import io.vertx.core.Promise;
@@ -13,6 +14,8 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+
+import static dev.hieplp.telegram.bot.common.util.VerticleUtil.EVENT_REGISTER;
 
 @Slf4j
 public class BlumVerticle extends WorkerVerticle<Config> {
@@ -43,8 +46,8 @@ public class BlumVerticle extends WorkerVerticle<Config> {
 
         final var handler = new BlumHandlerImpl(vertx);
 
-        eb.consumer(Event.REGISTER, handler::handleRegister);
-        log.debug("Registered consumer for event: {} successfully", Event.REGISTER);
+        eb.consumer(EVENT_REGISTER, handler::handleRegister);
+        log.debug("Registered consumer for event: {} successfully", EVENT_REGISTER);
 
         eb.consumer(Event.CLAIM, handler::handleClaim);
         log.debug("Registered consumer for event: {} successfully", Event.CLAIM);
@@ -58,6 +61,9 @@ public class BlumVerticle extends WorkerVerticle<Config> {
         eb.consumer(Event.PLAY_ALL_GAMES, handler::handlePlayAllGames);
         log.debug("Registered consumer for event: {} successfully", Event.PLAY_ALL_GAMES);
 
+        // Publish a web server
+        VerticleUtil.startApi(vertx, config().mapTo(Config.class));
+
         return Future.succeededFuture();
     }
 
@@ -65,7 +71,7 @@ public class BlumVerticle extends WorkerVerticle<Config> {
     protected Future<Void> producer(EventBus eb, Config config) {
         return Future.future(promise -> {
             log.info("Registering producers");
-            eb.request(Event.REGISTER, config.getGameId())
+            eb.request(EVENT_REGISTER, config.getGameId())
                     .onSuccess(message -> {
                         log.debug("Register profiles successfully");
 
@@ -73,7 +79,7 @@ public class BlumVerticle extends WorkerVerticle<Config> {
                         if (config.getReloadInMinutes() > 0) {
                             var reloadId = vertx.setPeriodic(getDelay(config.getReloadInMinutes()), (id) -> {
                                 log.info("Reload profiles with id: {}", id);
-                                eb.request(Event.REGISTER, config.getGameId());
+                                eb.request(EVENT_REGISTER, config.getGameId());
                             });
                             log.debug("Registered timer with id: {}", reloadId);
                         }

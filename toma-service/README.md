@@ -10,7 +10,7 @@ docker build -t hieplp/toma-bot:latest .
 
 ```
 docker push hieplp/toma-bot:latest
-```
+````
 
 ```
 docker run --rm -d --name toma-bot -v .\resources\config.json:/opt/verticles/config.json -v .\logs:/opt/verticles/logs -e CONFIG_FILE=config.json hieplp/toma-bot:latest

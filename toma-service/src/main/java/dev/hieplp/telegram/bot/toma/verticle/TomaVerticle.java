@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.toma.verticle;
 
+import dev.hieplp.telegram.bot.common.util.VerticleUtil;
 import dev.hieplp.telegram.bot.common.verticle.WorkerVerticle;
 import dev.hieplp.telegram.bot.toma.config.Config;
 import dev.hieplp.telegram.bot.toma.config.Event;
@@ -12,6 +13,8 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+
+import static dev.hieplp.telegram.bot.common.util.VerticleUtil.EVENT_REGISTER;
 
 @Slf4j
 public class TomaVerticle extends WorkerVerticle<Config> {
@@ -42,8 +45,8 @@ public class TomaVerticle extends WorkerVerticle<Config> {
 
         final var handler = new TomaHandlerImpl(vertx);
 
-        eb.consumer(Event.REGISTER, handler::handleRegister);
-        log.debug("Registered consumer for event: {} successfully", Event.REGISTER);
+        eb.consumer(EVENT_REGISTER, handler::handleRegister);
+        log.debug("Registered consumer for event: {} successfully", EVENT_REGISTER);
 
         eb.consumer(Event.CLAIM_FARMING, handler::handleClaimFarming);
         log.debug("Registered consumer for event: {} successfully", Event.CLAIM_FARMING);
@@ -54,6 +57,9 @@ public class TomaVerticle extends WorkerVerticle<Config> {
         eb.consumer(Event.PLAY, handler::handlePlay);
         log.debug("Registered consumer for event: {} successfully", Event.PLAY);
 
+        // Publish a web server
+        VerticleUtil.startApi(vertx, config().mapTo(Config.class));
+
         return Future.succeededFuture();
     }
 
@@ -61,7 +67,7 @@ public class TomaVerticle extends WorkerVerticle<Config> {
     protected Future<Void> producer(EventBus eb, Config config) {
         return Future.future(promise -> {
             log.info("Registering producers");
-            eb.request(Event.REGISTER, config.getGameId())
+            eb.request(EVENT_REGISTER, config.getGameId())
                     .onSuccess(message -> {
                         log.debug("Register profiles successfully");
 
@@ -69,7 +75,7 @@ public class TomaVerticle extends WorkerVerticle<Config> {
                         if (config.getReloadInMinutes() > 0) {
                             var reloadId = vertx.setPeriodic(getDelay(config.getReloadInMinutes()), (id) -> {
                                 log.info("Reload profiles with id: {}", id);
-                                eb.request(Event.REGISTER, config.getGameId());
+                                eb.request(EVENT_REGISTER, config.getGameId());
                             });
                             log.debug("Registered timer with id: {}", reloadId);
                         }
@@ -91,7 +97,6 @@ public class TomaVerticle extends WorkerVerticle<Config> {
 
                         // Schedule a timer to play games
                         if (config.getPlayDurationInMinutes() > 0) {
-                            playAll(eb, 0);
                             var playId = vertx.setPeriodic(getDelay(config.getPlayDurationInMinutes()), (id) -> playAll(eb, id));
                             log.debug("Registered timer with play id: {}", playId);
                         }

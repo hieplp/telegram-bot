@@ -1,11 +1,14 @@
 package dev.hieplp.telegram.bot.common.model;
 
+import io.netty.util.internal.StringUtil;
 import io.vertx.core.buffer.Buffer;
 import io.vertx.core.json.JsonObject;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.util.Objects;
 
 
 @Data
@@ -30,7 +33,7 @@ public class BaseResponse {
     public String toString() {
         return new JsonObject()
                 .put("statusCode", this.statusCode)
-                .put("body", this.body.toString())
+                .put("body", Objects.toString(this.body, StringUtil.EMPTY_STRING))
                 .toString();
     }
 }

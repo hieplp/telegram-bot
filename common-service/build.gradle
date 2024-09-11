@@ -26,6 +26,7 @@ dependencies {
     api(
             "io.vertx:vertx-core:${vertxVersion}",
             "io.vertx:vertx-web-client:${vertxVersion}",
+            "io.vertx:vertx-web:${vertxVersion}",
             "io.vertx:vertx-config:${vertxVersion}"
     )
 

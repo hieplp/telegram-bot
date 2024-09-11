@@ -1,7 +1,9 @@
 package dev.hieplp.telegram.bot.mq.service.impl;
 
+import dev.hieplp.telegram.bot.common.constants.StatusCode;
 import dev.hieplp.telegram.bot.common.exception.NotFoundException;
-import dev.hieplp.telegram.bot.common.util.TelegramUtil;
+import dev.hieplp.telegram.bot.common.service.ConfigService;
+import dev.hieplp.telegram.bot.common.service.impl.ConfigServiceImpl;
 import dev.hieplp.telegram.bot.common.util.WebUtil;
 import dev.hieplp.telegram.bot.mq.config.Game;
 import dev.hieplp.telegram.bot.mq.config.Profile;
@@ -14,7 +16,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
 import java.time.Duration;
-import java.util.List;
 
 import static dev.hieplp.telegram.bot.mq.verticle.MqVerticle.PROFILES;
 
@@ -33,9 +34,13 @@ public class MqServiceImpl implements MqService {
     private static final String R_GAME_ID = "game_id";
     private static final String R_GAME_COUNT = "game_count";
     private static final String R_POINT = "point";
+    private static final String R_CODE = "code";
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     private final Vertx vertx;
+
+    private final ConfigService configService = new ConfigServiceImpl();
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -44,20 +49,30 @@ public class MqServiceImpl implements MqService {
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     @Override
-    public void register(List<Profile> profiles) {
-        log.info("Register profiles: {}", profiles.size());
-        log.debug("Register profiles: {}", profiles);
-        profiles.forEach(profile -> {
-            var telegramUser = TelegramUtil.getTelegramUser(profile.getQueryId());
-            profile
-                    .setUid(telegramUser.getId())
-                    .setFirstName(telegramUser.getFirstName())
-                    .setLastName(telegramUser.getLastName())
-                    .setUsername(telegramUser.getUsername());
-            this.save(profile);
+    public void register(String gameId) {
+        log.info("Register game: {}", gameId);
+        var config = Future.await(configService.getConfig(vertx, gameId));
+        config.getProfiles().forEach(baseProfile -> {
+            if (PROFILES.containsKey(baseProfile.getId())) {
+                log.info("Profile: {} already registered", baseProfile.getId());
+                if (baseProfile.getQueryId().equalsIgnoreCase(PROFILES.get(baseProfile.getId()).getQueryId())) {
+                    log.info("Profile: {} already registered with same query id", baseProfile.getId());
+                } else {
+                    log.warn("Profile: {} already registered with different query id", baseProfile.getId());
+                    var profile = PROFILES.get(baseProfile.getId());
+                    profile.setQueryId(baseProfile.getQueryId());
+                    profile.setAccessExpiredAt(0L);
+                    profile.initTelegramUser();
+                    this.save(profile);
+                }
+            } else {
+                var profile = new Profile(baseProfile);
+                PROFILES.put(profile.getId(), profile);
+            }
         });
-        log.debug("Registered profiles: {}", PROFILES);
+        log.debug("Profiles: {}", PROFILES);
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -110,9 +125,17 @@ public class MqServiceImpl implements MqService {
                     .onSuccess(buffer -> {
                         log.debug("Login response: {}", buffer);
 
-                        final var data = MqUtil.toData(buffer);
+                        var raw = buffer.toJsonObject();
+                        var status = raw.getInteger(R_CODE, 0);
+                        if (StatusCode.UNAUTHORIZED.equals(status)) {
+                            log.warn("Removing profile: {} because of unauthorized", id);
+                            PROFILES.remove(id);
+                            promise.fail("Unauthorized");
+                            return;
+                        }
 
                         // By default, token lasts for 7 days. But we should refresh it every 3 days for safety
+                        final var data = MqUtil.toData(buffer);
                         profile
                                 .setAccessToken(data.getString(R_TOKEN, null))
                                 .setAccessExpiredAt(System.currentTimeMillis() + Duration.ofDays(3).toMillis());

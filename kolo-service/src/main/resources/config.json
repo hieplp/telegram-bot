@@ -1,21 +1,7 @@
 {
-  "runInstantly": true,
+  "gameId": "68af862d-b99a-4aba-a583-d12e05c498de",
+  "confApiHost": "https://api-airdrop.hieplp.dev",
+  "reloadInMinutes": 1440,
   "durationInMinutes": 60,
-  "checkinDurationInMinutes": 720,
-  "profiles": [
-    {
-      "id": "84567431562",
-      "queryId": "query_id=AAHAZtx_AgAAAMBm3H_jZBTd&user=%7B%22id%22%3A6440117952%2C%22first_name%22%3A%22%24PRETON%20%F0%9F%A6%B4%22%2C%22last_name%22%3A%22W-COIN%22%2C%22username%22%3A%22Hieplp%22%2C%22language_code%22%3A%22en%22%2C%22is_premium%22%3Atrue%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1723650758&hash=090100f3d396aae08176e6059c87d01a94aaea1d65d5f9db384ae454925deb69",
-      "proxyId": null
-    }
-  ],
-  "proxies": [
-    {
-      "proxyId": "157.20.225.24:24572",
-      "host": "157.20.225.24",
-      "port": 24572,
-      "username": "wfoz0487",
-      "password": "NIHvsw0214"
-    }
-  ]
+  "checkinDurationInMinutes": 720
 }

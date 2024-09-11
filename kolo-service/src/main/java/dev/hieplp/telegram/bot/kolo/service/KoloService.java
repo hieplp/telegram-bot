@@ -8,7 +8,8 @@ import io.vertx.core.Future;
 import java.util.List;
 
 public interface KoloService {
-    void register(List<Profile> profiles);
+
+    void register(String gameId);
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

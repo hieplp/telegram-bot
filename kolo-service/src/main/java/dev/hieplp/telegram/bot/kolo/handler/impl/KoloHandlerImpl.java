@@ -1,15 +1,12 @@
 package dev.hieplp.telegram.bot.kolo.handler.impl;
 
 import dev.hieplp.telegram.bot.common.handler.BaseHandler;
-import dev.hieplp.telegram.bot.kolo.config.Profile;
 import dev.hieplp.telegram.bot.kolo.handler.KoloHandler;
 import dev.hieplp.telegram.bot.kolo.service.KoloService;
 import dev.hieplp.telegram.bot.kolo.service.impl.KoloServiceImpl;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.Message;
 import lombok.extern.slf4j.Slf4j;
-
-import java.util.List;
 
 @Slf4j
 public class KoloHandlerImpl extends BaseHandler implements KoloHandler {
@@ -22,7 +19,7 @@ public class KoloHandlerImpl extends BaseHandler implements KoloHandler {
     }
 
     @Override
-    public void handleRegister(Message<List<Profile>> msg) {
+    public void handleRegister(Message<String> msg) {
         log.info("Handle profile register: {}", msg.body());
         this.service.register(msg.body());
         success(msg);

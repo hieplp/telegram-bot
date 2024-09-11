@@ -9,7 +9,7 @@ docker build -t hieplp/blum-bot:latest .
 ```
 
 ```
-`docker push hieplp/blum-bot:latest
+docker push hieplp/blum-bot:latest
 ````
 
 ```

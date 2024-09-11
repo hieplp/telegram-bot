@@ -9,9 +9,9 @@
         </Property>
     </Properties>
     <Appenders>
-        <RollingFile name="blum-service-error"
-                     fileName="${log-path}/blum-service-error.log"
-                     filePattern="${backup-log-path}/blum-service-error-%d{yyyy-MMM-dd}-%i.log.gz"
+        <RollingFile name="kolo-service-error"
+                     fileName="${log-path}/kolo-service-error.log"
+                     filePattern="${backup-log-path}/kolo-service-error-%d{yyyy-MMM-dd}-%i.log.gz"
                      immediateFlush="true" append="true">
             <PatternLayout>
                 <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] [%t] %c{10} [%L] - %msg%n</pattern>
@@ -21,9 +21,9 @@
                 <SizeBasedTriggeringPolicy size="50 MB"/>
             </Policies>
         </RollingFile>
-        <RollingFile name="blum-service-debug"
-                     fileName="${log-path}/blum-service-debug.log"
-                     filePattern="${backup-log-path}/blum-service-debug-%d{yyyy-MMM-dd}-%i.log.gz"
+        <RollingFile name="kolo-service-debug"
+                     fileName="${log-path}/kolo-service-debug.log"
+                     filePattern="${backup-log-path}/kolo-service-debug-%d{yyyy-MMM-dd}-%i.log.gz"
                      immediateFlush="true" append="true">
             <PatternLayout>
                 <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] [%t] %c{10} [%L] - %msg%n</pattern>
@@ -33,9 +33,9 @@
                 <SizeBasedTriggeringPolicy size="50 MB"/>
             </Policies>
         </RollingFile>
-        <RollingFile name="blum-service-info"
-                     fileName="${log-path}/blum-service-info.log"
-                     filePattern="${backup-log-path}/blum-service-info-%d{yyyy-MMM-dd}-%i.log.gz"
+        <RollingFile name="kolo-service-info"
+                     fileName="${log-path}/kolo-service-info.log"
+                     filePattern="${backup-log-path}/kolo-service-info-%d{yyyy-MMM-dd}-%i.log.gz"
                      immediateFlush="true" append="true">
             <PatternLayout>
                 <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] [%t] %c{10} [%L] - %msg%n</pattern>
@@ -45,9 +45,9 @@
                 <SizeBasedTriggeringPolicy size="50 MB"/>
             </Policies>
         </RollingFile>
-        <RollingFile name="blum-service-trace"
-                     fileName="${log-path}/blum-service-trace.log"
-                     filePattern="${backup-log-path}/blum-service-trace-%d{yyyy-MMM-dd}-%i.log.gz"
+        <RollingFile name="kolo-service-trace"
+                     fileName="${log-path}/kolo-service-trace.log"
+                     filePattern="${backup-log-path}/kolo-service-trace-%d{yyyy-MMM-dd}-%i.log.gz"
                      immediateFlush="true" append="true">
             <PatternLayout>
                 <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] [%t] %c{10} [%L] - %msg%n</pattern>
@@ -69,10 +69,10 @@
         <Logger name="org.mongodb" level="error"/>
         <Root level="debug">
             <AppenderRef ref="Console"/>
-            <AppenderRef ref="blum-service-error" level="error"/>
-            <AppenderRef ref="blum-service-info" level="info"/>
-            <AppenderRef ref="blum-service-debug" level="debug"/>
-            <AppenderRef ref="blum-service-trace" level="trace"/>
+            <AppenderRef ref="kolo-service-error" level="error"/>
+            <AppenderRef ref="kolo-service-info" level="info"/>
+            <AppenderRef ref="kolo-service-debug" level="debug"/>
+            <AppenderRef ref="kolo-service-trace" level="trace"/>
         </Root>
 
     </Loggers>
