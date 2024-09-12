@@ -50,12 +50,16 @@ public class BlumServiceImpl implements BlumService {
 
     private static final String T_SOCIAL_SUBSCRIPTION = "SOCIAL_SUBSCRIPTION";
 
-    private static final int MIN_POINTS = 320;
-    private static final int MAX_POINTS = 400;
+    private static final int MIN_POINTS = 250;
+    private static final int MAX_POINTS = 300;
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     private final Vertx vertx;
 
     private final ConfigService configService = new ConfigServiceImpl();
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     @Override
     public void register(String gameId) {

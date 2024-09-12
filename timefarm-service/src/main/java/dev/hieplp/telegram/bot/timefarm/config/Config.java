@@ -1,14 +1,14 @@
 package dev.hieplp.telegram.bot.timefarm.config;
 
-import dev.hieplp.telegram.bot.common.model.BaseProxy;
+import dev.hieplp.telegram.bot.common.model.CommonConfig;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
-import java.util.List;
-
+@EqualsAndHashCode(callSuper = true)
 @Data
-public class Config {
-    private Boolean runInstantly;
+public class Config extends CommonConfig {
     private Integer durationInMinutes;
-    private List<Profile> profiles;
-    private List<BaseProxy> proxies;
+    private Integer taskDurationInMinutes;
+    private Integer checkinDurationInMinutes;
+    private Integer upgradeDurationInMinutes;
 }

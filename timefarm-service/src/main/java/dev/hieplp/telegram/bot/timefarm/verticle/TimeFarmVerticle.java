@@ -10,9 +10,10 @@ import io.vertx.core.Promise;
 import io.vertx.core.eventbus.EventBus;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+
+import static dev.hieplp.telegram.bot.common.util.VerticleUtil.EVENT_REGISTER;
 
 @Slf4j
 public class TimeFarmVerticle extends WorkerVerticle<Config> {
@@ -43,13 +44,20 @@ public class TimeFarmVerticle extends WorkerVerticle<Config> {
 
         final var handler = new TimeFarmHandlerImpl(vertx);
 
-        eb.<List<Profile>>consumer(Event.REGISTER)
-                .handler(handler::handleRegister);
-        log.debug("Registered consumer for event: {} successfully", Event.REGISTER);
+        eb.consumer(EVENT_REGISTER, handler::handleRegister);
+        log.debug("Registered consumer for event: {} successfully", EVENT_REGISTER);
 
-        eb.<String>consumer(Event.CLAIM)
-                .handler(handler::handleClaim);
+        eb.consumer(Event.CLAIM, handler::handleClaim);
         log.debug("Registered consumer for event: {} successfully", Event.CLAIM);
+
+        eb.consumer(Event.CHECKIN, handler::handleCheckin);
+        log.debug("Registered consumer for event: {} successfully", Event.CHECKIN);
+
+        eb.consumer(Event.UPGRADE_LEVEL, handler::handleUpgradeLevel);
+        log.debug("Registered consumer for event: {} successfully", Event.UPGRADE_LEVEL);
+
+        eb.consumer(Event.CLAIM_TASKS, handler::handleClaimTasks);
+        log.debug("Registered consumer for event: {} successfully", Event.CLAIM_TASKS);
 
         return Future.succeededFuture();
     }
@@ -58,18 +66,46 @@ public class TimeFarmVerticle extends WorkerVerticle<Config> {
     protected Future<Void> producer(EventBus eb, Config config) {
         return Future.future(promise -> {
             log.info("Registering producers");
-            eb.request(Event.REGISTER, config.getProfiles())
+            eb.request(EVENT_REGISTER, config.getGameId())
                     .onSuccess(message -> {
                         log.debug("Register profiles successfully");
 
-                        // Claim all profiles instantly
-                        if (config.getRunInstantly()) {
-                            claimAll(eb, 0);
+                        // Schedule a timer to reload profiles
+                        if (config.getReloadInMinutes() > 0) {
+                            var reloadId = vertx.setPeriodic(getDelay(config.getReloadInMinutes()), (id) -> {
+                                log.info("Reload profiles with id: {}", id);
+                                eb.request(EVENT_REGISTER, config.getGameId());
+                            });
+                            log.debug("Registered timer with id: {}", reloadId);
                         }
 
                         // Schedule a timer to claim all profiles
-                        var claimId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimAll(eb, id));
-                        log.debug("Registered timer with id: {}", claimId);
+                        if (config.getDurationInMinutes() > 0) {
+                            //
+                            claimAll(eb, 0);
+
+                            //
+                            var claimId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimAll(eb, id));
+                            log.debug("Registered timer with id: {}", claimId);
+                        }
+
+                        // Schedule a timer to check in all profiles
+                        if (config.getDurationInMinutes() > 0) {
+                            var checkinId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> checkinAll(eb, id));
+                            log.debug("Registered timer with id: {}", checkinId);
+                        }
+
+                        // Schedule a timer to upgrade level all profiles
+                        if (config.getDurationInMinutes() > 0) {
+                            var upgradeLevelId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> upgradeLevelAll(eb, id));
+                            log.debug("Registered timer with id: {}", upgradeLevelId);
+                        }
+
+                        // Schedule a timer to claim tasks all profiles
+                        if (config.getDurationInMinutes() > 0) {
+                            var claimTasksId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimTasksAll(eb, id));
+                            log.debug("Registered timer with id: {}", claimTasksId);
+                        }
 
                         promise.complete();
                     })
@@ -85,6 +121,30 @@ public class TimeFarmVerticle extends WorkerVerticle<Config> {
         PROFILES.values().forEach(profile -> {
             log.debug("Send claim event for profile: {}", profile.getId());
             eb.send(Event.CLAIM, profile.getId());
+        });
+    }
+
+    private void checkinAll(EventBus eb, long id) {
+        log.info("Checkin all profiles with id: {}", id);
+        PROFILES.values().forEach(profile -> {
+            log.debug("Send checkin event for profile: {}", profile.getId());
+            eb.send(Event.CHECKIN, profile.getId());
+        });
+    }
+
+    private void upgradeLevelAll(EventBus eb, long id) {
+        log.info("Upgrade level all profiles with id: {}", id);
+        PROFILES.values().forEach(profile -> {
+            log.debug("Send upgrade level event for profile: {}", profile.getId());
+            eb.send(Event.UPGRADE_LEVEL, profile.getId());
+        });
+    }
+
+    private void claimTasksAll(EventBus eb, long id) {
+        log.info("Claim tasks all profiles with id: {}", id);
+        PROFILES.values().forEach(profile -> {
+            log.debug("Send claim tasks event for profile: {}", profile.getId());
+            eb.send(Event.CLAIM_TASKS, profile.getId());
         });
     }
 }

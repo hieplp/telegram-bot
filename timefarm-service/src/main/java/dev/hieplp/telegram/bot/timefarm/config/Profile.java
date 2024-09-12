@@ -7,6 +7,8 @@ import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import lombok.experimental.Accessors;
 
+import java.util.List;
+
 @EqualsAndHashCode(callSuper = true)
 @Data
 @Accessors(chain = true)
@@ -15,11 +17,21 @@ public class Profile extends BaseProfile {
 
     private Long nextClaimedAt = 0L;
 
-    private String firstName;
+    private Long nextCheckinAt = 0L;
 
-    private String id;
+    private Long balance = 0L;
+    private Integer level = 0;
+
+    private List<FarmLevel> farmLevels;
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    public Profile(BaseProfile profile) {
+        super(profile);
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     @JsonIgnore
     public Boolean canClaim() {
         return System.currentTimeMillis() > nextClaimedAt;
@@ -30,4 +42,15 @@ public class Profile extends BaseProfile {
         return !canClaim();
     }
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    @JsonIgnore
+    public Boolean canCheckin() {
+        return System.currentTimeMillis() > nextCheckinAt;
+    }
+
+    @JsonIgnore
+    public Boolean canNotCheckin() {
+        return !canCheckin();
+    }
 }
