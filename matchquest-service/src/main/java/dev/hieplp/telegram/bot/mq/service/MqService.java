@@ -39,4 +39,6 @@ public interface MqService {
     Future<Void> claimGame(Profile profile, Game game);
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    void claimBooster(Profile profile, String type);
 }

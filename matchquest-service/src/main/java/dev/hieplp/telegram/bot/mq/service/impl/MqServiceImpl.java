@@ -35,6 +35,7 @@ public class MqServiceImpl implements MqService {
     private static final String R_GAME_COUNT = "game_count";
     private static final String R_POINT = "point";
     private static final String R_CODE = "code";
+    private static final String R_TYPE = "type";
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -92,9 +93,11 @@ public class MqServiceImpl implements MqService {
         this.claimReward(id)
                 .onSuccess((claimRes) -> {
                     log.debug("Claim reward successfully with profile: {}", claimRes);
-                    this.startFarming(id)
+                    Future.await(this.startFarming(id)
                             .onSuccess((farmingRes) -> log.debug("Start farming successfully with profile: {}", farmingRes))
-                            .onFailure(err -> log.error("Failed to start farming: ", err));
+                            .onFailure(err -> log.error("Failed to start farming: ", err)));
+
+                    this.claimBooster(profile, "daily");
                 })
                 .onFailure(err -> log.error("Failed to claim reward: ", err));
     }
@@ -282,6 +285,15 @@ public class MqServiceImpl implements MqService {
         final var gameCount = Future.await(this.getGameRule(profile));
 
         //
+        if (gameCount == 0) {
+            log.info("No game to play");
+            return;
+        }
+
+        //
+        this.claimBooster(profile, "game");
+
+        //
         for (var i = 0; i < gameCount; i++) {
             var game = Future.await(this.playGame(profile));
             if (StringUtils.isEmpty(game.getGameId())) {
@@ -357,6 +369,27 @@ public class MqServiceImpl implements MqService {
                     })
                     .onFailure(promise::fail);
         });
+    }
+
+    @Override
+    public void claimBooster(Profile profile, String type) {
+        try {
+            log.info("Claim booster for profile: {} with type: {}", profile.getId(), type);
+            //
+            var req = new JsonObject();
+            req.put(R_UID, profile.getUid());
+            req.put(R_TYPE, type);
+            //
+            var headers = MqUtil.getHeaders(profile, req);
+            //
+            Future.await(
+                    WebUtil.post(vertx, HOST + "/daily/task/purchase", profile, headers, req)
+                            .onSuccess(buffer -> log.info("Claim booster response: {}", buffer))
+                            .onFailure(err -> log.error("Failed to claim booster: ", err))
+            );
+        } catch (Exception e) {
+            log.error("Failed to claim booster: ", e);
+        }
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
