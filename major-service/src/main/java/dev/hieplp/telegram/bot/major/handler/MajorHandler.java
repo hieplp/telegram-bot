@@ -6,7 +6,7 @@ import io.vertx.core.eventbus.Message;
 import java.util.List;
 
 public interface MajorHandler {
-    void handleRegister(Message<List<Profile>> msg);
+    void handleRegister(Message<String> msg);
 
     void handleClaimCheckin(Message<String> msg);
 

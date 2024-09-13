@@ -1,15 +1,12 @@
 package dev.hieplp.telegram.bot.major.handler.impl;
 
 import dev.hieplp.telegram.bot.common.handler.BaseHandler;
-import dev.hieplp.telegram.bot.major.config.Profile;
 import dev.hieplp.telegram.bot.major.handler.MajorHandler;
 import dev.hieplp.telegram.bot.major.service.MajorService;
 import dev.hieplp.telegram.bot.major.service.impl.MajorServiceImpl;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.Message;
 import lombok.extern.slf4j.Slf4j;
-
-import java.util.List;
 
 @Slf4j
 public class MajorHandlerImpl extends BaseHandler implements MajorHandler {
@@ -22,7 +19,7 @@ public class MajorHandlerImpl extends BaseHandler implements MajorHandler {
     }
 
     @Override
-    public void handleRegister(Message<List<Profile>> msg) {
+    public void handleRegister(Message<String> msg) {
         log.info("Handle profile register: {}", msg.body());
         this.service.register(msg.body());
         success(msg);

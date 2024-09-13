@@ -14,6 +14,8 @@ import lombok.extern.slf4j.Slf4j;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import static dev.hieplp.telegram.bot.common.util.VerticleUtil.EVENT_REGISTER;
+
 @Slf4j
 public class MajorVerticle extends WorkerVerticle<Config> {
 
@@ -43,8 +45,8 @@ public class MajorVerticle extends WorkerVerticle<Config> {
 
         final var handler = new MajorHandlerImpl(vertx);
 
-        eb.consumer(Event.REGISTER, handler::handleRegister);
-        log.debug("Registered consumer for event: {} successfully", Event.REGISTER);
+        eb.consumer(EVENT_REGISTER, handler::handleRegister);
+        log.debug("Registered consumer for event: {} successfully", EVENT_REGISTER);
 
         eb.consumer(Event.CLAIM_CHECKIN, handler::handleClaimCheckin);
         log.debug("Registered consumer for event: {} successfully", Event.CLAIM_CHECKIN);
@@ -65,30 +67,33 @@ public class MajorVerticle extends WorkerVerticle<Config> {
     protected Future<Void> producer(EventBus eb, Config config) {
         return Future.future(promise -> {
             log.info("Registering producers");
-            eb.request(Event.REGISTER, config.getProfiles())
+            eb.request(EVENT_REGISTER, config.getGameId())
                     .onSuccess(message -> {
                         log.debug("Register profiles successfully");
 
-                        // Claim all profiles instantly
-                        if (config.getRunInstantly()) {
-                            claimCheckin(eb, 0);
+                        // Schedule a timer to claim all checkins
+                        if (config.getCheckinDurationInMinutes() > 0) {
+                            var claimCheckinId = vertx.setPeriodic(getDelay(config.getCheckinDurationInMinutes()), (id) -> claimCheckin(eb, id));
+                            log.debug("Registered timer with id: {}", claimCheckinId);
                         }
 
-                        // Schedule a timer to claim all checkins
-                        var claimCheckinId = vertx.setPeriodic(getDelay(config.getCheckinDurationInMinutes()), (id) -> claimCheckin(eb, id));
-                        log.debug("Registered timer with id: {}", claimCheckinId);
-
                         // Schedule a timer to claim all tasks
-                        var claimTasksId = vertx.setPeriodic(getDelay(config.getTasksDurationInMinutes()), (id) -> claimTasks(eb, id));
-                        log.debug("Registered timer with id: {}", claimTasksId);
+                        if (config.getTasksDurationInMinutes() > 0) {
+                            var claimTasksId = vertx.setPeriodic(getDelay(config.getTasksDurationInMinutes()), (id) -> claimTasks(eb, id));
+                            log.debug("Registered timer with id: {}", claimTasksId);
+                        }
 
                         // Schedule a timer to hold coin
-                        var holdCoinId = vertx.setPeriodic(getDelay(config.getHoldCoinDurationInMinutes()), (id) -> holdCoin(eb, id));
-                        log.debug("Registered timer with id: {}", holdCoinId);
+                        if (config.getHoldCoinDurationInMinutes() > 0) {
+                            var holdCoinId = vertx.setPeriodic(getDelay(config.getHoldCoinDurationInMinutes()), (id) -> holdCoin(eb, id));
+                            log.debug("Registered timer with id: {}", holdCoinId);
+                        }
 
                         // Schedule a timer to spin roulette
-                        var spinRouletteId = vertx.setPeriodic(getDelay(config.getSpinRouletteDurationInMinutes()), (id) -> spinRoulette(eb, id));
-                        log.debug("Registered timer with id: {}", spinRouletteId);
+                        if (config.getSpinRouletteDurationInMinutes() > 0) {
+                            var spinRouletteId = vertx.setPeriodic(getDelay(config.getSpinRouletteDurationInMinutes()), (id) -> spinRoulette(eb, id));
+                            log.debug("Registered timer with id: {}", spinRouletteId);
+                        }
 
                         promise.complete();
                     })

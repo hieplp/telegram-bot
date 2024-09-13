@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface MajorService {
 
-    void register(List<Profile> profiles);
+    void register(String gameId);
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

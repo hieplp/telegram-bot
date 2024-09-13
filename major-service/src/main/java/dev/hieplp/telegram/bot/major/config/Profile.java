@@ -22,6 +22,12 @@ public class Profile extends BaseProfile {
     private Long nextSpinRouletteAt = 0L;
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    public Profile(BaseProfile profile) {
+        super(profile);
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     @JsonIgnore
     public Boolean canCheckin() {
         return System.currentTimeMillis() >= nextCheckinAt;

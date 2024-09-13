@@ -3,7 +3,9 @@ package dev.hieplp.telegram.bot.agent301.service.impl;
 import dev.hieplp.telegram.bot.agent301.config.Profile;
 import dev.hieplp.telegram.bot.agent301.service.Agent301Service;
 import dev.hieplp.telegram.bot.agent301.util.Agent301Util;
+import dev.hieplp.telegram.bot.common.constants.StatusCode;
 import dev.hieplp.telegram.bot.common.exception.NotFoundException;
+import dev.hieplp.telegram.bot.common.model.BaseResponse;
 import dev.hieplp.telegram.bot.common.service.ConfigService;
 import dev.hieplp.telegram.bot.common.service.impl.ConfigServiceImpl;
 import dev.hieplp.telegram.bot.common.util.ThreadUtil;
@@ -111,6 +113,13 @@ public class Agent301ServiceImpl implements Agent301Service {
                     })
                     .onFailure(throwable -> {
                         log.error("Error while getting user info", throwable);
+
+                        var res = new BaseResponse(throwable.getMessage());
+                        if (StatusCode.INTERNAL_SERVER_ERROR.equals(res.getStatusCode())){
+                            log.warn("Remove profile: {} because of unauthorized", id);
+                            PROFILES.remove(id);
+                        }
+
                         promise.fail(throwable);
                     });
         });

@@ -1,5 +1,9 @@
 package dev.hieplp.telegram.bot.major.service.impl;
 
+import dev.hieplp.telegram.bot.common.constants.StatusCode;
+import dev.hieplp.telegram.bot.common.model.BaseResponse;
+import dev.hieplp.telegram.bot.common.service.ConfigService;
+import dev.hieplp.telegram.bot.common.service.impl.ConfigServiceImpl;
 import dev.hieplp.telegram.bot.common.util.RandomUtil;
 import dev.hieplp.telegram.bot.common.util.ThreadUtil;
 import dev.hieplp.telegram.bot.common.util.WebUtil;
@@ -32,14 +36,39 @@ public class MajorServiceImpl implements MajorService {
     private static final String R_TITLE = "title";
     private static final String R_COINS = "coins";
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     private final Vertx vertx;
 
+    private final ConfigService configService = new ConfigServiceImpl();
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     @Override
-    public void register(List<Profile> profiles) {
-        log.info("Register profiles: {}", profiles);
-        profiles.forEach(this::save);
-        log.debug("Registered profiles: {}", PROFILES);
+    public void register(String gameId) {
+        log.info("Register game: {}", gameId);
+        var config = Future.await(configService.getConfig(vertx, gameId));
+        config.getProfiles().forEach(baseProfile -> {
+            if (PROFILES.containsKey(baseProfile.getId())) {
+                log.info("Profile: {} already registered", baseProfile.getId());
+                if (baseProfile.getQueryId().equalsIgnoreCase(PROFILES.get(baseProfile.getId()).getQueryId())) {
+                    log.info("Profile: {} already registered with same query id", baseProfile.getId());
+                } else {
+                    log.warn("Profile: {} already registered with different query id", baseProfile.getId());
+                    var profile = PROFILES.get(baseProfile.getId());
+                    profile.setQueryId(baseProfile.getQueryId());
+                    profile.setAccessExpiredAt(0L);
+                    this.save(profile);
+                }
+            } else {
+                var profile = new Profile(baseProfile);
+                PROFILES.put(profile.getId(), profile);
+            }
+        });
+        log.debug("Profiles: {}", PROFILES);
     }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     @Override
     public Future<Profile> login(String id) {
@@ -80,7 +109,17 @@ public class MajorServiceImpl implements MajorService {
                         //
                         promise.complete(profile);
                     })
-                    .onFailure(promise::fail);
+                    .onFailure(err -> {
+                        log.error("Login failed: ", err);
+
+                        var res = new BaseResponse(err.getMessage());
+                        if (StatusCode.UNAUTHORIZED.equals(res.getStatusCode())) {
+                            log.warn("Remove profile: {} because of unauthorized", profile.getId());
+                            PROFILES.remove(profile.getId());
+                        }
+
+                        promise.fail(err);
+                    });
         });
     }
 
@@ -248,7 +287,7 @@ public class MajorServiceImpl implements MajorService {
         var headers = MajorUtil.getHeaders(profile, payload);
 
         //
-        WebUtil.post(vertx, HOST + "/roulette", profile, headers, payload)
+        WebUtil.post(vertx, HOST + "/roulette/", profile, headers, payload)
                 .onSuccess(buffer -> {
                     log.info("Spin roulette successfully: {}", buffer);
                     profile.setNextSpinRouletteAt(System.currentTimeMillis() + Duration.ofHours(8).toMillis());
