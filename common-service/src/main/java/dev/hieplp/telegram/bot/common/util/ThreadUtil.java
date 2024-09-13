@@ -15,6 +15,10 @@ public class ThreadUtil {
         }
     }
 
+    public static void sleep(int seconds) {
+        sleep(Duration.ofSeconds(seconds).toMillis());
+    }
+
     public static void sleepSeconds(long seconds) {
         log.debug("Sleeping for {} seconds", seconds);
         sleep(Duration.ofSeconds(seconds).toMillis());

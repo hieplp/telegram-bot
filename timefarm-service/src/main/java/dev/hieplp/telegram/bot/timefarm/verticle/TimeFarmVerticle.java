@@ -90,20 +90,20 @@ public class TimeFarmVerticle extends WorkerVerticle<Config> {
                         }
 
                         // Schedule a timer to check in all profiles
-                        if (config.getDurationInMinutes() > 0) {
-                            var checkinId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> checkinAll(eb, id));
+                        if (config.getCheckinDurationInMinutes() > 0) {
+                            var checkinId = vertx.setPeriodic(getDelay(config.getCheckinDurationInMinutes()), (id) -> checkinAll(eb, id));
                             log.debug("Registered timer with id: {}", checkinId);
                         }
 
                         // Schedule a timer to upgrade level all profiles
-                        if (config.getDurationInMinutes() > 0) {
-                            var upgradeLevelId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> upgradeLevelAll(eb, id));
+                        if (config.getUpgradeDurationInMinutes() > 0) {
+                            var upgradeLevelId = vertx.setPeriodic(getDelay(config.getUpgradeDurationInMinutes()), (id) -> upgradeLevelAll(eb, id));
                             log.debug("Registered timer with id: {}", upgradeLevelId);
                         }
 
                         // Schedule a timer to claim tasks all profiles
-                        if (config.getDurationInMinutes() > 0) {
-                            var claimTasksId = vertx.setPeriodic(getDelay(config.getDurationInMinutes()), (id) -> claimTasksAll(eb, id));
+                        if (config.getTaskDurationInMinutes() > 0) {
+                            var claimTasksId = vertx.setPeriodic(getDelay(config.getTaskDurationInMinutes()), (id) -> claimTasksAll(eb, id));
                             log.debug("Registered timer with id: {}", claimTasksId);
                         }
 
