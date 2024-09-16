@@ -49,6 +49,8 @@ public class ClaytonServiceImpl implements ClaytonService {
         this.vertx = vertx;
     }
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     @Override
     public void register(String gameId) {
         log.info("Register game: {}", gameId);
@@ -72,6 +74,8 @@ public class ClaytonServiceImpl implements ClaytonService {
         });
         log.debug("Profiles: {}", PROFILES);
     }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     @Override
     public Future<Profile> login(String id, boolean isClaim) {
@@ -206,6 +210,8 @@ public class ClaytonServiceImpl implements ClaytonService {
         });
     }
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     @Override
     public void checkin(String id) {
         log.info("Checkin profile: {}", id);
@@ -237,6 +243,8 @@ public class ClaytonServiceImpl implements ClaytonService {
                     .onFailure(promise::fail);
         });
     }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     @Override
     public void playGame512(String id) {
