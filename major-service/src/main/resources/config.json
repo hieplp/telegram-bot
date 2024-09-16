@@ -1,10 +1,12 @@
 {
-  "gameId": "68af862d-b99a-4aba-a583-d12e05c498de",
+  "gameId": "eb357b48-be8d-4b2c-a426-bb9882d09b4d",
   "confApiHost": "https://api-airdrop.hieplp.dev",
   "reloadInMinutes": 1440,
   "durationInMinutes": 1,
   "checkinDurationInMinutes": 480,
   "tasksDurationInMinutes": 480,
   "holdCoinDurationInMinutes": 120,
-  "spinRouletteDurationInMinutes": 120
+  "spinRouletteDurationInMinutes": 120,
+  "swipeCoinDurationInMinutes": 120,
+  "puzzleDurovDurationInMinutes": 120
 }

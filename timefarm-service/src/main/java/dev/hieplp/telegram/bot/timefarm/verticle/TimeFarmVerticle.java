@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.timefarm.verticle;
 
+import dev.hieplp.telegram.bot.common.util.VerticleUtil;
 import dev.hieplp.telegram.bot.common.verticle.WorkerVerticle;
 import dev.hieplp.telegram.bot.timefarm.config.Config;
 import dev.hieplp.telegram.bot.timefarm.config.Event;
@@ -58,6 +59,9 @@ public class TimeFarmVerticle extends WorkerVerticle<Config> {
 
         eb.consumer(Event.CLAIM_TASKS, handler::handleClaimTasks);
         log.debug("Registered consumer for event: {} successfully", Event.CLAIM_TASKS);
+
+        // Publish a web server
+        VerticleUtil.startApi(vertx, config().mapTo(Config.class));
 
         return Future.succeededFuture();
     }

@@ -52,4 +52,18 @@ public class MajorHandlerImpl extends BaseHandler implements MajorHandler {
         this.service.spinRoulette(msg.body());
         success(msg);
     }
+
+    @Override
+    public void handleSwipeCoin(Message<String> msg) {
+        log.info("Handle profile swipe coin: {}", msg.body());
+        this.service.swipeCoin(msg.body());
+        success(msg);
+    }
+
+    @Override
+    public void handlePuzzleDurov(Message<String> msg) {
+        log.info("Handle profile puzzle durov: {}", msg.body());
+        this.service.puzzleDurov(msg.body());
+        success(msg);
+    }
 }

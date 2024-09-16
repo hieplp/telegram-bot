@@ -1,18 +1,19 @@
 package dev.hieplp.telegram.bot.major.config;
 
-import dev.hieplp.telegram.bot.common.model.BaseProxy;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import dev.hieplp.telegram.bot.common.model.CommonConfig;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.util.List;
-
 @EqualsAndHashCode(callSuper = true)
 @Data
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Config extends CommonConfig {
     private Integer durationInMinutes;
     private Integer checkinDurationInMinutes;
     private Integer tasksDurationInMinutes;
     private Integer holdCoinDurationInMinutes;
     private Integer spinRouletteDurationInMinutes;
+    private Integer swipeCoinDurationInMinutes;
+    private Integer puzzleDurovDurationInMinutes;
 }

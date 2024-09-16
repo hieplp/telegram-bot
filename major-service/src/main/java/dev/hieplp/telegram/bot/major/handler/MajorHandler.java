@@ -1,9 +1,6 @@
 package dev.hieplp.telegram.bot.major.handler;
 
-import dev.hieplp.telegram.bot.major.config.Profile;
 import io.vertx.core.eventbus.Message;
-
-import java.util.List;
 
 public interface MajorHandler {
     void handleRegister(Message<String> msg);
@@ -15,4 +12,8 @@ public interface MajorHandler {
     void handleHoldCoin(Message<String> msg);
 
     void handleSpinRoulette(Message<String> msg);
+
+    void handleSwipeCoin(Message<String> msg);
+
+    void handlePuzzleDurov(Message<String> msg);
 }

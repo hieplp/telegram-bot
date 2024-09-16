@@ -13,9 +13,11 @@ import dev.hieplp.telegram.bot.major.service.MajorService;
 import dev.hieplp.telegram.bot.major.util.MajorUtil;
 import io.vertx.core.Future;
 import io.vertx.core.Vertx;
+import io.vertx.core.buffer.Buffer;
 import io.vertx.core.json.JsonObject;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.tuple.Pair;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -34,7 +36,11 @@ public class MajorServiceImpl implements MajorService {
     private static final String R_ACCESS_TOKEN = "access_token";
     private static final String R_TASK_ID = "task_id";
     private static final String R_TITLE = "title";
+    private static final String R_TYPE = "type";
+    private static final String R_IS_COMPLETED = "is_completed";
     private static final String R_COINS = "coins";
+
+    private static Pair<String, String[]> DUROV = Pair.of("durov", new String[4]);
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -47,7 +53,17 @@ public class MajorServiceImpl implements MajorService {
     @Override
     public void register(String gameId) {
         log.info("Register game: {}", gameId);
+
         var config = Future.await(configService.getConfig(vertx, gameId));
+
+        var configMap = Buffer.buffer(config.getConfig()).toJsonObject();
+
+        // Durov
+        var durovStr = configMap.getString("puzzleDurov");
+        var durovVal = durovStr.split("\\|");
+        DUROV = Pair.of(durovVal[0], durovVal[1].split(","));
+
+        //
         config.getProfiles().forEach(baseProfile -> {
             if (PROFILES.containsKey(baseProfile.getId())) {
                 log.info("Profile: {} already registered", baseProfile.getId());
@@ -182,15 +198,22 @@ public class MajorServiceImpl implements MajorService {
         allTasks.addAll(falseTasks);
 
         //
-        allTasks.forEach(task -> {
-            log.debug("Check task: {}", task.getTitle());
-            Future.await(this.claimTask(profile, task)
-                    .onSuccess(v -> log.info("Claim task successfully: {}", task))
-                    .onFailure(throwable -> log.error("Claim task failed: {}", task, throwable)));
-            ThreadUtil.sleep(Duration.ofSeconds(15).toMillis());
-        });
+        var ignoredMap = List.of("code", "boost", "ton_transaction", "donate", "referral");
 
+        //
+        allTasks
+                .stream()
+                .filter(task -> !ignoredMap.contains(task.getType()))
+                .filter(task -> !task.getStatus())
+                .forEach(task -> {
+                    log.debug("Check task: {}", task.getTitle());
+                    Future.await(this.claimTask(profile, task)
+                            .onSuccess(v -> log.info("Claim task successfully: {}", task))
+                            .onFailure(throwable -> log.error("Claim task failed: {}", task, throwable)));
+                    ThreadUtil.sleep(Duration.ofSeconds(15).toMillis());
+                });
         log.info("All tasks claimed successfully: {}", profile.getId());
+
         //
         profile.setNextTaskAt(System.currentTimeMillis() + Duration.ofDays(1).toMillis());
         this.save(profile);
@@ -210,6 +233,8 @@ public class MajorServiceImpl implements MajorService {
                                 .map(js -> Task.builder()
                                         .taskId(js.getString(R_ID))
                                         .title(js.getString(R_TITLE))
+                                        .type(js.getString(R_TYPE))
+                                        .status(js.getBoolean(R_IS_COMPLETED))
                                         .build())
                                 .toList();
                         promise.complete(list);
@@ -294,6 +319,66 @@ public class MajorServiceImpl implements MajorService {
                     this.save(profile);
                 })
                 .onFailure(throwable -> log.error("Spin roulette failed: ", throwable));
+    }
+
+    @Override
+    public void swipeCoin(String id) {
+        log.info("Swipe coin with id: {}", id);
+
+        var profile = Future.await(this.login(id));
+
+        if (profile.canNotSwipeCoin()) {
+            log.warn("Can not swipe coin: {} and nextSwipeCoinAt: {}", profile, profile.getNextSwipeCoinAt());
+            return;
+        }
+
+        var payload = new JsonObject();
+        payload.put("coins", RandomUtil.randomInt(1000, 1200));
+
+        var headers = MajorUtil.getHeaders(profile, payload);
+
+        WebUtil.post(vertx, HOST + "/swipe_coin/", profile, headers, payload)
+                .onSuccess(buffer -> {
+                    log.info("Swipe coin successfully: {}", buffer);
+                    profile.setNextSwipeCoinAt(System.currentTimeMillis() + Duration.ofHours(8).toMillis());
+                    this.save(profile);
+                })
+                .onFailure(throwable -> log.error("Swipe coin failed: ", throwable));
+    }
+
+    @Override
+    public void puzzleDurov(String id) {
+        log.info("Puzzle durov with id: {}", id);
+
+        //
+        var currentDay = MajorUtil.today();
+        if (!currentDay.equals(DUROV.getKey())) {
+            log.warn("Durov puzzle is not available today: {}", currentDay);
+            return;
+        }
+
+        var profile = Future.await(this.login(id));
+
+        if (profile.canNotPuzzleDurov()) {
+            log.warn("Can not puzzle durov: {} and nextPuzzleDurovAt: {}", profile, profile.getNextPuzzleDurovAt());
+            return;
+        }
+
+        var payload = new JsonObject();
+        payload.put("choice_1", DUROV.getRight()[0]);
+        payload.put("choice_2", DUROV.getRight()[1]);
+        payload.put("choice_3", DUROV.getRight()[2]);
+        payload.put("choice_4", DUROV.getRight()[3]);
+
+        var headers = MajorUtil.getHeaders(profile, payload);
+
+        WebUtil.post(vertx, HOST + "/durov/", profile, headers, payload)
+                .onSuccess(buffer -> {
+                    log.info("Puzzle durov successfully: {}", buffer);
+                    profile.setNextPuzzleDurovAt(System.currentTimeMillis() + Duration.ofHours(24).toMillis());
+                    this.save(profile);
+                })
+                .onFailure(throwable -> log.error("Puzzle durov failed: ", throwable));
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

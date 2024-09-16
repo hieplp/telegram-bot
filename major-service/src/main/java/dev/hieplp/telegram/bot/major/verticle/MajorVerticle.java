@@ -1,6 +1,7 @@
 package dev.hieplp.telegram.bot.major.verticle;
 
 
+import dev.hieplp.telegram.bot.common.util.VerticleUtil;
 import dev.hieplp.telegram.bot.common.verticle.WorkerVerticle;
 import dev.hieplp.telegram.bot.major.config.Config;
 import dev.hieplp.telegram.bot.major.config.Event;
@@ -60,6 +61,15 @@ public class MajorVerticle extends WorkerVerticle<Config> {
         eb.consumer(Event.SPIN_ROULETTE, handler::handleSpinRoulette);
         log.debug("Registered consumer for event: {} successfully", Event.SPIN_ROULETTE);
 
+        eb.consumer(Event.SWIPE_COIN, handler::handleSwipeCoin);
+        log.debug("Registered consumer for event: {} successfully", Event.SWIPE_COIN);
+
+        eb.consumer(Event.PUZZLE_DUROV, handler::handlePuzzleDurov);
+        log.debug("Registered consumer for event: {} successfully", Event.PUZZLE_DUROV);
+
+        // Publish web server
+        VerticleUtil.startApi(vertx, config().mapTo(Config.class));
+
         return Future.succeededFuture();
     }
 
@@ -93,6 +103,18 @@ public class MajorVerticle extends WorkerVerticle<Config> {
                         if (config.getSpinRouletteDurationInMinutes() > 0) {
                             var spinRouletteId = vertx.setPeriodic(getDelay(config.getSpinRouletteDurationInMinutes()), (id) -> spinRoulette(eb, id));
                             log.debug("Registered timer with id: {}", spinRouletteId);
+                        }
+
+                        // Schedule a timer to swipe coin
+                        if (config.getSwipeCoinDurationInMinutes() > 0) {
+                            var swipeCoinId = vertx.setPeriodic(getDelay(config.getSwipeCoinDurationInMinutes()), (id) -> swipeCoin(eb, id));
+                            log.debug("Registered timer with id: {}", swipeCoinId);
+                        }
+
+                        // Schedule a timer to puzzle durov
+                        if (config.getPuzzleDurovDurationInMinutes() > 0) {
+                            var puzzleDurovId = vertx.setPeriodic(getDelay(config.getPuzzleDurovDurationInMinutes()), (id) -> puzzleDurov(eb, id));
+                            log.debug("Registered timer with id: {}", puzzleDurovId);
                         }
 
                         promise.complete();
@@ -133,6 +155,22 @@ public class MajorVerticle extends WorkerVerticle<Config> {
         PROFILES.values().forEach(profile -> {
             log.debug("Send spin roulette event for profile: {}", profile.getId());
             eb.send(Event.SPIN_ROULETTE, profile.getId());
+        });
+    }
+
+    private void swipeCoin(EventBus eb, long id) {
+        log.info("Swipe coin all profiles with id: {}", id);
+        PROFILES.values().forEach(profile -> {
+            log.debug("Send swipe coin event for profile: {}", profile.getId());
+            eb.send(Event.SWIPE_COIN, profile.getId());
+        });
+    }
+
+    private void puzzleDurov(EventBus eb, long id) {
+        log.info("Puzzle durov all profiles with id: {}", id);
+        PROFILES.values().forEach(profile -> {
+            log.debug("Send puzzle durov event for profile: {}", profile.getId());
+            eb.send(Event.PUZZLE_DUROV, profile.getId());
         });
     }
 }

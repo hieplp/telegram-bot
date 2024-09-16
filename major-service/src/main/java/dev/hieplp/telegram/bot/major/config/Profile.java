@@ -21,6 +21,10 @@ public class Profile extends BaseProfile {
 
     private Long nextSpinRouletteAt = 0L;
 
+    private Long nextSwipeCoinAt = 0L;
+
+    private Long nextPuzzleDurovAt = 0L;
+
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     public Profile(BaseProfile profile) {
@@ -72,6 +76,30 @@ public class Profile extends BaseProfile {
     @JsonIgnore
     public Boolean canNotSpinRoulette() {
         return !canSpinRoulette();
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    @JsonIgnore
+    public Boolean canSwipeCoin() {
+        return System.currentTimeMillis() >= nextSwipeCoinAt;
+    }
+
+    @JsonIgnore
+    public Boolean canNotSwipeCoin() {
+        return !canSwipeCoin();
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    @JsonIgnore
+    public Boolean canPuzzleDurov() {
+        return System.currentTimeMillis() >= nextPuzzleDurovAt;
+    }
+
+    @JsonIgnore
+    public Boolean canNotPuzzleDurov() {
+        return !canPuzzleDurov();
     }
 
 }

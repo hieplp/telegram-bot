@@ -4,6 +4,7 @@ import dev.hieplp.telegram.bot.agent301.config.Config;
 import dev.hieplp.telegram.bot.agent301.config.Event;
 import dev.hieplp.telegram.bot.agent301.config.Profile;
 import dev.hieplp.telegram.bot.agent301.handle.impl.Agent301HandlerImpl;
+import dev.hieplp.telegram.bot.common.util.VerticleUtil;
 import dev.hieplp.telegram.bot.common.verticle.WorkerVerticle;
 import io.vertx.core.Future;
 import io.vertx.core.Promise;
@@ -52,6 +53,9 @@ public class Agent301Verticle extends WorkerVerticle<Config> {
 
         eb.consumer(Event.CLAIM_TASKS, handler::handleClaimTasks);
         log.debug("Registered consumer for event: {} successfully", Event.CLAIM_TASKS);
+
+        // Publish a web server
+        VerticleUtil.startApi(vertx, config().mapTo(Config.class));
 
         return Future.succeededFuture();
     }

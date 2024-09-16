@@ -34,4 +34,8 @@ public interface MajorService {
 
     void spinRoulette(String id);
 
+    void swipeCoin(String id);
+
+    void puzzleDurov(String id);
+
 }

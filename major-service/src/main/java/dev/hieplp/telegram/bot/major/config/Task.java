@@ -8,4 +8,6 @@ import lombok.Data;
 public class Task {
     private String taskId;
     private String title;
+    private String type;
+    private Boolean status;
 }

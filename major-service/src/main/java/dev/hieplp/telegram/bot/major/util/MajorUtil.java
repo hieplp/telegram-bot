@@ -7,6 +7,8 @@ import io.vertx.core.buffer.Buffer;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 
+import java.text.SimpleDateFormat;
+
 public class MajorUtil {
     public static MultiMap getHeaders() {
         final var headers = MultiMap.caseInsensitiveMultiMap();
@@ -54,4 +56,8 @@ public class MajorUtil {
         return new JsonArray(buffer);
     }
 
+    public static String today() {
+        var simpleDateFormat = new SimpleDateFormat("yyyyMMdd");
+        return simpleDateFormat.format(System.currentTimeMillis());
+    }
 }
