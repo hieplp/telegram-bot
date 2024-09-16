@@ -22,8 +22,6 @@ public abstract class BaseVerticle extends AbstractVerticle {
         return Future.succeededFuture();
     }
 
-    public static Map<String, BaseProxy> PROXIES = new ConcurrentHashMap<>();
-
     protected DeploymentOptions getDefaultDeploymentOptions() {
         return new DeploymentOptions()
                 .setConfig(config())
