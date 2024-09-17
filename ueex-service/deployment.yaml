@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ueex-bot-deployment
+  namespace: aws-2-2
+  labels:
+    app: ueex-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ueex-bot
+  template:
+    metadata:
+      labels:
+        app: ueex-bot
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: ip-172-31-40-68
+      containers:
+        - name: ueex-bot
+          image: hieplp/ueex-bot:latest
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config-volume
+              mountPath: /opt/verticles/config.json
+              subPath: config.json
+          env:
+            - name: CONFIG_FILE
+              value: config.json
+      volumes:
+        - name: config-volume
+          configMap:
+            name: ueex-bot-config
