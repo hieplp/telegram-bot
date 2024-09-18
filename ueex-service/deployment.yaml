@@ -2,7 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ueex-bot-deployment
-  namespace: aws-2-2
   labels:
     app: ueex-bot
 spec:
@@ -15,8 +14,13 @@ spec:
       labels:
         app: ueex-bot
     spec:
-      nodeSelector:
-        kubernetes.io/hostname: ip-172-31-40-68
+      dnsPolicy: ClusterFirst
+      dnsConfig:
+        nameservers:
+          - 1.1.1.1
+          - 1.0.0.1
+        searches:
+          - cluster.local
       containers:
         - name: ueex-bot
           image: hieplp/ueex-bot:latest

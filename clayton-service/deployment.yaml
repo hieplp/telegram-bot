@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clayton-bot-deployment
+  labels:
+    app: clayton-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: clayton-bot
+  template:
+    metadata:
+      labels:
+        app: clayton-bot
+    spec:
+      dnsPolicy: ClusterFirst
+      dnsConfig:
+        nameservers:
+          - 1.1.1.1
+          - 1.0.0.1
+        searches:
+          - cluster.local
+      nodeSelector:
+        kubernetes.io/hostname: ip-172-31-19-44
+      containers:
+        - name: clayton-bot
+          image: hieplp/clayton-bot:latest
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config-volume
+              mountPath: /opt/verticles/config.json
+              subPath: config.json
+          env:
+            - name: CONFIG_FILE
+              value: config.json
+      volumes:
+        - name: config-volume
+          configMap:
+            name: clayton-bot-config
