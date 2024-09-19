@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pocketfi-bot-config
+data:
+  config.json: |
+    {
+      "gameId": "87c5ea2f-610f-49cf-8711-ad55b7c9b767",
+      "confApiHost": "https://api-airdrop.hieplp.dev",
+      "reloadInMinutes": 1440,
+      "durationInMinutes": 60
+    }

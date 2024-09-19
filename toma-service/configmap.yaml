@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: toma-bot-config
+data:
+  config.json: |
+    {
+      "gameId": "68af862d-b99a-4aba-a583-d12e05c498de",
+      "confApiHost": "https://api-airdrop.hieplp.dev",
+      "reloadInMinutes": 1440,
+      "durationInMinutes": 30,
+      "playDurationInMinutes": 1440,
+      "checkinDurationInMinutes": 1440
+    }

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: toma-bot-deployment
+  labels:
+    app: toma-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: toma-bot
+  template:
+    metadata:
+      labels:
+        app: toma-bot
+    spec:
+      dnsPolicy: ClusterFirst
+      containers:
+        - name: toma-bot
+          image: hieplp/toma-bot:latest
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config-volume
+              mountPath: /opt/verticles/config.json
+              subPath: config.json
+          env:
+            - name: CONFIG_FILE
+              value: config.json
+      volumes:
+        - name: config-volume
+          configMap:
+            name: toma-bot-config

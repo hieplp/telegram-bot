@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mq-bot-deployment
+  labels:
+    app: mq-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mq-bot
+  template:
+    metadata:
+      labels:
+        app: mq-bot
+    spec:
+      dnsPolicy: ClusterFirst
+      containers:
+        - name: mq-bot
+          image: hieplp/mq-bot:latest
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config-volume
+              mountPath: /opt/verticles/config.json
+              subPath: config.json
+          env:
+            - name: CONFIG_FILE
+              value: config.json
+      volumes:
+        - name: config-volume
+          configMap:
+            name: mq-bot-config

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: major-bot-deployment
+  labels:
+    app: major-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: major-bot
+  template:
+    metadata:
+      labels:
+        app: major-bot
+    spec:
+      dnsPolicy: ClusterFirst
+      containers:
+        - name: major-bot
+          image: hieplp/major-bot:latest
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config-volume
+              mountPath: /opt/verticles/config.json
+              subPath: config.json
+          env:
+            - name: CONFIG_FILE
+              value: config.json
+      volumes:
+        - name: config-volume
+          configMap:
+            name: major-bot-config

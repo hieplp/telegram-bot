@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent301-bot-deployment
+  labels:
+    app: agent301-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent301-bot
+  template:
+    metadata:
+      labels:
+        app: agent301-bot
+    spec:
+      dnsPolicy: ClusterFirst
+      containers:
+        - name: agent301-bot
+          image: hieplp/agent301-bot:latest
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config-volume
+              mountPath: /opt/verticles/config.json
+              subPath: config.json
+          env:
+            - name: CONFIG_FILE
+              value: config.json
+      volumes:
+        - name: config-volume
+          configMap:
+            name: agent301-bot-config

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blum-bot-deployment
+  labels:
+    app: blum-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: blum-bot
+  template:
+    metadata:
+      labels:
+        app: blum-bot
+    spec:
+      dnsPolicy: ClusterFirst
+      containers:
+        - name: blum-bot
+          image: hieplp/blum-bot:latest
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config-volume
+              mountPath: /opt/verticles/config.json
+              subPath: config.json
+          env:
+            - name: CONFIG_FILE
+              value: config.json
+      volumes:
+        - name: config-volume
+          configMap:
+            name: blum-bot-config

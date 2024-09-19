@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: blum-bot-config
+data:
+  config.json: |
+    {
+      "gameId": "9a645791-c296-45e8-af8e-815ca5c821aa",
+      "confApiHost": "https://api-airdrop.hieplp.dev",
+      "reloadInMinutes": 1440,
+      "durationInMinutes": 30,
+      "taskDurationInMinutes": 10080,
+      "checkinDurationInMinutes": 720,
+      "playDurationInMinutes": 0
+    }

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agent301-bot-config
+data:
+  config.json: |
+    {
+      "gameId": "68af862d-b99a-4aba-a583-d12e05c498de",
+      "confApiHost": "https://api-airdrop.hieplp.dev",
+      "reloadInMinutes": 1440,
+      "durationInMinutes": 60,
+      "taskDurationInMinutes": 720
+    }

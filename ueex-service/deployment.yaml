@@ -15,12 +15,12 @@ spec:
         app: ueex-bot
     spec:
       dnsPolicy: ClusterFirst
-      dnsConfig:
-        nameservers:
-          - 1.1.1.1
-          - 1.0.0.1
-        searches:
-          - cluster.local
+#      dnsConfig:
+#        nameservers:
+#          - 1.1.1.1
+#          - 1.0.0.1
+#        searches:
+#          - cluster.local
       containers:
         - name: ueex-bot
           image: hieplp/ueex-bot:latest

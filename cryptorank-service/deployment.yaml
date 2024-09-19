@@ -15,12 +15,6 @@ spec:
         app: cryptorank-bot
     spec:
       dnsPolicy: ClusterFirst
-      dnsConfig:
-        nameservers:
-          - 1.1.1.1
-          - 1.0.0.1
-        searches:
-          - cluster.local
       containers:
         - name: cryptorank-bot
           image: hieplp/cryptorank-bot:latest

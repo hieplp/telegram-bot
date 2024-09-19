@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pocketfi-bot-deployment
+  labels:
+    app: pocketfi-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pocketfi-bot
+  template:
+    metadata:
+      labels:
+        app: pocketfi-bot
+    spec:
+      dnsPolicy: ClusterFirst
+      containers:
+        - name: pocketfi-bot
+          image: hieplp/pocketfi-bot:latest
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config-volume
+              mountPath: /opt/verticles/config.json
+              subPath: config.json
+          env:
+            - name: CONFIG_FILE
+              value: config.json
+      volumes:
+        - name: config-volume
+          configMap:
+            name: pocketfi-bot-config
