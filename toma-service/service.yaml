@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: toma-bot-service
+  labels:
+    app: toma-bot
+spec:
+  selector:
+    app: toma-bot
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: ClusterIP

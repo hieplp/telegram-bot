@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent301-bot-service
+  labels:
+    app: agent301-bot
+spec:
+  selector:
+    app: agent301-bot
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: ClusterIP

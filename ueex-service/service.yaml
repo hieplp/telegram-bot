@@ -2,13 +2,13 @@ apiVersion: v1
 kind: Service
 metadata:
   name: ueex-bot-service
-  namespace: aws-2-2
   labels:
     app: ueex-bot
 spec:
-  type: LoadBalancer
   selector:
     app: ueex-bot
   ports:
-    - port: 8080
+    - protocol: TCP
+      port: 80
       targetPort: 8080
+  type: ClusterIP

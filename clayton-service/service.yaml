@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: clayton-bot-service
+  labels:
+    app: clayton-bot
+spec:
+  selector:
+    app: clayton-bot
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: ClusterIP
