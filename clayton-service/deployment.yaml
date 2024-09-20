@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: clayton-bot-deployment
+  namespace: telegram-bot
   labels:
     app: clayton-bot
 spec:
@@ -15,14 +16,6 @@ spec:
         app: clayton-bot
     spec:
       dnsPolicy: ClusterFirst
-      dnsConfig:
-        nameservers:
-          - 1.1.1.1
-          - 1.0.0.1
-        searches:
-          - cluster.local
-      nodeSelector:
-        kubernetes.io/hostname: ip-172-31-19-44
       containers:
         - name: clayton-bot
           image: hieplp/clayton-bot:latest

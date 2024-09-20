@@ -1,6 +1,7 @@
 apiVersion: v1
 kind: Service
 metadata:
+  namespace: telegram-bot
   name: agent301-bot-service
   labels:
     app: agent301-bot

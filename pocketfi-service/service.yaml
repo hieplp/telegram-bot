@@ -1,6 +1,7 @@
 apiVersion: v1
 kind: Service
 metadata:
+  namespace: telegram-bot
   name: pocketfi-bot-service
   labels:
     app: pocketfi-bot

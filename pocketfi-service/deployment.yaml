@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: pocketfi-bot-deployment
+  namespace: telegram-bot
   labels:
     app: pocketfi-bot
 spec:

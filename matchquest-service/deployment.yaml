@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mq-bot-deployment
+  namespace: telegram-bot
   labels:
     app: mq-bot
 spec:

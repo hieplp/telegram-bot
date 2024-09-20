@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: agent301-bot-deployment
+  namespace: telegram-bot
   labels:
     app: agent301-bot
 spec:

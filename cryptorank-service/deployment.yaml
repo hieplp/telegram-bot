@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: cryptorank-bot-deployment
+  namespace: telegram-bot
   labels:
     app: cryptorank-bot
 spec:

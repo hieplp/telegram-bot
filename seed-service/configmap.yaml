@@ -1,6 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
+  namespace: telegram-bot
   name: seed-bot-config
 #  namespace: aws-2-2
 data:

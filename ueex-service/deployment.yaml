@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ueex-bot-deployment
+  namespace: telegram-bot
   labels:
     app: ueex-bot
 spec:

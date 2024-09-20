@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: timefarm-bot-deployment
+  namespace: telegram-bot
   labels:
     app: timefarm-bot
 spec:
