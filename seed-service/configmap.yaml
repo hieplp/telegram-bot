@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: seed-bot-config
+#  namespace: aws-2-2
+data:
+  config.json: |
+    {
+      "gameId": "559adca4-3e26-42d6-a269-424864d373f9",
+      "confApiHost": "https://api-airdrop.hieplp.dev",
+      "reloadInMinutes": 1440,
+      "durationInMinutes": 20
+    }

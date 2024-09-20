@@ -1,0 +1,53 @@
+package dev.hieplp.telegram.bot.seed.config;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import dev.hieplp.telegram.bot.common.model.BaseProfile;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+import lombok.experimental.Accessors;
+
+@EqualsAndHashCode(callSuper = true)
+@Data
+@Accessors(chain = true)
+@ToString(callSuper = true)
+public class Profile extends BaseProfile {
+
+    private Boolean activeFarming = false;
+
+    private Long nextClaimedAt = 0L;
+
+    private Long nextCheckinAt = 0L;
+
+    private Integer storageSizeLevel = 1;
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    public Profile(BaseProfile profile) {
+        super(profile);
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    @JsonIgnore
+    public Boolean canClaim() {
+        return System.currentTimeMillis() > nextClaimedAt;
+    }
+
+    @JsonIgnore
+    public Boolean canNotClaim() {
+        return !canClaim();
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    @JsonIgnore
+    public Boolean canCheckin() {
+        return System.currentTimeMillis() > nextCheckinAt;
+    }
+
+    @JsonIgnore
+    public Boolean canNotCheckin() {
+        return !canCheckin();
+    }
+}

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: seed-bot-deployment
+  labels:
+    app: seed-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: seed-bot
+  template:
+    metadata:
+      labels:
+        app: seed-bot
+    spec:
+      dnsPolicy: ClusterFirst
+#      dnsConfig:
+#        nameservers:
+#          - 1.1.1.1
+#          - 1.0.0.1
+#        searches:
+#          - cluster.local
+      containers:
+        - name: seed-bot
+          image: hieplp/seed-bot:latest
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config-volume
+              mountPath: /opt/verticles/config.json
+              subPath: config.json
+          env:
+            - name: CONFIG_FILE
+              value: config.json
+      volumes:
+        - name: config-volume
+          configMap:
+            name: seed-bot-config
