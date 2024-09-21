@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: telegram-bot
+  name: game-dashboard-deployment
+  labels:
+    app: game-dashboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: game-dashboard
+  template:
+    metadata:
+      labels:
+        app: game-dashboard
+    spec:
+      dnsPolicy: ClusterFirst
+      containers:
+        - name: game-dashboard
+          image: hieplp/game-dashboard:latest
+          ports:
+            - containerPort: 80
