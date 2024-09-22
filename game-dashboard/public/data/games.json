@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Main",
+    "path": "../data/main-games.json"
+  },
+  {
+    "name": "Age",
+    "path": "../data/age-games.json"
+  },
+  {
+    "name": "Claim",
+    "path": "../data/claim-games.json"
+  },
+  {
+    "name": "Tap",
+    "path": "../data/tap-games.json"
+  }
+]

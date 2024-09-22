@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: telegram-bot
+  name: game-dashboard-config
+data:
+  main-games.json: |
+    []
+  age-games.json: |
+    []
+  tap-games.json: |
+    []
+  claim-games.json: |
+    []

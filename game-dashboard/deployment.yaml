@@ -21,3 +21,10 @@ spec:
           image: hieplp/game-dashboard:latest
           ports:
             - containerPort: 80
+          volumeMounts:
+            - name: games-data
+              mountPath: /usr/share/nginx/html/data
+      volumes:
+        - name: games-data
+          configMap:
+            name: game-dashboard-config

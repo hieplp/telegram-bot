@@ -59,7 +59,7 @@ function removeGame(game: GameType) {
           :href="game.url"
           target="_blank"
           class="link break-words"
-          :class="isCompleted? 'link-neutral' : 'link-primary'"
+          :class="isCompleted? '' : 'link-primary'"
       >
         {{ game.url }}
       </a>

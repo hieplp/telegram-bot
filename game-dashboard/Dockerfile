@@ -18,6 +18,9 @@ FROM nginx:alpine
 
 COPY --from=build /app/dist /usr/share/nginx/html
 
+# Create the data directory
+RUN mkdir -p /usr/share/nginx/html/data
+
 EXPOSE 80
 
 CMD ["nginx", "-g", "daemon off;"]
