@@ -85,7 +85,7 @@ public class ClaytonServiceImpl implements ClaytonService {
         var profile = this.getProfile(id);
 
         if (isClaim && profile.canNotClaim()) {
-            log.warn("It's not time to claim for profile: {}", id);
+            log.info("Don't need to login for profile: {}, nextClaimedAt: {}", id, profile.getNextClaimedAt());
             return Future.succeededFuture(profile);
         }
 
@@ -106,7 +106,7 @@ public class ClaytonServiceImpl implements ClaytonService {
                         if (canClaimToday) {
                             profile.setNextCheckinAt(0L);
                         } else {
-                            profile.setNextCheckinAt(System.currentTimeMillis() + Duration.ofHours(6).toMillis());
+                            profile.setNextCheckinAt(System.currentTimeMillis() + Duration.ofHours(1).toMillis());
                         }
 
                         //
@@ -133,7 +133,7 @@ public class ClaytonServiceImpl implements ClaytonService {
                         log.error("Error while getting user info", throwable);
 
                         var res = new BaseResponse(throwable.getMessage());
-                        if (StatusCode.INTERNAL_SERVER_ERROR.equals(res.getStatusCode())) {
+                        if (StatusCode.UNAUTHORIZED.equals(res.getStatusCode())) {
                             log.warn("Remove profile: {} because of unauthorized", id);
                             PROFILES.remove(id);
                         }
@@ -154,7 +154,7 @@ public class ClaytonServiceImpl implements ClaytonService {
 
         //
         if (profile.canNotClaim()) {
-            log.warn("It's not time to claim for profile: {}", id);
+            log.warn("It's not time to claim for profile: {}, nextClaimedAt: {}", id, profile.getNextClaimedAt());
             return;
         }
 
@@ -219,7 +219,7 @@ public class ClaytonServiceImpl implements ClaytonService {
         var profile = Future.await(this.login(id, false));
 
         if (profile.canNotCheckin()) {
-            log.warn("It's not time to checkin for profile: {}", id);
+            log.warn("It's not time to checkin for profile: {}, nextCheckinAt: {}", id, profile.getNextCheckinAt());
             return;
         }
 
