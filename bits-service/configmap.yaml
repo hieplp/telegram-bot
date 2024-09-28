@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: telegram-bot
+  name: bits-bot-config
+data:
+  config.json: |
+    {
+      "gameId": "bafa76cd-fa19-4b5a-a341-961f424bf200",
+      "confApiHost": "https://api-airdrop.hieplp.dev",
+      "reloadInMinutes": 1440,
+      "tradeDurationInMinutes": 60,
+      "taskDurationInMinutes": 720,
+      "checkinDurationInMinutes": 720
+    }

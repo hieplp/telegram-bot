@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: telegram-bot
+  name: bits-bot-service
+  labels:
+    app: bits-bot
+spec:
+  selector:
+    app: bits-bot
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: ClusterIP
