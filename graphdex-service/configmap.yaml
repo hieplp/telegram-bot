@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: telegram-bot
+  name: graphdex-bot-config
+data:
+  config.json: |
+    {
+      "gameId": "5abbb92b-8187-4253-b3ea-4350d671d5ed",
+      "confApiHost": "https://api-airdrop.hieplp.dev",
+      "reloadInMinutes": 1440,
+      "claimDurationInMinutes": 30,
+      "taskDurationInMinutes": 720
+    }

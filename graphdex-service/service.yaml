@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: telegram-bot
+  name: graphdex-bot-service
+  labels:
+    app: graphdex-bot
+spec:
+  selector:
+    app: graphdex-bot
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: ClusterIP
