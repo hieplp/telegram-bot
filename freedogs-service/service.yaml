@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: telegram-bot
+  name: freedogs-bot-service
+  labels:
+    app: freedogs-bot
+spec:
+  selector:
+    app: freedogs-bot
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: ClusterIP
