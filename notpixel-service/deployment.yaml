@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notpixel-bot-deployment
+  namespace: telegram-bot
+  labels:
+    app: notpixel-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notpixel-bot
+  template:
+    metadata:
+      labels:
+        app: notpixel-bot
+    spec:
+      dnsPolicy: ClusterFirst
+      containers:
+        - name: notpixel-bot
+          image: hieplp/notpixel-bot:latest
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config-volume
+              mountPath: /opt/verticles/config.json
+              subPath: config.json
+          env:
+            - name: CONFIG_FILE
+              value: config.json
+      volumes:
+        - name: config-volume
+          configMap:
+            name: notpixel-bot-config
