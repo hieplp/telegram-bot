@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: telegram-bot
+  name: tonstation-bot-config
+data:
+  config.json: |
+    {
+      "gameId": "b8a2a296-23e6-4630-a311-2af1c7630d07",
+      "confApiHost": "https://api-airdrop.hieplp.dev",
+      "reloadInMinutes": 1440,
+      "claimDurationInMinutes": 10,
+      "taskDurationInMinutes": 720
+    }
