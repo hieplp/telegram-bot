@@ -15,7 +15,9 @@ spec:
       labels:
         app: cryptorank-bot
     spec:
-      dnsPolicy: ClusterFirst
+      nodeSelector:
+        node-role.kubernetes.io/worker: "true"
+      dnsPolicy: Default
       containers:
         - name: cryptorank-bot
           image: hieplp/cryptorank-bot:latest

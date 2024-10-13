@@ -15,7 +15,9 @@ spec:
       labels:
         app: mq-bot
     spec:
-      dnsPolicy: ClusterFirst
+      nodeSelector:
+        node-role.kubernetes.io/worker: "true"
+      dnsPolicy: Default
       containers:
         - name: mq-bot
           image: hieplp/mq-bot:latest

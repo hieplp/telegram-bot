@@ -15,7 +15,9 @@ spec:
       labels:
         app: blum-bot
     spec:
-      dnsPolicy: ClusterFirst
+      nodeSelector:
+        node-role.kubernetes.io/worker: "true"
+      dnsPolicy: Default
       containers:
         - name: blum-bot
           image: hieplp/blum-bot:latest

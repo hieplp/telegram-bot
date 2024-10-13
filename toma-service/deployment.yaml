@@ -15,7 +15,9 @@ spec:
       labels:
         app: toma-bot
     spec:
-      dnsPolicy: ClusterFirst
+      nodeSelector:
+        node-role.kubernetes.io/worker: "true"
+      dnsPolicy: Default
       containers:
         - name: toma-bot
           image: hieplp/toma-bot:latest
