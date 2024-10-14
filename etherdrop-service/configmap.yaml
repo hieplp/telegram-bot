@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: telegram-bot
+  name: etherdrop-bot-config
+data:
+  config.json: |
+    {
+      "gameId": "79d752be-968d-43f5-b66d-11564823ee49",
+      "confApiHost": "https://api-airdrop.hieplp.dev",
+      "reloadInMinutes": 1440,
+      "checkInDurationInMinutes": 60,
+      "taskDurationInMinutes": 720
+    }
