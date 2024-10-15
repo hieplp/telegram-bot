@@ -3,6 +3,8 @@ package dev.hieplp.telegram.bot.pitchtalk.verticle;
 import com.google.inject.Guice;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
+import dev.hieplp.telegram.bot.common.consumer.ApiConsumer;
+import dev.hieplp.telegram.bot.pitchtalk.common.enums.EventEnum;
 import dev.hieplp.telegram.bot.pitchtalk.common.model.Config;
 import dev.hieplp.telegram.bot.pitchtalk.config.ConfigModule;
 import dev.hieplp.telegram.bot.pitchtalk.consumer.Consumer;
@@ -43,6 +45,12 @@ public class GameVerticle extends AbstractVerticle {
         // Initialize producer
         var producer = injector.getInstance(Producer.class);
         producer.init();
+
+        // Initialize API consumer
+        var apiConsumer = injector.getInstance(ApiConsumer.class);
+        apiConsumer
+                .initRouter(config, EventEnum.REGISTER.getName())
+                .start();
 
         startPromise.complete();
         log.info("Game verticle started successfully");

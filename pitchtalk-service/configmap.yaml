@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: telegram-bot
+  name: pitchtalk-bot-config
+data:
+  config.json: |
+    {
+      "gameId": "a3b0e28b-da67-4e3d-a9ed-51aaf51a5767",
+      "confApiHost": "https://api-airdrop.hieplp.dev",
+      "reloadInMinutes": 1440,
+      "farmDuration": 60,
+      "tasksDuration": 1440
+    }

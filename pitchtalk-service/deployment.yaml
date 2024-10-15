@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pitchtalk-bot-deployment
+  namespace: telegram-bot
+  labels:
+    app: pitchtalk-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pitchtalk-bot
+  template:
+    metadata:
+      labels:
+        app: pitchtalk-bot
+    spec:
+      nodeSelector:
+        node-role.kubernetes.io/worker: "true"
+      dnsPolicy: Default
+      containers:
+        - name: pitchtalk-bot
+          image: hieplp/pitchtalk-bot:latest
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config-volume
+              mountPath: /opt/verticles/config.json
+              subPath: config.json
+          env:
+            - name: CONFIG_FILE
+              value: config.json
+      volumes:
+        - name: config-volume
+          configMap:
+            name: pitchtalk-bot-config
