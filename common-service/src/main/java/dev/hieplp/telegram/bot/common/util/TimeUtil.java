@@ -26,4 +26,8 @@ public class TimeUtil {
                 .toInstant()
                 .toEpochMilli();
     }
+
+    public static Long toMillis(int minutes) {
+        return Duration.ofMinutes(minutes).toMillis();
+    }
 }

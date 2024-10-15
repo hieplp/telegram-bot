@@ -2,6 +2,7 @@ package dev.hieplp.telegram.bot.common.service.impl;
 
 import dev.hieplp.telegram.bot.common.model.BaseConfig;
 import dev.hieplp.telegram.bot.common.model.BaseProfile;
+import dev.hieplp.telegram.bot.common.model.CommonConfig;
 import dev.hieplp.telegram.bot.common.service.ConfigService;
 import dev.hieplp.telegram.bot.common.util.WebUtil;
 import io.vertx.core.Future;
@@ -17,7 +18,15 @@ public class ConfigServiceImpl implements ConfigService {
     @Override
     public Future<BaseConfig> getConfig(Vertx vertx, String gameId) {
         log.info("Get config for game: {}", gameId);
-        var url = CONF_API_HOST + "/external-games/" + gameId + "/config";
+        var config = new CommonConfig();
+        config.setConfApiHost(CONF_API_HOST);
+        return this.getConfig(vertx, config, gameId);
+    }
+
+    @Override
+    public Future<BaseConfig> getConfig(Vertx vertx, CommonConfig config, String gameId) {
+        log.info("Get config for game: {}", gameId);
+        var url = config.getConfApiHost() + "/external-games/" + gameId + "/config";
         return WebUtil.get(vertx, url, new BaseProfile(), MultiMap.caseInsensitiveMultiMap())
                 .map(buffer -> {
                     log.debug("Get config for game: {} successfully", gameId);

@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 @Data
 @Accessors(chain = true)
@@ -30,6 +31,22 @@ public class BaseProfile implements Serializable {
     }
 
     public BaseProfile(BaseProfile profile) {
+        this.id = profile.getId();
+        this.queryId = profile.getQueryId();
+        this.proxy = profile.getProxy();
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    // ~~ Data changes
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    public boolean isChanged(BaseProfile profile) {
+        return (Objects.deepEquals(id, profile.getId())
+                && Objects.deepEquals(queryId, profile.getQueryId())
+                && Objects.deepEquals(proxy, profile.getProxy()));
+    }
+
+    public void update(BaseProfile profile) {
         this.id = profile.getId();
         this.queryId = profile.getQueryId();
         this.proxy = profile.getProxy();

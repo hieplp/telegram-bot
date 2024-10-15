@@ -1,0 +1,50 @@
+package dev.hieplp.telegram.bot.pitchtalk.verticle;
+
+import com.google.inject.Guice;
+import com.google.inject.Inject;
+import com.google.inject.Injector;
+import dev.hieplp.telegram.bot.pitchtalk.common.model.Config;
+import dev.hieplp.telegram.bot.pitchtalk.config.ConfigModule;
+import dev.hieplp.telegram.bot.pitchtalk.consumer.Consumer;
+import dev.hieplp.telegram.bot.pitchtalk.producer.Producer;
+import io.vertx.core.AbstractVerticle;
+import io.vertx.core.Promise;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
+@RequiredArgsConstructor(onConstructor = @__({@Inject}))
+public class GameVerticle extends AbstractVerticle {
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    // ~~ Static fields
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    public static Injector injector;
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    // ~~ Lifecycle
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    @Override
+    public void start(Promise<Void> startPromise) {
+        log.info("Starting game verticle...");
+
+        // Load config then convert to Config object
+        var config = config().mapTo(Config.class);
+
+        // Create Guice injector
+        injector = Guice.createInjector(new ConfigModule(this.vertx, config));
+
+        // Initialize consumer
+        var consumer = injector.getInstance(Consumer.class);
+        consumer.init();
+
+        // Initialize producer
+        var producer = injector.getInstance(Producer.class);
+        producer.init();
+
+        startPromise.complete();
+        log.info("Game verticle started successfully");
+    }
+}
