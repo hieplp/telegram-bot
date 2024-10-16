@@ -1,0 +1,16 @@
+{
+  "gameId": "8235d06e-ae4e-4a3d-bf0c-9451693d1a87",
+  "confApiHost": "https://api-airdrop.hieplp.dev",
+  "reloadInMinutes": 1440,
+  "checkInDuration": 720,
+  "hourlyRewardDuration": 0,
+  "playGameConfig": {
+    "playGamesDuration": 720,
+    "maxGameTickets": 10,
+    "minGamePoints": 450,
+    "maxGamePoints": 650,
+    "minPlayTime": 65,
+    "maxPlayTime": 75
+  },
+  "tasksDuration": 1440
+}
