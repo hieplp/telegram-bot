@@ -11,8 +11,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ConcurrentMap;
 
 @Slf4j
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
@@ -26,7 +26,7 @@ public class ProfileServiceImpl implements ProfileService {
 
     private final Config config;
 
-    private final Map<String, Profile> profiles;
+    private final ConcurrentMap<String, Profile> profiles;
 
     private final ConfigService configService;
 
