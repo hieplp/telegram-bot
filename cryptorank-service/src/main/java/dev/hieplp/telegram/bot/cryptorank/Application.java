@@ -1,51 +1,35 @@
 package dev.hieplp.telegram.bot.cryptorank;
 
-import io.vertx.core.DeploymentOptions;
-import io.vertx.core.Vertx;
-import io.vertx.core.VertxOptions;
-import io.vertx.core.impl.launcher.VertxCommandLauncher;
-import io.vertx.core.impl.launcher.VertxLifecycleHooks;
-import io.vertx.core.json.JsonObject;
+import dev.hieplp.telegram.bot.common.exception.EmptyConfigException;
+import dev.hieplp.telegram.bot.common.verticle.BaseVerticle;
+import dev.hieplp.telegram.bot.cryptorank.verticle.GameVerticle;
+import io.vertx.core.Promise;
+import lombok.extern.slf4j.Slf4j;
 
-public class Application extends VertxCommandLauncher implements VertxLifecycleHooks {
+@Slf4j
+public class Application extends BaseVerticle {
 
-    public static void main(String[] args) {
-        final var launcher = new Application();
-        launcher.dispatch(args);
-    }
-
-    @Override
-    public void afterConfigParsed(JsonObject jsonObject) {
-
-    }
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    // ~~ Lifecycle
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     @Override
-    public void beforeStartingVertx(VertxOptions vertxOptions) {
+    public void start(Promise<Void> startPromise) {
+        log.info("Starting cryptorank-service...");
 
-    }
+        // Check if config is empty
+        if (config().isEmpty()) {
+            log.error("Config is empty");
+            throw new EmptyConfigException();
+        }
 
-    @Override
-    public void afterStartingVertx(Vertx vertx) {
-
-    }
-
-    @Override
-    public void beforeDeployingVerticle(DeploymentOptions deploymentOptions) {
-
-    }
-
-    @Override
-    public void beforeStoppingVertx(Vertx vertx) {
-
-    }
-
-    @Override
-    public void afterStoppingVertx() {
-
-    }
-
-    @Override
-    public void handleDeployFailed(Vertx vertx, String s, DeploymentOptions deploymentOptions, Throwable throwable) {
-
+        // Deploy worker verticle
+        var deploymentOptions = getDefaultDeploymentOptions();
+        deployWorker(GameVerticle.class, deploymentOptions)
+                .onSuccess(id -> {
+                    log.debug("Deployed verticle with id: {}", id);
+                    startPromise.complete();
+                })
+                .onFailure(startPromise::fail);
     }
 }

@@ -9,8 +9,6 @@ data:
       "gameId": "30b35028-416a-4e71-8f06-95760f2226fe",
       "confApiHost": "https://api-airdrop.hieplp.dev",
       "reloadInMinutes": 1440,
-      "durationInMinutes": 60,
-      "taskDurationInMinutes": 720,
-      "checkinDurationInMinutes": 720,
-      "game512DurationInMinutes": 720
+      "claimDuration": 60,
+      "claimTasksDuration": 720
     }

@@ -1,37 +1,34 @@
-package dev.hieplp.telegram.bot.cryptorank.config;
+package dev.hieplp.telegram.bot.cryptorank.common.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.hieplp.telegram.bot.common.model.BaseProfile;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import lombok.experimental.Accessors;
 
-@EqualsAndHashCode(callSuper = true)
 @Data
 @Accessors(chain = true)
 @ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
 public class Profile extends BaseProfile {
 
-    private Boolean activeFarming = false;
-
-    private Long nextClaimedAt = 0L;
+    private boolean activeFarming = false;
+    private long nextClaimedAt = 0L;
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    public Profile(BaseProfile profile) {
-        super(profile);
+    public Profile(BaseProfile baseProfile) {
+        super(baseProfile);
     }
 
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-    @JsonIgnore
-    public Boolean canClaim() {
+    public boolean canClaim() {
         return System.currentTimeMillis() > nextClaimedAt;
     }
 
-    @JsonIgnore
-    public Boolean canNotClaim() {
+    public boolean canNotClaim() {
         return !canClaim();
     }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 }

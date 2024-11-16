@@ -1,14 +1,10 @@
 package dev.hieplp.telegram.bot.cryptorank.service;
 
-import dev.hieplp.telegram.bot.cryptorank.config.Profile;
-import dev.hieplp.telegram.bot.cryptorank.config.Task;
+import dev.hieplp.telegram.bot.cryptorank.common.model.Profile;
 import io.vertx.core.Future;
 
-import java.util.List;
 
-public interface CryptoRankService {
-
-    void register(String gameId);
+public interface GameService {
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -18,16 +14,9 @@ public interface CryptoRankService {
 
     void claim(String id);
 
-    Future<Void> claimFarming(Profile profile);
-
-    Future<Void> startFarming(Profile profile);
-
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     void claimTasks(String id);
 
-    Future<List<Task>> getTasks(Profile profile);
-
-    Future<Void> claimTask(Profile profile, Task task);
-
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 }

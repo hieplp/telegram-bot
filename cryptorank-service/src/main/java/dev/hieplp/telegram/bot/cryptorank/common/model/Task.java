@@ -1,4 +1,4 @@
-package dev.hieplp.telegram.bot.cryptorank.config;
+package dev.hieplp.telegram.bot.cryptorank.common.model;
 
 import io.vertx.core.json.JsonObject;
 import lombok.Data;
