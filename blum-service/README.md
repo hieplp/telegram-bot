@@ -1,5 +1,5 @@
 ```shell
-run dev.hieplp.telegram.bot.blum.verticle.MainVerticle -conf ../blum-service/src/main/resources/config.json
+run dev.hieplp.telegram.bot.blum.Application -conf ../blum-service/src/main/resources/config.json
 ```
 
 #### Docker

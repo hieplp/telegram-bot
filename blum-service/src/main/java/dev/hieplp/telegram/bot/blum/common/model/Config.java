@@ -1,4 +1,4 @@
-package dev.hieplp.telegram.bot.blum.config;
+package dev.hieplp.telegram.bot.blum.common.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import dev.hieplp.telegram.bot.common.model.CommonConfig;
@@ -9,8 +9,8 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Config extends CommonConfig {
-    private Integer durationInMinutes;
-    private Integer taskDurationInMinutes;
-    private Integer checkinDurationInMinutes;
-    private Integer playDurationInMinutes;
+    private int checkinDuration;
+    private int claimDuration;
+    private int claimTasksDuration;
+    private GameConfig gameConfig;
 }

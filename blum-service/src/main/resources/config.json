@@ -1,9 +1,14 @@
 {
-  "gameId": "9a645791-c296-45e8-af8e-815ca5c821aa",
+  "gameId": "68af862d-b99a-4aba-a583-d12e05c498de",
   "confApiHost": "https://api-airdrop.hieplp.dev",
   "reloadInMinutes": 1440,
-  "durationInMinutes": 30,
-  "taskDurationInMinutes": 10080,
-  "checkinDurationInMinutes": 720,
-  "playDurationInMinutes": 0
+  "claimDuration": 0,
+  "checkinDuration": 0,
+  "claimTasksDuration": 0,
+  "gameConfig": {
+    "claimDuration": 60,
+    "maxPlayPasses": 3,
+    "minPoints": 150,
+    "maxPoints": 200
+  }
 }
