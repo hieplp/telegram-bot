@@ -1,4 +1,4 @@
-import { Blum } from './blum_worker.mjs';
+import {Blum} from './blum_worker.mjs';
 
 const gameId = process.argv[2];
 const points = parseInt(process.argv[3]);

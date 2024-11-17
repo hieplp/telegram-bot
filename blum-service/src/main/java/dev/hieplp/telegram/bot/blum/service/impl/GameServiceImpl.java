@@ -6,10 +6,10 @@ import dev.hieplp.telegram.bot.blum.common.model.Profile;
 import dev.hieplp.telegram.bot.blum.common.model.Task;
 import dev.hieplp.telegram.bot.blum.common.util.HeaderUtil;
 import dev.hieplp.telegram.bot.blum.common.util.RequestUtil;
-import dev.hieplp.telegram.bot.blum.common.util.payload.PayloadUtil;
 import dev.hieplp.telegram.bot.blum.service.GameService;
 import dev.hieplp.telegram.bot.blum.service.ProfileService;
 import dev.hieplp.telegram.bot.common.constants.StatusCode;
+import dev.hieplp.telegram.bot.common.model.BaseProfile;
 import dev.hieplp.telegram.bot.common.model.BaseResponse;
 import dev.hieplp.telegram.bot.common.util.RandomUtil;
 import dev.hieplp.telegram.bot.common.util.ThreadUtil;
@@ -528,6 +528,13 @@ public class GameServiceImpl implements GameService {
     public void claimGames(String id) {
         log.info("Claim games: {}", id);
 
+//        var gameConfig = config.getGameConfig();
+//        var gameId = "gameId";
+//
+//        var points = RandomUtil.randomInt(gameConfig.getMinPoints(), gameConfig.getMaxPoints());
+//        var data = Future.await(this.getGamePayload(profileService.get(id), gameId));
+//        log.info("Data: {}", data);
+
         // Login
         var profile = Future.await(this.login(id));
 
@@ -556,8 +563,11 @@ public class GameServiceImpl implements GameService {
             log.debug("Game is played: {} for profile: {}. Wait 30s.", gameId, profile.getId());
             ThreadUtil.sleep(30);
 
+            // Prepare payload
+            var payload = Future.await(this.getGamePayload(profile, gameId));
+
             // Claim game
-            Future.await(this.claimGame(profile, gameId));
+            Future.await(this.claimGame(profile, gameId, payload));
 
             // Wait 5s
             log.debug("Game is claimed: {} for profile: {}. Wait 10s.", gameId, profile.getId());
@@ -598,20 +608,9 @@ public class GameServiceImpl implements GameService {
         });
     }
 
-    private Future<Void> claimGame(Profile profile, String gameId) {
+    private Future<Void> claimGame(Profile profile, String gameId, JsonObject payload) {
         log.info("Claim game: {} for profile: {}", gameId, profile.getId());
         return Future.future(promise -> {
-            //
-            var gameConfig = config.getGameConfig();
-
-            //
-            var points = RandomUtil.randomInt(gameConfig.getMinPoints(), gameConfig.getMaxPoints());
-            var data = Future.await(PayloadUtil.getPayload(gameId, points, 0));
-
-            // Prepare payload
-            var payload = new JsonObject();
-            payload.put("payload", data);
-
             // Prepare headers
             var headers = HeaderUtil.getHeaders(profile, payload);
 
@@ -628,4 +627,43 @@ public class GameServiceImpl implements GameService {
         });
     }
 
+    private Future<JsonObject> getGamePayload(Profile profile, String gameId) {
+        return Future.future(promise -> {
+            log.info("Get game payload: {} for profile: {}", gameId, profile.getId());
+
+            //
+            var gameConfig = config.getGameConfig();
+
+            //
+            var blumAmount = RandomUtil.randomInt(gameConfig.getMinPoints(), gameConfig.getMaxPoints());
+            var earnedPoints = new JsonObject();
+            earnedPoints.put("BP", new JsonObject().put("amount", blumAmount));
+
+            //
+            var assetClicks = new JsonObject();
+            assetClicks.put("BOMB", new JsonObject().put("clicks", 0));
+            assetClicks.put("CLOVER", new JsonObject().put("clicks", blumAmount));
+            assetClicks.put("FREEZE", new JsonObject().put("clicks", 0));
+
+            // Prepare payload
+            var payload = new JsonObject();
+            payload.put("gameId", gameId);
+            payload.put("earnedPoints", earnedPoints);
+            payload.put("assetClicks", assetClicks);
+
+            // Prepare headers
+            var headers = HeaderUtil.getHeaders(profile, payload);
+
+            // Prepare url
+            var url = gameConfig.getPayloadServer() + "/getPayload";
+
+            // Send request
+            WebUtil.post(vertx, url, new BaseProfile(), headers, payload)
+                    .onSuccess(buffer -> {
+                        log.trace("Get game payload successfully: {}", buffer);
+                        promise.complete(new JsonObject(buffer));
+                    })
+                    .onFailure(promise::fail);
+        });
+    }
 }

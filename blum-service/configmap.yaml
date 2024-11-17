@@ -6,13 +6,14 @@ metadata:
 data:
   config.json: |
     {
-      "gameId": "9a645791-c296-45e8-af8e-815ca5c821aa",
+      "gameId": "68af862d-b99a-4aba-a583-d12e05c498de",
       "confApiHost": "https://api-airdrop.hieplp.dev",
       "reloadInMinutes": 1440,
-      "claimDuration": 60,
+      "claimDuration": 120,
       "checkinDuration": 720,
       "claimTasksDuration": 720,
       "gameConfig": {
+        "payloadServer": "http://blum-payload-generator-service.telegram-bot",
         "claimDuration": 720,
         "maxPlayPasses": 3,
         "minPoints": 150,

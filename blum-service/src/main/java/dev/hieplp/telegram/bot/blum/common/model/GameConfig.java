@@ -4,6 +4,7 @@ import lombok.Data;
 
 @Data
 public class GameConfig {
+    private String payloadServer;
     private int claimDuration;
     private int maxPlayPasses;
     private int minPoints;

@@ -103,7 +103,7 @@ public class GameProducerImpl implements GameProducer {
         }
 
         //
-        //claimTasksAll(eb);
+        // claimTasksAll(eb);
 
         // Schedule claim tasks
         var schedulerId = vertx.setPeriodic(TimeUtil.toMillis(config.getClaimTasksDuration()), id -> claimTasksAll(eb));
@@ -133,8 +133,7 @@ public class GameProducerImpl implements GameProducer {
         }
 
         //
-         claimGamesAll(eb);
-
+        // claimGamesAll(eb);
 
         // Schedule claim games
         var schedulerId = vertx.setPeriodic(TimeUtil.toMillis(gameConfig.getClaimDuration()), id -> claimGamesAll(eb));
