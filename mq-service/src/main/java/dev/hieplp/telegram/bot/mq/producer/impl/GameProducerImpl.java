@@ -1,11 +1,11 @@
 package dev.hieplp.telegram.bot.mq.producer.impl;
 
 import com.google.inject.Inject;
+import dev.hieplp.telegram.bot.common.util.TimeUtil;
 import dev.hieplp.telegram.bot.mq.common.enums.EventEnum;
 import dev.hieplp.telegram.bot.mq.common.model.Config;
 import dev.hieplp.telegram.bot.mq.producer.GameProducer;
 import dev.hieplp.telegram.bot.mq.service.ProfileService;
-import dev.hieplp.telegram.bot.common.util.TimeUtil;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.EventBus;
 import lombok.RequiredArgsConstructor;
@@ -32,39 +32,11 @@ public class GameProducerImpl implements GameProducer {
     @Override
     public void init(EventBus eb) {
         log.info("Initializing game-producer...");
-        scheduleCheckin(eb);
         scheduleClaim(eb);
         scheduleClaimTasks(eb);
         scheduleClaimGames(eb);
         log.info("Initialized game-producer");
     }
-
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    // ~~ Checkin
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-    private void scheduleCheckin(EventBus eb) {
-        if (config.getCheckinDuration() <= 0) {
-            log.info("Checkin is disabled");
-            return;
-        }
-
-        //
-        checkinAll(eb);
-
-        // Schedule checkin
-        var schedulerId = vertx.setPeriodic(TimeUtil.toMillis(config.getCheckinDuration()), id -> checkinAll(eb));
-        log.info("Scheduled checkin with id: {}", schedulerId);
-    }
-
-    private void checkinAll(EventBus eb) {
-        log.info("Handle checkin for {} profiles", profileService.size());
-        profileService.getAll().forEach(profile -> {
-            log.info("Handle checkin for profile: {}", profile.getId());
-            eb.publish(EventEnum.CHECKIN.getName(), profile.getId());
-        });
-    }
-
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     // ~~ Claim

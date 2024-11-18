@@ -2,14 +2,14 @@ package dev.hieplp.telegram.bot.mq.config.module;
 
 import com.google.inject.AbstractModule;
 import com.google.inject.Scopes;
+import dev.hieplp.telegram.bot.common.consumer.ApiConsumer;
+import dev.hieplp.telegram.bot.common.consumer.impl.ApiConsumerImpl;
 import dev.hieplp.telegram.bot.mq.consumer.Consumer;
 import dev.hieplp.telegram.bot.mq.consumer.GameConsumer;
 import dev.hieplp.telegram.bot.mq.consumer.ProfileConsumer;
 import dev.hieplp.telegram.bot.mq.consumer.impl.ConsumerImpl;
 import dev.hieplp.telegram.bot.mq.consumer.impl.GameConsumerImpl;
 import dev.hieplp.telegram.bot.mq.consumer.impl.ProfileConsumerImpl;
-import dev.hieplp.telegram.bot.common.consumer.ApiConsumer;
-import dev.hieplp.telegram.bot.common.consumer.impl.ApiConsumerImpl;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j

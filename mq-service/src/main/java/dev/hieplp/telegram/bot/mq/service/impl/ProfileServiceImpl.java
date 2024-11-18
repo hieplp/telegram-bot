@@ -1,10 +1,10 @@
 package dev.hieplp.telegram.bot.mq.service.impl;
 
 import com.google.inject.Inject;
+import dev.hieplp.telegram.bot.common.service.ConfigService;
 import dev.hieplp.telegram.bot.mq.common.model.Config;
 import dev.hieplp.telegram.bot.mq.common.model.Profile;
 import dev.hieplp.telegram.bot.mq.service.ProfileService;
-import dev.hieplp.telegram.bot.common.service.ConfigService;
 import io.vertx.core.Future;
 import io.vertx.core.Vertx;
 import lombok.RequiredArgsConstructor;

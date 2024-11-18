@@ -1,9 +1,9 @@
 package dev.hieplp.telegram.bot.mq.handler.impl;
 
 import com.google.inject.Inject;
+import dev.hieplp.telegram.bot.common.constants.StatusCode;
 import dev.hieplp.telegram.bot.mq.handler.ProfileHandler;
 import dev.hieplp.telegram.bot.mq.service.ProfileService;
-import dev.hieplp.telegram.bot.common.constants.StatusCode;
 import io.vertx.core.Future;
 import io.vertx.core.eventbus.Message;
 import lombok.RequiredArgsConstructor;

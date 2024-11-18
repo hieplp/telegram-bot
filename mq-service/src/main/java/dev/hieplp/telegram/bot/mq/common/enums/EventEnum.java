@@ -7,7 +7,6 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum EventEnum {
     REGISTER("register"),
-    CHECKIN("checkin"),
     CLAIM("claim"),
     CLAIM_TASKS("claimTasks"),
     CLAIM_GAMES("claimGames"),

@@ -5,15 +5,13 @@ import lombok.Data;
 
 @Data
 public class Task {
-    private String id;
-    private String title;
+    private String name;
     private String type;
-    private String status;
+    private boolean complete;
 
     public Task(JsonObject js) {
-        this.id = js.getString("id");
-        this.title = js.getString("title");
+        this.name = js.getString("name");
         this.type = js.getString("type");
-        this.status = js.getString("status");
+        this.complete = js.getBoolean("complete", false);
     }
 }

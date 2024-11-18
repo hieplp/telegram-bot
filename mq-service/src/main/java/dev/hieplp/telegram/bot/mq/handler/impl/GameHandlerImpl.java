@@ -1,9 +1,9 @@
 package dev.hieplp.telegram.bot.mq.handler.impl;
 
 import com.google.inject.Inject;
+import dev.hieplp.telegram.bot.common.constants.StatusCode;
 import dev.hieplp.telegram.bot.mq.handler.GameHandler;
 import dev.hieplp.telegram.bot.mq.service.GameService;
-import dev.hieplp.telegram.bot.common.constants.StatusCode;
 import io.vertx.core.eventbus.Message;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,13 +21,6 @@ public class GameHandlerImpl implements GameHandler {
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     // ~~ Methods
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-    @Override
-    public void checkin(Message<String> msg) {
-        log.info("Handle checkin: {}", msg.body());
-//        service.checkin(msg.body());
-        msg.reply(StatusCode.SUCCESS);
-    }
 
     @Override
     public void claim(Message<String> msg) {

@@ -1,10 +1,10 @@
 package dev.hieplp.telegram.bot.mq.producer.impl;
 
 import com.google.inject.Inject;
+import dev.hieplp.telegram.bot.common.util.TimeUtil;
 import dev.hieplp.telegram.bot.mq.common.enums.EventEnum;
 import dev.hieplp.telegram.bot.mq.common.model.Config;
 import dev.hieplp.telegram.bot.mq.producer.ProfileProducer;
-import dev.hieplp.telegram.bot.common.util.TimeUtil;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.EventBus;
 import lombok.RequiredArgsConstructor;

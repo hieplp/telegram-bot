@@ -1,8 +1,8 @@
 package dev.hieplp.telegram.bot.mq;
 
-import dev.hieplp.telegram.bot.mq.verticle.GameVerticle;
 import dev.hieplp.telegram.bot.common.exception.EmptyConfigException;
 import dev.hieplp.telegram.bot.common.verticle.BaseVerticle;
+import dev.hieplp.telegram.bot.mq.verticle.GameVerticle;
 import io.vertx.core.Promise;
 import lombok.extern.slf4j.Slf4j;
 

@@ -12,6 +12,7 @@ import dev.hieplp.telegram.bot.mq.service.GameService;
 import dev.hieplp.telegram.bot.mq.service.ProfileService;
 import io.vertx.core.Future;
 import io.vertx.core.Vertx;
+import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,7 +20,7 @@ import org.apache.commons.lang3.StringUtils;
 
 import java.time.Duration;
 import java.util.List;
-import java.util.Set;
+import java.util.stream.Collectors;
 
 
 @Slf4j
@@ -32,9 +33,6 @@ public class GameServiceImpl implements GameService {
 
     //
     private static final String API_URL = "https://tgapp-api.matchain.io/api/tgapp/v1";
-    private static final String GAME_API_URL = "https://game-domain.mq.codes/api/v1";
-    private static final String GAME_V2_API_URL = "https://game-domain.mq.codes/api/v2";
-    private static final String EARN_API_URL = "https://earn-domain.mq.codes/api/v1";
 
     //
     private static final String R_UID = "uid";
@@ -48,13 +46,6 @@ public class GameServiceImpl implements GameService {
     private static final String R_POINT = "point";
     private static final String R_CODE = "code";
     private static final String R_TYPE = "type";
-
-    //
-    private static final Set<String> NOT_IGNORED_TASKS = Set.of(
-    );
-
-    private static final Set<String> IGNORED_TASK_STATUSES = Set.of(
-    );
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     // ~~ Private fields
@@ -234,7 +225,6 @@ public class GameServiceImpl implements GameService {
         });
     }
 
-
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     // ~~ Claim tasks
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -252,24 +242,20 @@ public class GameServiceImpl implements GameService {
         // Claim tasks
         tasks.forEach(task -> {
             // Check if task is done
-            if (IGNORED_TASK_STATUSES.contains(task.getStatus())) {
-                log.debug("Task is done: {} for profile: {}", task.getTitle(), profile.getId());
+            if (task.isComplete()) {
+                log.debug("Task is done: {}. Ignore", task.getName());
                 return;
             }
-
-            // Check if task is ignored
-            if (!NOT_IGNORED_TASKS.contains(task.getId())) {
-                log.debug("Task is ignored: {} for profile: {}", task.getTitle(), profile.getId());
-                return;
-            }
-
-            // Claim task
-            log.debug("Claim task: {} for profile: {}", task.getTitle(), profile.getId());
-            Future.await(this.claimTask(profile, task));
 
             //
-            log.debug("Task is claimed: {} for profile: {}. Wait 5s.", task.getTitle(), profile.getId());
-            ThreadUtil.sleep(5);
+            Future.await(this.startTask(profile, task));
+            log.debug("Task is started: {}. Wait 3s.", task.getName());
+            ThreadUtil.sleep(3);
+
+            //
+            Future.await(this.claimTask(profile, task));
+            log.debug("Task is claimed: {}. Wait 3s.", task.getName());
+            ThreadUtil.sleep(3);
         });
 
         log.info("All tasks are claimed successfully: {}", profile.getId());
@@ -278,33 +264,56 @@ public class GameServiceImpl implements GameService {
     private Future<List<Task>> getTasks(Profile profile) {
         log.info("Get tasks: {}", profile.getId());
         return Future.future(promise -> {
-            // Prepare headers
-            var headers = HeaderUtil.getHeaders(profile);
-
-            // Prepare URL
-            var url = EARN_API_URL + "/tasks";
-
-            // Send request
-            WebUtil.get(vertx, url, profile, headers)
-                    .onSuccess(buffer -> {
-                        log.trace("Get tasks successfully: {}", buffer);
-                        promise.complete();
-                    })
-                    .onFailure(promise::fail);
-        });
-    }
-
-    private Future<Void> startTask(Profile profile, Task task) {
-        log.info("Start task: {} for profile: {}", task.getTitle(), profile.getId());
-        return Future.future(promise -> {
             // Prepare payload
-            var payload = new JsonObject();
+            var payload = RequestUtil.getAuthReq(profile);
 
             // Prepare headers
             var headers = HeaderUtil.getHeaders(profile, payload);
 
             // Prepare URL
-            var url = EARN_API_URL + "/tasks/" + task.getId() + "/start";
+            var url = API_URL + "/point/task/list";
+
+            // Send request
+            WebUtil.post(vertx, url, profile, headers, payload)
+                    .onSuccess(buffer -> {
+                        log.trace("Get tasks successfully: {}", buffer);
+
+                        var data = RequestUtil.toData(buffer);
+
+                        // MatChain
+                        var matChainTasks = this.getTasks(data.getJsonArray("Matchain Ecosystem"));
+
+                        // Tasks
+                        var tasks = this.getTasks(data.getJsonArray("Tasks"));
+
+                        // Merge
+                        tasks.addAll(matChainTasks);
+
+                        promise.complete(tasks);
+                    })
+                    .onFailure(promise::fail);
+        });
+    }
+
+    private List<Task> getTasks(JsonArray jsonArray) {
+        return jsonArray.stream()
+                .map(JsonObject.class::cast)
+                .map(Task::new)
+                .collect(Collectors.toList());
+    }
+
+    private Future<Void> startTask(Profile profile, Task task) {
+        log.info("Start task: {} for profile: {}", task.getName(), profile.getId());
+        return Future.future(promise -> {
+            // Prepare payload
+            var payload = RequestUtil.getAuthReq(profile);
+            payload.put(R_TYPE, task.getName());
+
+            // Prepare headers
+            var headers = HeaderUtil.getHeaders(payload);
+
+            // Prepare URL
+            var url = API_URL + "/point/task/complete";
 
             // Send request
             WebUtil.post(vertx, url, profile, headers, payload)
@@ -313,21 +322,21 @@ public class GameServiceImpl implements GameService {
                         promise.complete();
                     })
                     .onFailure(promise::fail);
-
         });
     }
 
     private Future<Void> claimTask(Profile profile, Task task) {
-        log.info("Claim task: {} for profile: {}", task.getTitle(), profile.getId());
+        log.info("Claim task: {} for profile: {}", task.getName(), profile.getId());
         return Future.future(promise -> {
             // Prepare payload
-            var payload = new JsonObject();
+            var payload = RequestUtil.getAuthReq(profile);
+            payload.put(R_TYPE, task.getName());
 
             // Prepare headers
-            var headers = HeaderUtil.getHeaders(profile, payload);
+            var headers = HeaderUtil.getHeaders(payload);
 
             // Prepare URL
-            var url = EARN_API_URL + "/tasks/" + task.getId() + "/claim";
+            var url = API_URL + "/point/task/claim";
 
             // Send request
             WebUtil.post(vertx, url, profile, headers, payload)
