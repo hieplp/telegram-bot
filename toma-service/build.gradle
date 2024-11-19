@@ -28,10 +28,11 @@ version = '1.0'
 
 repositories {
     mavenCentral()
+    mavenLocal()
 }
 
 dependencies {
-    implementation project("common-service")
+    implementation("dev.hieplp.telegram.bot.common:common-service:1.0")
 
     compileOnly "org.projectlombok:lombok:${lombokVersion}"
     annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
@@ -47,7 +48,7 @@ test {
 shadowJar {
     manifest {
         attributes 'Main-Class': 'io.vertx.core.Launcher'
-        attributes 'Main-Verticle': 'dev.hieplp.telegram.bot.toma.verticle.MainVerticle'
+        attributes 'Main-Verticle': 'dev.hieplp.telegram.bot.toma.Application'
     }
     mergeServiceFiles {
         include 'META-INF/services/io.vertx.core.spi.VerticleFactory'

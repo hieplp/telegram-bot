@@ -1,5 +1,5 @@
 ```shell
-run dev.hieplp.telegram.bot.toma.verticle.MainVerticle -conf ../toma-service/src/main/resources/config.json
+run dev.hieplp.telegram.bot.toma.Application -conf ../toma-service/src/main/resources/config.json
 ```
 
 #### Docker

@@ -1,3 +1,1 @@
 rootProject.name = 'toma-service'
-include(":common-service")
-project(':common-service').setProjectDir(new File(settingsDir, '../common-service'))

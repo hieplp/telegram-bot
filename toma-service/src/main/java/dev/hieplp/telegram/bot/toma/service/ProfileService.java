@@ -1,36 +1,37 @@
 package dev.hieplp.telegram.bot.toma.service;
 
-import dev.hieplp.telegram.bot.toma.config.Profile;
+import dev.hieplp.telegram.bot.toma.common.model.Profile;
 import io.vertx.core.Future;
 
-public interface TomaService {
+import java.util.List;
 
-    void register(String gameId);
-
-
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    Future<Profile> login(String id);
-
-    Future<Profile> getBalance(Profile profile);
+public interface ProfileService {
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    void claimFarming(String id);
-
-    Future<Void> startFarming(Profile profile);
-
-    Future<Void> endFarming(Profile profile);
+    Future<Void> register(String gameId);
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    void claimCheckin(String id);
+    Profile get(String id);
 
-    Future<Void> claimCheckin(Profile profile);
+    List<Profile> getAll();
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    void playGame(String id);
 
-    Future<Void> startGame(Profile profile);
+    void save(Profile profile);
 
-    Future<Void> endGame(Profile profile);
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    void delete(String id);
+
+    void delete(Profile profile);
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    int size();
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 }
+
