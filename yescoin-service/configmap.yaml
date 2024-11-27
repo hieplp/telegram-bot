@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: telegram-bot
+  name: yescoin-bot-config
+data:
+  config.json: |
+    {
+      "gameId": "28fb7344-dbd8-4fd9-a43b-fa95fa030ac6",
+      "confApiHost": "https://api-airdrop.hieplp.dev",
+      "reloadInMinutes": 1440,
+      "claimDuration": 60,
+      "claimCheckinDuration": 1440,
+      "gameConfig": {
+        "claimDuration": 1440,
+        "maxPlayPasses": 7,
+        "minPoints": 300,
+        "maxPoints": 350
+      }
+    }
