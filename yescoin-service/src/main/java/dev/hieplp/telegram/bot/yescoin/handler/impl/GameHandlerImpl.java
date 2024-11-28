@@ -28,4 +28,11 @@ public class GameHandlerImpl implements GameHandler {
         this.service.claimOffline(msg.body());
         msg.reply(StatusCode.SUCCESS);
     }
+
+    @Override
+    public void claimCoins(Message<String> msg) {
+        log.info("Handle claimCoins: {}", msg.body());
+        this.service.claimCoins(msg.body());
+        msg.reply(StatusCode.SUCCESS);
+    }
 }

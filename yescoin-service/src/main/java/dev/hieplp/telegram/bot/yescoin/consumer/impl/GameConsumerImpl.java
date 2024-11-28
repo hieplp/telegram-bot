@@ -22,6 +22,9 @@ public class GameConsumerImpl extends AbstractConsumer implements GameConsumer {
         eb.consumer(EventEnum.CLAIM_OFFLINE.getName(), handler::claimOffline);
         log.debug("Registered consumer for event: {}", EventEnum.CLAIM_OFFLINE.getName());
 
+        eb.consumer(EventEnum.CLAIM_COINS.getName(), handler::claimCoins);
+        log.debug("Registered consumer for event: {}", EventEnum.CLAIM_COINS.getName());
+
         log.info("Initialized game-consumer");
     }
 }

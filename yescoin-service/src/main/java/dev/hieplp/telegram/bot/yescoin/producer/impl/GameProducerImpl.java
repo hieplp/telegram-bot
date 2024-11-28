@@ -32,7 +32,8 @@ public class GameProducerImpl implements GameProducer {
     @Override
     public void init(EventBus eb) {
         log.info("Initializing game-producer...");
-        scheduleClaimOffline(eb);
+        this.scheduleClaimOffline(eb);
+        this.scheduleClaimCoins(eb);
         log.info("Initialized game-producer");
     }
 
@@ -63,7 +64,34 @@ public class GameProducerImpl implements GameProducer {
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    // ~~
+    // ~~ Claim Coins
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+    private void scheduleClaimCoins(EventBus eb) {
+        var claimCoinsConfig = config.getClaimCoinsConfig();
+
+        if (claimCoinsConfig.getClaimDuration() <= 0) {
+            log.info("Claim coins is disabled");
+            return;
+        }
+
+        //
+        claimCoinsAll(eb);
+
+        // Schedule claim coins
+        var schedulerId = vertx.setPeriodic(TimeUtil.toMillis(claimCoinsConfig.getClaimDuration()), id -> claimCoinsAll(eb));
+        log.info("Scheduled claim coins with id: {}", schedulerId);
+    }
+
+    private void claimCoinsAll(EventBus eb) {
+        log.info("Handle claim coins for {} profiles", profileService.size());
+        profileService.getAll().forEach(profile -> {
+            log.info("Handle claim coins for profile: {}", profile.getId());
+            eb.publish(EventEnum.CLAIM_COINS.getName(), profile.getId());
+        });
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    // ~~
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 }

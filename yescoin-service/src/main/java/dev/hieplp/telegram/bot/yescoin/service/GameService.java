@@ -9,4 +9,6 @@ public interface GameService {
     Future<Profile> login(String id);
 
     void claimOffline(String id);
+
+    void claimCoins(String id);
 }

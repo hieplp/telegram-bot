@@ -2,5 +2,10 @@
   "gameId": "68af862d-b99a-4aba-a583-d12e05c498de",
   "confApiHost": "https://api-airdrop.hieplp.dev",
   "reloadInMinutes": 1440,
-  "claimOfflineDuration": 60
+  "claimOfflineDuration": 0,
+  "claimCoinsConfig": {
+    "claimDuration": 60,
+    "minCoinsPerClaim": 220,
+    "maxCoinsPerClaim": 250
+  }
 }

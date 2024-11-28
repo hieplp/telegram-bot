@@ -10,4 +10,5 @@ import lombok.EqualsAndHashCode;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Config extends CommonConfig {
     private int claimOfflineDuration;
+    private ClaimCoinsConfig claimCoinsConfig;
 }

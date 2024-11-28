@@ -8,9 +8,7 @@ import lombok.RequiredArgsConstructor;
 public enum EventEnum {
     REGISTER("register"),
     CLAIM_OFFLINE("claimOffline"),
-    CLAIM("claim"),
-    CLAIM_CHECKIN("claimCheckin"),
-    CLAIM_GAMES("claimGames"),
+    CLAIM_COINS("claimCoins"),
     ;
 
     private final String name;
