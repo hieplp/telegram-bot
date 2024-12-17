@@ -21,6 +21,7 @@ spec:
       containers:
         - name: mq-bot
           image: hieplp/mq-bot:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
           volumeMounts:

@@ -1,6 +1,7 @@
 {
-  "gameId": "87c5ea2f-610f-49cf-8711-ad55b7c9b767",
-  "confApiHost": "https://api-airdrop.hieplp.dev",
+  "gameId": "POCKETFI",
+  "confApiHost": "https://api-ams.hieplp.dev",
+  "configApiToken": "eyJ1c2VyX2lkIjoiUk9PVCIsInRva2VuX3R5cGUiOiJBQ0NFU1MiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJST09UIiwiYXVkIjpbIlJPT1QiXSwiaXNzIjoiYW1zIiwiaWF0IjoxNzM0NDQ3MzM5LCJleHAiOjE3NjYwMDQyNjV9.jEcxooMtxDs1W8bjNVatstBAf2HdwtgzU2PNgqDQuFw",
   "reloadInMinutes": 1440,
   "durationInMinutes": 60
 }

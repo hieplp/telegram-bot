@@ -6,15 +6,16 @@ metadata:
 data:
   config.json: |
     {
-      "gameId": "68af862d-b99a-4aba-a583-d12e05c498de",
-      "confApiHost": "https://api-airdrop.hieplp.dev",
+      "gameId": "BLUM",
+      "confApiHost": "https://api-ams.hieplp.dev",
+      "configApiToken": "eyJ1c2VyX2lkIjoiUk9PVCIsInRva2VuX3R5cGUiOiJBQ0NFU1MiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJST09UIiwiYXVkIjpbIlJPT1QiXSwiaXNzIjoiYW1zIiwiaWF0IjoxNzM0NDQ3MzM5LCJleHAiOjE3NjYwMDQyNjV9.jEcxooMtxDs1W8bjNVatstBAf2HdwtgzU2PNgqDQuFw",
       "reloadInMinutes": 1440,
       "claimDuration": 120,
       "checkinDuration": 720,
       "claimTasksDuration": 720,
       "gameConfig": {
         "payloadServer": "http://blum-payload-generator-service.telegram-bot",
-        "claimDuration": 720,
+        "claimDuration": 0,
         "maxPlayPasses": 3,
         "minPoints": 150,
         "maxPoints": 200

@@ -8,5 +8,6 @@ import lombok.Data;
 public class CommonConfig {
     private String gameId;
     private String confApiHost;
+    private String configApiToken;
     private Integer reloadInMinutes = 0;
 }

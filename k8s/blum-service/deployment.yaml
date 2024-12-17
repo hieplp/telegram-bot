@@ -21,6 +21,7 @@ spec:
       containers:
         - name: blum-bot
           image: hieplp/blum-bot:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
           volumeMounts:

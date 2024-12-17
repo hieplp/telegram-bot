@@ -1,6 +1,7 @@
 {
-  "gameId": "b61d77ad-148c-4cbf-8465-7e9c92f391af",
-  "confApiHost": "https://api-airdrop.hieplp.dev",
+  "gameId": "MQ",
+  "confApiHost": "https://api-ams.hieplp.dev",
+  "configApiToken": "eyJ1c2VyX2lkIjoiUk9PVCIsInRva2VuX3R5cGUiOiJBQ0NFU1MiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJST09UIiwiYXVkIjpbIlJPT1QiXSwiaXNzIjoiYW1zIiwiaWF0IjoxNzM0NDQ3MzM5LCJleHAiOjE3NjYwMDQyNjV9.jEcxooMtxDs1W8bjNVatstBAf2HdwtgzU2PNgqDQuFw",
   "reloadInMinutes": 1440,
   "claimDuration": 60,
   "claimTasksDuration": 0,

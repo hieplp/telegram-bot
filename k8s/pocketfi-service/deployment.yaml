@@ -21,6 +21,7 @@ spec:
       containers:
         - name: pocketfi-bot
           image: hieplp/pocketfi-bot:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
           volumeMounts:

@@ -13,21 +13,25 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class ConfigServiceImpl implements ConfigService {
 
-    public static String CONF_API_HOST = "https://api-airdrop.hieplp.dev";
+    public static String CONF_API_HOST = "https://api-ams.hieplp.dev";
+    public static String CONF_API_TOKEN = "";
 
     @Override
     public Future<BaseConfig> getConfig(Vertx vertx, String gameId) {
         log.info("Get config for game: {}", gameId);
         var config = new CommonConfig();
         config.setConfApiHost(CONF_API_HOST);
+        config.setConfigApiToken(CONF_API_TOKEN);
         return this.getConfig(vertx, config, gameId);
     }
 
     @Override
     public Future<BaseConfig> getConfig(Vertx vertx, CommonConfig config, String gameId) {
         log.info("Get config for game: {}", gameId);
-        var url = config.getConfApiHost() + "/external-games/" + gameId + "/config";
-        return WebUtil.get(vertx, url, new BaseProfile(), MultiMap.caseInsensitiveMultiMap())
+        var url = config.getConfApiHost() + "/game/game/" + gameId + "/config";
+        var headers = MultiMap.caseInsensitiveMultiMap()
+                .add("Authorization", "Bearer " + config.getConfigApiToken());
+        return WebUtil.get(vertx, url, new BaseProfile(), headers)
                 .map(buffer -> {
                     log.debug("Get config for game: {} successfully", gameId);
                     var res = buffer.toJsonObject();
