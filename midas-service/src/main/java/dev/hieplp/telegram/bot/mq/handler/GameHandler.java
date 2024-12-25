@@ -1,0 +1,11 @@
+package dev.hieplp.telegram.bot.mq.handler;
+
+import io.vertx.core.eventbus.Message;
+
+public interface GameHandler {
+    void claim(Message<String> msg);
+
+    void claimTasks(Message<String> msg);
+
+    void claimGames(Message<String> msg);
+}
