@@ -1,6 +1,6 @@
 FROM openjdk:21-slim
 
-ENV VERTICLE_FILE build/libs/mq-service-1.0-all.jar
+ENV VERTICLE_FILE build/libs/midas-service-1.0-all.jar
 
 # Set the location of the verticles
 ENV VERTICLE_HOME /opt/verticles
@@ -11,4 +11,4 @@ COPY $VERTICLE_FILE $VERTICLE_HOME/
 WORKDIR $VERTICLE_HOME
 
 ENTRYPOINT ["sh", "-c"]
-CMD ["java -jar mq-service-1.0-all.jar -conf $CONFIG_FILE"]
+CMD ["java -jar midas-service-1.0-all.jar -conf $CONFIG_FILE"]

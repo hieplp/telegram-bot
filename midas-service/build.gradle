@@ -48,7 +48,7 @@ test {
 shadowJar {
     manifest {
         attributes 'Main-Class': 'io.vertx.core.Launcher'
-        attributes 'Main-Verticle': 'dev.hieplp.telegram.bot.mq.Application'
+        attributes 'Main-Verticle': 'dev.hieplp.telegram.bot.midas.Application'
     }
     mergeServiceFiles {
         include 'META-INF/services/io.vertx.core.spi.VerticleFactory'
