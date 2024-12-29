@@ -1,7 +1,13 @@
 {
-  "gameId": "79d752be-968d-43f5-b66d-11564823ee49",
-  "confApiHost": "https://api-airdrop.hieplp.dev",
+  "gameId": "ETHERDROPS",
+  "confApiHost": "https://api-ams.hieplp.dev",
+  "configApiToken": "eyJ1c2VyX2lkIjoiUk9PVCIsInRva2VuX3R5cGUiOiJBQ0NFU1MiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJST09UIiwiYXVkIjpbIlJPT1QiXSwiaXNzIjoiYW1zIiwiaWF0IjoxNzM0NDQ3MzM5LCJleHAiOjE3NjYwMDQyNjV9.jEcxooMtxDs1W8bjNVatstBAf2HdwtgzU2PNgqDQuFw",
   "reloadInMinutes": 1440,
-  "checkInDurationInMinutes": 60,
-  "taskDurationInMinutes": 720
+  "dailyBonusDuration": 1440,
+  "welcomeBonusDuration": 1440,
+  "tasksDuration": 1440,
+  "placeOrderConfig": {
+    "coin": "1",
+    "duration": 60
+  }
 }

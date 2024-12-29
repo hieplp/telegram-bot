@@ -59,7 +59,9 @@
         </RollingFile>
 
         <Console name="Console" target="SYSTEM_OUT">
-            <PatternLayout disableAnsi="false" pattern="%highlight{%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] - %tn - [%T] %c{1} -%M %c{10} - %msg%n}{FATAL=red,
+            <!--            <PatternLayout disableAnsi="false" pattern="%highlight{%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] - %tn - [%T] %c{1} -%M %c{5} - %msg%n}{FATAL=red,-->
+            <!--                    ERROR=red, WARN=yellow bold, INFO=green, DEBUG=white bold, TRACE=gray}"/>-->
+            <PatternLayout disableAnsi="false" pattern="%highlight{%d{yyyy-MM-dd HH:mm:ss} [%-5level] - %tn - %c{1}.%M - %msg%n}{FATAL=red,
                     ERROR=red, WARN=yellow bold, INFO=green, DEBUG=white bold, TRACE=gray}"/>
         </Console>
     </Appenders>
