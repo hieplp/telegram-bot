@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: telegram-bot
+  name: uxuy-bot-service
+  labels:
+    app: uxuy-bot
+spec:
+  selector:
+    app: uxuy-bot
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: ClusterIP

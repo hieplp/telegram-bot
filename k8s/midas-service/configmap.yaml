@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: telegram-bot
+  name: midas-bot-config
+data:
+  config.json: |
+    {
+      "gameId": "MIDAS",
+      "confApiHost": "https://api-ams.hieplp.dev",
+      "configApiToken": "eyJ1c2VyX2lkIjoiUk9PVCIsInRva2VuX3R5cGUiOiJBQ0NFU1MiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJST09UIiwiYXVkIjpbIlJPT1QiXSwiaXNzIjoiYW1zIiwiaWF0IjoxNzM0NDQ3MzM5LCJleHAiOjE3NjYwMDQyNjV9.jEcxooMtxDs1W8bjNVatstBAf2HdwtgzU2PNgqDQuFw",
+      "reloadInMinutes": 1440,
+      "checkinDuration": 1440,
+      "playGamesDuration": 1440,
+      "claimTasksDuration": 1440
+    }

@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: midas-bot-deployment
+  namespace: telegram-bot
+  labels:
+    app: midas-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: midas-bot
+  template:
+    metadata:
+      labels:
+        app: midas-bot
+    spec:
+      nodeSelector:
+        node-role.kubernetes.io/worker: "true"
+      dnsPolicy: Default
+      containers:
+        - name: midas-bot
+          image: hieplp/midas-bot:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config-volume
+              mountPath: /opt/verticles/config.json
+              subPath: config.json
+          env:
+            - name: CONFIG_FILE
+              value: config.json
+      volumes:
+        - name: config-volume
+          configMap:
+            name: midas-bot-config

@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: telegram-bot
+  name: etherdrop-bot-config
+data:
+  config.json: |
+    {
+      "gameId": "ETHERDROPS",
+      "confApiHost": "https://api-ams.hieplp.dev",
+      "configApiToken": "eyJ1c2VyX2lkIjoiUk9PVCIsInRva2VuX3R5cGUiOiJBQ0NFU1MiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJST09UIiwiYXVkIjpbIlJPT1QiXSwiaXNzIjoiYW1zIiwiaWF0IjoxNzM0NDQ3MzM5LCJleHAiOjE3NjYwMDQyNjV9.jEcxooMtxDs1W8bjNVatstBAf2HdwtgzU2PNgqDQuFw",
+      "reloadInMinutes": 1440,
+      "dailyBonusDuration": 1440,
+      "welcomeBonusDuration": 1440,
+      "tasksDuration": 1440,
+      "placeOrderConfig": {
+        "coin": "1",
+        "duration": 60
+      }
+    }
