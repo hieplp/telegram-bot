@@ -1,6 +1,7 @@
 package dev.hieplp.telegram.bot.uxuy.service.impl;
 
 import com.google.inject.Inject;
+import dev.hieplp.telegram.bot.common.model.BaseProfile;
 import dev.hieplp.telegram.bot.common.service.ConfigService;
 import dev.hieplp.telegram.bot.uxuy.common.model.Config;
 import dev.hieplp.telegram.bot.uxuy.common.model.Profile;
@@ -39,26 +40,35 @@ public class ProfileServiceImpl implements ProfileService {
         log.info("Register profile: {}", gameId);
         return Future.future(promise -> {
             var baseConfig = Future.await(configService.getConfig(vertx, config, gameId));
-            baseConfig.getProfiles().forEach(baseProfile -> {
-                var profile = get(baseProfile.getId());
-                if (Objects.isNull(profile)) {
-                    log.debug("New profile is created: {}", baseProfile.getId());
-                    profile = new Profile(baseProfile);
-                    save(profile);
-                } else {
-                    log.debug("Profile is existed: {}", baseProfile.getId());
-                    if (profile.isChanged(baseProfile)) {
-                        log.debug("Profile is changed: {}", baseProfile.getId());
-                        profile.update(baseProfile);
-                        save(profile);
-                    } else {
-                        log.debug("Profile is not changed: {}", baseProfile.getId());
-                    }
-                }
-            });
+            baseConfig.getProfiles().forEach(this::saveProfile);
             log.debug("Registered profile: {} with total profiles: {}", gameId, profiles.size());
             promise.complete();
         });
+    }
+
+    @Override
+    public Future<Void> update(BaseProfile profile) {
+        log.info("Update profile: {}", profile.getId());
+        this.saveProfile(profile);
+        return Future.succeededFuture();
+    }
+
+    private void saveProfile(BaseProfile baseProfile) {
+        var profile = get(baseProfile.getId());
+        if (Objects.isNull(profile)) {
+            log.debug("New profile is created: {}", baseProfile.getId());
+            profile = new Profile(baseProfile);
+            save(profile);
+        } else {
+            log.debug("Profile is existed: {}", baseProfile.getId());
+            if (profile.isChanged(baseProfile)) {
+                log.debug("Profile is changed: {}", baseProfile.getId());
+                profile.update(baseProfile);
+                save(profile);
+            } else {
+                log.debug("Profile is not changed: {}", baseProfile.getId());
+            }
+        }
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

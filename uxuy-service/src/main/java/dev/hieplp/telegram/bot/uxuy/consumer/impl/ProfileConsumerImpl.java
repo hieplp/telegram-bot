@@ -5,6 +5,7 @@ import dev.hieplp.telegram.bot.uxuy.common.enums.EventEnum;
 import dev.hieplp.telegram.bot.uxuy.consumer.ProfileConsumer;
 import dev.hieplp.telegram.bot.uxuy.handler.ProfileHandler;
 import io.vertx.core.eventbus.EventBus;
+import io.vertx.ext.web.RoutingContext;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -20,6 +21,9 @@ public class ProfileConsumerImpl implements ProfileConsumer {
 
         eb.consumer(EventEnum.REGISTER.getName(), handler::register);
         log.debug("Registered consumer for event: {}", EventEnum.REGISTER.getName());
+
+        eb.consumer(EventEnum.UPDATE_PROFILE.getName(), handler::update);
+        log.debug("Registered consumer for event: {}", EventEnum.UPDATE_PROFILE.getName());
 
         log.info("Initialized profile-consumer");
     }

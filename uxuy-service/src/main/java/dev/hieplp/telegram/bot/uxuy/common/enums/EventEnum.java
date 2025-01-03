@@ -9,6 +9,7 @@ public enum EventEnum {
     REGISTER("register"),
     CLAIM_FARMING("claimFarming"),
     CLAIM_TASKS("claimTasks"),
+    UPDATE_PROFILE("updateProfile"),
     ;
 
     private final String name;

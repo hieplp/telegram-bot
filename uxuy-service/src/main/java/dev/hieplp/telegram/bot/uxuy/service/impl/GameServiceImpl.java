@@ -94,7 +94,15 @@ public class GameServiceImpl implements GameService {
 
                         promise.complete(profile);
                     })
-                    .onFailure(promise::fail);
+                    .onFailure((throwable -> {
+                        log.error("Failed to login", throwable);
+
+                        // Remove profile
+                        profileService.delete(profile);
+                        log.warn("Profile is removed: {}", profile.getId());
+
+                        promise.fail(throwable);
+                    }));
         });
     }
 

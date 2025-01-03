@@ -1,12 +1,15 @@
 package dev.hieplp.telegram.bot.uxuy.producer.impl;
 
 import com.google.inject.Inject;
+import dev.hieplp.telegram.bot.common.model.BaseProfile;
 import dev.hieplp.telegram.bot.common.util.TimeUtil;
 import dev.hieplp.telegram.bot.uxuy.common.enums.EventEnum;
 import dev.hieplp.telegram.bot.uxuy.common.model.Config;
 import dev.hieplp.telegram.bot.uxuy.producer.ProfileProducer;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.EventBus;
+import io.vertx.core.json.Json;
+import io.vertx.ext.web.RoutingContext;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -50,4 +53,22 @@ public class ProfileProducerImpl implements ProfileProducer {
         log.info("Scheduled reload profiles with id: {}", schedulerId);
     }
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    // ~~ Update profile
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    @Override
+    public void update(RoutingContext ctx) {
+        log.info("Updating profile...");
+        ctx.request().bodyHandler(body -> {
+            try {
+                var profile = Json.decodeValue(body, BaseProfile.class);
+                vertx.eventBus().publish(EventEnum.UPDATE_PROFILE.getName(), profile);
+                ctx.response().end("Profile updated");
+            } catch (Exception e) {
+                log.error("Failed to update profile", e);
+                ctx.response().end("Failed to update profile");
+            }
+        });
+    }
 }

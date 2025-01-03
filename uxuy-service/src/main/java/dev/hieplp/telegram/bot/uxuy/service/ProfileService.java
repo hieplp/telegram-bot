@@ -1,5 +1,6 @@
 package dev.hieplp.telegram.bot.uxuy.service;
 
+import dev.hieplp.telegram.bot.common.model.BaseProfile;
 import dev.hieplp.telegram.bot.uxuy.common.model.Profile;
 import io.vertx.core.Future;
 
@@ -10,6 +11,8 @@ public interface ProfileService {
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     Future<Void> register(String gameId);
+
+    Future<Void> update(BaseProfile profile);
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

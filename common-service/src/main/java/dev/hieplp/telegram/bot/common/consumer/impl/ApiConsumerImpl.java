@@ -3,7 +3,9 @@ package dev.hieplp.telegram.bot.common.consumer.impl;
 import com.google.inject.Inject;
 import dev.hieplp.telegram.bot.common.consumer.ApiConsumer;
 import dev.hieplp.telegram.bot.common.model.CommonConfig;
+import io.vertx.core.Handler;
 import io.vertx.core.Vertx;
+import io.vertx.core.http.HttpMethod;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
 import lombok.RequiredArgsConstructor;
@@ -35,6 +37,13 @@ public class ApiConsumerImpl implements ApiConsumer {
         log.debug("Reload endpoint initialized");
 
         log.info("Router initialized");
+        return this;
+    }
+
+    @Override
+    public ApiConsumer addRoute(HttpMethod method, String path, Handler<RoutingContext> handler) {
+        log.info("Adding route: {} {}", method, path);
+        this.router.route(method, path).handler(handler);
         return this;
     }
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Define an array of project directories
-projects=("pocketfi")
+projects=("uxuy")
 
 # Navigate to the root directory
 cd ..

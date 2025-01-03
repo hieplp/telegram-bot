@@ -10,6 +10,8 @@ import io.vertx.core.MultiMap;
 import io.vertx.core.Vertx;
 import lombok.extern.slf4j.Slf4j;
 
+import java.time.Duration;
+
 @Slf4j
 public class ConfigServiceImpl implements ConfigService {
 
@@ -27,16 +29,29 @@ public class ConfigServiceImpl implements ConfigService {
 
     @Override
     public Future<BaseConfig> getConfig(Vertx vertx, CommonConfig config, String gameId) {
-        log.info("Get config for game: {}", gameId);
+        log.info("Get config for game: {} and config: {}", gameId, config);
+
+        // Prepare URL
         var url = config.getConfApiHost() + "/game/game/" + gameId + "/config";
+
+        // Prepare headers
         var headers = MultiMap.caseInsensitiveMultiMap()
                 .add("Authorization", "Bearer " + config.getConfigApiToken());
-        return WebUtil.get(vertx, url, new BaseProfile(), headers)
-                .map(buffer -> {
-                    log.debug("Get config for game: {} successfully", gameId);
-                    var res = buffer.toJsonObject();
-                    var data = res.getJsonObject("data");
-                    return data.mapTo(BaseConfig.class);
-                });
+
+        return Future.future(promise -> {
+            WebUtil.getWebClient(vertx, new BaseProfile())
+                    .getAbs(url)
+                    .putHeaders(headers)
+                    .timeout(Duration.ofMinutes(10).toMillis())
+                    .send()
+                    .onSuccess(body -> {
+                        var buffer = body.body();
+                        log.debug("Get config for game: {} successfully", gameId);
+                        var res = buffer.toJsonObject();
+                        var data = res.getJsonObject("data");
+                        promise.complete(data.mapTo(BaseConfig.class));
+                    })
+                    .onFailure(promise::fail);
+        });
     }
 }
