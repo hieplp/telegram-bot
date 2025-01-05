@@ -117,6 +117,12 @@ public class GameServiceImpl implements GameService {
         // Login
         var profile = Future.await(this.login(id));
 
+        // Check if farming is available
+        if (profile.getNextFarming() > System.currentTimeMillis()) {
+            log.debug("Farming is not available: {}. Next time: {}", profile.getId(), profile.getNextFarming());
+            return;
+        }
+
         // Get farming information
         var farmInfo = Future.await(this.getFarmInfo(profile));
 
@@ -142,6 +148,10 @@ public class GameServiceImpl implements GameService {
             Future.await(this.startFarming(profile, farmInfo));
             log.debug("Farming is started: {}", profile.getId());
         }
+
+        // Update next farming time
+        profile.setNextFarming(System.currentTimeMillis() + Duration.ofHours(3).toMillis());
+        profileService.save(profile);
 
         log.info("Claim farming for profile: {} successfully", profile.getId());
     }

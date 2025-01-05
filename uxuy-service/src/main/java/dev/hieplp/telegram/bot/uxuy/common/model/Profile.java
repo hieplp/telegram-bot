@@ -11,6 +11,9 @@ import lombok.experimental.Accessors;
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 public class Profile extends BaseProfile {
+
+    private long nextFarming;
+
     public Profile(BaseProfile baseProfile) {
         super(baseProfile);
     }
