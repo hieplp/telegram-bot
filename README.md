@@ -6,8 +6,6 @@
     - [ ] Manage the list of telegram games.
         - [ ] Blum:
         - [ ] Time Farm:
-        - [ ] CEX.IO:
-        - [ ] CEDEX:
     - [ ] Create game config.
     - [ ] Get game config list.
     - [ ] Get game config.
